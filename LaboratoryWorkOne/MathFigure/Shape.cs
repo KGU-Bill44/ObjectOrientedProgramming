@@ -11,10 +11,6 @@ public abstract class Shape
         _perimeter = 0;
     }
 
-    public abstract string GetName();
-    protected abstract double CalculatePerimeter();
-    protected abstract double CalculateSquare();
-
     public double Square()
     {
         return _square;
@@ -30,4 +26,9 @@ public abstract class Shape
         _square = CalculateSquare();
         _perimeter = CalculatePerimeter();
     }
+
+    protected abstract double CalculatePerimeter();
+    protected abstract double CalculateSquare();
+    
+    public abstract string GetName();
 }
