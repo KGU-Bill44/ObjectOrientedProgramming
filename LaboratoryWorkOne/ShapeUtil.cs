@@ -2,7 +2,7 @@
 
 namespace LaboratoryWorkOne;
 
-public class ShapeUtil
+public static class ShapeUtil
 {
     private static readonly Random Random = new Random();
     

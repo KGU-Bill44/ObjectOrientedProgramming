@@ -2,26 +2,26 @@
 
 public class Rectangle : Shape
 {
-    private double width;
-    private double height;
+    private double _width;
+    private double _height;
     
     public double Width
     {
-        get => width;
+        get => _width;
         set
         {
-            SignificantNumber.SetPositiveValueOrZero(ref width, value);
-            Cacher.ResetStage();
+            SignificantNumber.SetPositiveValueOrZero(ref _width, value);
+            ResetStage();
         }
     }
 
     public double Height
     {
-        get => height;
+        get => _height;
         set
         {
-            SignificantNumber.SetPositiveValueOrZero(ref height, value); 
-            Cacher.ResetStage();
+            SignificantNumber.SetPositiveValueOrZero(ref _height, value); 
+            ResetStage();
         }
     }
 
@@ -34,30 +34,20 @@ public class Rectangle : Shape
         Width = width;
         Height = height;
     }
-
-    private double SquareInner()
-    {
-        return width * height;
-    }
-
-    public override double Square()
-    {
-        return Cacher.GetCacheOrCalculateSquare(SquareInner);
-    }
-
+    
     public double Semiperimeter()
     {
-        return width + height;
+        return _width + _height;
     }
 
-    public double PerimeterInner()
+    protected override double CalculateSquare()
+    {
+        return _width * _height;
+    }
+
+    protected override double CalculatePerimeter()
     {
         return Semiperimeter() * 2;
-    }
-    
-    public override double Perimeter()
-    {
-        return Cacher.GetCacheOrCalculatePerimeter(PerimeterInner);
     }
 
     public override string GetName()

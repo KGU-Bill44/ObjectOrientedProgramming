@@ -1,6 +1,6 @@
 ﻿namespace LaboratoryWorkOne;
 
-public class SignificantNumber
+public static class SignificantNumber
 {
     public static void SetPositiveValueOrZero(ref double field, double value)
     {

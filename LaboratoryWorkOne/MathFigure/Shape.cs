@@ -2,14 +2,32 @@
 
 public abstract class Shape
 {
-    protected SquareAndPerimeterCacher Cacher { get; }
+    private double _square;
+    private double _perimeter;
 
-    public Shape()
+    protected Shape()
     {
-        Cacher = new SquareAndPerimeterCacher();
+        _square = 0;
+        _perimeter = 0;
     }
 
-    public abstract double Square();
-    public abstract double Perimeter();
     public abstract string GetName();
+    protected abstract double CalculatePerimeter();
+    protected abstract double CalculateSquare();
+
+    public double Square()
+    {
+        return _square;
+    }
+
+    public double Perimeter()
+    {
+        return _perimeter;
+    }
+
+    protected void ResetStage()
+    {
+        _square = CalculateSquare();
+        _perimeter = CalculatePerimeter();
+    }
 }

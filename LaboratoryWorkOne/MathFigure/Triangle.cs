@@ -2,26 +2,26 @@
 
 public class Triangle : Shape
 {
-    private double height;
-    private double bottom;
+    private double _height;
+    private double _bottom;
 
     public double Height
     {
-        get => height;
+        get => _height;
         set
         {
-            SignificantNumber.SetPositiveValueOrZero(ref height, value);
-            Cacher.ResetStage();
+            SignificantNumber.SetPositiveValueOrZero(ref _height, value);
+            ResetStage();
         }
     }
 
     public double Bottom
     {
-        get => bottom;
+        get => _bottom;
         set
         {
-            SignificantNumber.SetPositiveValueOrZero(ref bottom, value);
-            Cacher.ResetStage();
+            SignificantNumber.SetPositiveValueOrZero(ref _bottom, value);
+            ResetStage();
         }
     }
 
@@ -35,24 +35,14 @@ public class Triangle : Shape
         Bottom = bottom;
     }
 
-    public double SquareInner()
+    protected override double CalculateSquare()
     {
-        return bottom * height / 2;
+        return _bottom * _height / 2;
     }
 
-    public double PerimeterInner()
+    protected override double CalculatePerimeter()
     {
-        return bottom + 2 * Math.Sqrt(Math.Pow(bottom / 2, 2) + height * height);
-    }
-
-    public override double Square()
-    {
-        return Cacher.GetCacheOrCalculateSquare(SquareInner);
-    }
-
-    public override double Perimeter()
-    {
-        return Cacher.GetCacheOrCalculatePerimeter(PerimeterInner);
+        return _bottom + 2 * Math.Sqrt(Math.Pow(_bottom / 2, 2) + _height * _height);
     }
 
     public override string GetName()

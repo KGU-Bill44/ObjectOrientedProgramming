@@ -2,15 +2,15 @@
 
 public class Circle : Shape
 {
-    private double radius;
+    private double _radius;
 
     public double Radius
     {
-        get => radius;
+        get => _radius;
         set
         {
-            SignificantNumber.SetPositiveValueOrZero(ref radius, value);
-            Cacher.ResetStage();
+            SignificantNumber.SetPositiveValueOrZero(ref _radius, value);
+            ResetStage();
         }
     }
 
@@ -25,31 +25,21 @@ public class Circle : Shape
 
     public double Diameter()
     {
-        return 2 * radius;
+        return 2 * _radius;
     }
 
-    public double SquareInner()
+    protected override double CalculateSquare()
     {
-        return Math.PI * radius * radius;
+        return Math.PI * _radius * _radius;
     }
 
-    public double PerimeterInner()
+    protected override double CalculatePerimeter()
     {
         return Diameter() * Math.PI;
     }
 
-    public override double Square()
-    {
-        return Cacher.GetCacheOrCalculateSquare(SquareInner);
-    }
-
-    public override double Perimeter()
-    {
-        return Cacher.GetCacheOrCalculatePerimeter(PerimeterInner);
-    }
-
     public override string GetName()
     {
-        return "Сircle";
+        return "Circle";
     }
 }
