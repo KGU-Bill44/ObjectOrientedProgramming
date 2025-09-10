@@ -1,7 +1,7 @@
 ﻿using LaboratoryWorkOne;
 using LaboratoryWorkOne.MathFigure;
 
-List<Shape> figures = new List<Shape>();
+List<Shape> figures = new List<Shape>(100);
 Random random = new Random();
 
 for (int i = 0; i < 100; i++)

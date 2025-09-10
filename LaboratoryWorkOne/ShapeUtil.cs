@@ -4,8 +4,6 @@ namespace LaboratoryWorkOne;
 
 public static class ShapeUtil
 {
-    private static readonly Random Random = new Random();
-    
     public static Shape CreateRandomFigureBtType(int type)
     {
         Shape someShape = null;
@@ -28,6 +26,6 @@ public static class ShapeUtil
 
     private static double GetRandomNumber()
     {
-        return Random.Next(10, 100);
+        return Random.Shared.Next(10, 100);
     }
 }
