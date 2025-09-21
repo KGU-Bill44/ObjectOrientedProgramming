@@ -7,6 +7,7 @@ public partial class MainWindow : Form
 {
     private List<LineImpl> _lines;
     private LineImpl _selectLine;
+    private Pen BlackPan = new Pen(Color.Black, 1);
 
     public MainWindow()
     {
@@ -14,45 +15,61 @@ public partial class MainWindow : Form
         _lines = new List<LineImpl>();
         _canvasOwner.CreateGraphics();
 
-        _thicknessSelector.Items.AddRange([1, -1]);
-        _thicknessSelector.SelectedIndex = 0;
-        _thicknessSelector.ComboBox.DrawMode = DrawMode.OwnerDrawFixed;
-        _thicknessSelector.ComboBox.DrawItem += ThicknessSelectorOnDrawItem;
+        SetupComboBox(_thicknessSelector, [1], ThicknessSelectorOnDrawItem);
+        SetupComboBox(_colorSelector, [Color.Black], ColorSelectorOnDrawItem);
+        SetupComboBox(_styleSelector, Enum.GetValues(typeof(DashStyle)).Cast<object>().ToArray(), StyleSelectorOnDrawItem);
+    }
 
-        colorSelector.ComboBox.DrawMode = DrawMode.OwnerDrawFixed;
-        colorSelector.ComboBox.DrawItem += ColorSelectorOnDrawItem;
-        colorSelector.Items.AddRange([Color.Black, Color.Magenta, Color.Sienna, Color.Aqua]);
-        colorSelector.SelectedIndex = 0;
-
-        _styleSelector.Items.AddRange(Enum.GetValues(typeof(DashStyle)).Cast<object>().ToArray());
-        _styleSelector.ComboBox.DrawMode = DrawMode.OwnerDrawFixed;
-        _styleSelector.ComboBox.DrawItem += StyleSelectorOnDrawItem;
-        _styleSelector.SelectedIndex = 0;
+    private void SetupComboBox(ToolStripComboBox toolStrip, object[] items, DrawItemEventHandler handler)
+    {
+        toolStrip.Items.AddRange(items);
+        toolStrip.ComboBox.DrawMode = DrawMode.OwnerDrawFixed;
+        toolStrip.ComboBox.DrawItem += handler;
+        toolStrip.ComboBox.SelectedIndex = 0;
     }
 
     private void ThicknessSelectorOnDrawItem(object sender, DrawItemEventArgs e)
     {
         if (sender is ComboBox comboBox)
         {
-            
-            if (e.Index == comboBox.Items.Count - 1)
-            {
-                e.Graphics.DrawString("Другой", e.Font, Brushes.Black, e.Bounds.Width / 4, e.Bounds.Height / 4);
-            }
-            else
-            {
-                Pen penBounds = new Pen(Color.Black, 1);
-                e.Graphics.DrawRectangle(penBounds, e.Bounds);
-                int heightOfLine = e.Bounds.Height / 2;
-                int deltaSideOfLine = e.Bounds.Width / 4;
-                Pen pen = new Pen(Color.Black, (int)comboBox.Items[e.Index]);
-                e.Graphics.DrawLine(pen, e.Bounds.Left + deltaSideOfLine, e.Bounds.Top + heightOfLine,
-                    e.Bounds.Right - deltaSideOfLine, e.Bounds.Top + heightOfLine);
-            } 
+            e.Graphics.DrawRectangle(BlackPan, e.Bounds);
+            DrawLineCenter(e.Graphics, e.Bounds, (int)comboBox.Items[e.Index]);
         }
     }
 
-    private void ColorSelectorOnDrawItem(object? sender, DrawItemEventArgs e)
+    private void DrawLineCenter(Graphics graphics, Rectangle bounds, int size)
+    {
+        CalculateStartAndEndPoints(bounds, out Point start, out Point end);
+        Pen pen = new Pen(Color.Black, size);
+        graphics.DrawLine(pen, start, end);
+    }
+
+    private void DrawLineCenter(Graphics graphics, Rectangle bounds, DashStyle style)
+    {
+        CalculateStartAndEndPoints(bounds, out Point start, out Point end);
+        Pen pen = new Pen(Color.Black, 1);
+        pen.DashStyle = style;
+        graphics.DrawLine(pen, start, end);
+    }
+
+    private void CalculateStartAndEndPoints(Rectangle bounds, out Point start, out Point end)
+    {
+        int heightOfLine = CalculateHalf(bounds.Height);
+        int deltaSideOfLine = CalculateQuarter(bounds.Width);
+        start = new Point(bounds.Left + deltaSideOfLine, bounds.Top + heightOfLine);
+        end = new Point(bounds.Right - deltaSideOfLine, bounds.Top + heightOfLine);
+    }
+
+    private int CalculateQuarter(int interval)
+    {
+        return interval / 4;
+    }
+    private int CalculateHalf(int interval)
+    {
+        return interval / 2;
+    }
+
+    private void ColorSelectorOnDrawItem(object sender, DrawItemEventArgs e)
     {
         if (sender is ComboBox comboBox)
         {
@@ -62,19 +79,12 @@ public partial class MainWindow : Form
         }
     }
 
-    private void StyleSelectorOnDrawItem(object? sender, DrawItemEventArgs e)
+    private void StyleSelectorOnDrawItem(object sender, DrawItemEventArgs e)
     {
         if (sender is ComboBox comboBox)
         {
-            Pen penBounds = new Pen(Color.Black, 1);
-            e.Graphics.DrawRectangle(penBounds, e.Bounds);
-            int heightOfLine = e.Bounds.Height / 2;
-            int deltaSideOfLine = e.Bounds.Width / 4;
-            Pen pen = new Pen(Color.Black, 1);
-            pen.DashStyle = (DashStyle)comboBox.Items[e.Index];
-
-            e.Graphics.DrawLine(pen, e.Bounds.Left + deltaSideOfLine, e.Bounds.Top + heightOfLine,
-                e.Bounds.Right - deltaSideOfLine, e.Bounds.Top + heightOfLine);
+            e.Graphics.DrawRectangle(BlackPan, e.Bounds);
+            DrawLineCenter(e.Graphics, e.Bounds, (DashStyle)comboBox.Items[e.Index]);
         }
     }
 
@@ -102,7 +112,7 @@ public partial class MainWindow : Form
         {
             return;
         }
-        
+
         if (_selectLine != null)
         {
             if (_selectLine.Mode == SelectMode.Create)
@@ -126,8 +136,8 @@ public partial class MainWindow : Form
         {
             return;
         }
-        
-        LineImpl impl = _lines.Find(l => IsPointOnLine(e.Location, l.StartPoint, l.EndPoint));
+
+        LineImpl impl = _lines.Find(l => PointsMath.IsPointOnLine(e.Location, l.StartPoint, l.EndPoint));
 
         if (impl != null)
         {
@@ -157,13 +167,13 @@ public partial class MainWindow : Form
                 _selectLine.Mode = SelectMode.None;
             }
 
-            if (colorSelector.SelectedItem != null
+            if (_colorSelector.SelectedItem != null
                 && _thicknessSelector.SelectedItem != null
                 && _styleSelector.SelectedItem != null)
             {
                 _selectLine = new LineImpl(
                     e.Location, e.Location,
-                    (Color)colorSelector.SelectedItem,
+                    (Color)_colorSelector.SelectedItem,
                     (int)_thicknessSelector.SelectedItem,
                     (DashStyle)_styleSelector.SelectedItem
                 );
@@ -184,7 +194,7 @@ public partial class MainWindow : Form
         {
             return;
         }
-        
+
         if (_selectLine != null)
         {
             if (_selectLine.Mode == SelectMode.Create)
@@ -201,33 +211,6 @@ public partial class MainWindow : Form
                 }
             }
         }
-    }
-
-    private bool IsPointOnLine(Point point, Point start, Point end)
-    {
-        float distance = PointToLineDistance(point, start, end);
-        float buffer = 5;
-
-        return distance < buffer;
-    }
-
-
-    private float PointToLineDistance(Point point, Point start, Point end)
-    {
-        double area = Math.Abs((start.X - point.X) * (end.Y - point.Y) - (start.Y - point.Y) * (end.X - point.X));
-        double lineLength = Math.Sqrt(Math.Pow(end.X - start.X, 2) + Math.Pow(end.Y - start.Y, 2));
-
-        if (lineLength == 0)
-        {
-            return DistanceBetweenPoints(point, start);
-        }
-
-        return (float)(area / lineLength);
-    }
-
-    private float DistanceBetweenPoints(Point a, Point b)
-    {
-        return (float)Math.Sqrt(Math.Pow(a.X - b.X, 2) + Math.Pow(a.Y - b.Y, 2));
     }
 
     protected override void OnKeyDown(KeyEventArgs e)
@@ -247,16 +230,11 @@ public partial class MainWindow : Form
 
     private void SaveButtonClick(object sender, EventArgs e)
     {
-        SaveFileDialog folderDialog = new SaveFileDialog();
-        folderDialog.ShowHiddenFiles = true;
-        folderDialog.Filter = "| *.txt";
-        DialogResult result = folderDialog.ShowDialog();
-
-        if (result == DialogResult.OK)
+        if (saveFolderDialog.ShowDialog() == DialogResult.OK)
         {
             try
             {
-                using (StreamWriter stream = new StreamWriter(folderDialog.OpenFile(), Encoding.Default))
+                using (StreamWriter stream = new StreamWriter(saveFolderDialog.OpenFile(), Encoding.Default))
                 {
                     stream.Write(string.Join('\n', _lines));
                 }
@@ -270,18 +248,12 @@ public partial class MainWindow : Form
 
     private void LoadButtonClick(object sender, EventArgs e)
     {
-        OpenFileDialog folderDialog = new OpenFileDialog();
-        folderDialog.ShowHiddenFiles = true;
-        folderDialog.Filter = "| *.txt";
-        DialogResult result = folderDialog.ShowDialog();
-
         List<LineImpl> backupLines = new List<LineImpl>(_lines);
-
-        if (result == DialogResult.OK)
+        if (openFolderDialog.ShowDialog() == DialogResult.OK)
         {
             try
             {
-                using (StreamReader stream = new StreamReader(folderDialog.OpenFile(), Encoding.Default))
+                using (StreamReader stream = new StreamReader(openFolderDialog.OpenFile(), Encoding.Default))
                 {
                     string[] s = stream.ReadToEnd().Split('\n',
                         StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
@@ -298,7 +270,7 @@ public partial class MainWindow : Form
         }
     }
 
-    private void ClearButtonOnClick(object? sender, EventArgs e)
+    private void ClearButtonOnClick(object sender, EventArgs e)
     {
         _lines.Clear();
         if (_selectLine != null)

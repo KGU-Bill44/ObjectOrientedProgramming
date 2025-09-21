@@ -37,12 +37,13 @@ partial class MainWindow
         _toolStripSeparator1 = new ToolStripSeparator();
         _styleSelector = new ToolStripComboBox();
         toolStripSeparator3 = new ToolStripSeparator();
-        colorSelector = new ToolStripComboBox();
+        _colorSelector = new ToolStripComboBox();
         toolStripButton1 = new ToolStripButton();
         toolStripSeparator2 = new ToolStripSeparator();
         _thicknessSelector = new ToolStripComboBox();
         _canvasOwner = new PictureBox();
-        _colorDialogSelector = new ColorDialog();
+        openFolderDialog = new OpenFileDialog();
+        saveFolderDialog = new SaveFileDialog();
         _mainTable.SuspendLayout();
         _controlsPanel.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)_canvasOwner).BeginInit();
@@ -61,18 +62,18 @@ partial class MainWindow
         _mainTable.RowCount = 2;
         _mainTable.RowStyles.Add(new RowStyle(SizeType.Percent, 4F));
         _mainTable.RowStyles.Add(new RowStyle(SizeType.Percent, 96F));
-        _mainTable.Size = new Size(1143, 1102);
+        _mainTable.Size = new Size(800, 637);
         _mainTable.TabIndex = 0;
         // 
         // _controlsPanel
         // 
         _controlsPanel.Dock = DockStyle.Fill;
         _controlsPanel.ImageScalingSize = new Size(24, 24);
-        _controlsPanel.Items.AddRange(new ToolStripItem[] { _loadButton, _saveButton, _toolStripSeparator1, _styleSelector, toolStripSeparator3, colorSelector, toolStripButton1, toolStripSeparator2, _thicknessSelector });
+        _controlsPanel.Items.AddRange(new ToolStripItem[] { _loadButton, _saveButton, _toolStripSeparator1, _styleSelector, toolStripSeparator3, _colorSelector, toolStripButton1, toolStripSeparator2, _thicknessSelector });
         _controlsPanel.Location = new Point(0, 0);
         _controlsPanel.Name = "_controlsPanel";
-        _controlsPanel.Padding = new Padding(0, 0, 3, 0);
-        _controlsPanel.Size = new Size(1143, 44);
+        _controlsPanel.Padding = new Padding(0, 0, 2, 0);
+        _controlsPanel.Size = new Size(800, 25);
         _controlsPanel.TabIndex = 0;
         _controlsPanel.Text = "controlsPanel";
         // 
@@ -80,7 +81,7 @@ partial class MainWindow
         // 
         _loadButton.DisplayStyle = ToolStripItemDisplayStyle.Text;
         _loadButton.Name = "_loadButton";
-        _loadButton.Size = new Size(96, 39);
+        _loadButton.Size = new Size(65, 22);
         _loadButton.Text = "Загрузить";
         _loadButton.Click += LoadButtonClick;
         // 
@@ -88,31 +89,31 @@ partial class MainWindow
         // 
         _saveButton.DisplayStyle = ToolStripItemDisplayStyle.Text;
         _saveButton.Name = "_saveButton";
-        _saveButton.Size = new Size(102, 39);
+        _saveButton.Size = new Size(70, 22);
         _saveButton.Text = "Сохранить";
         _saveButton.Click += SaveButtonClick;
         // 
         // _toolStripSeparator1
         // 
         _toolStripSeparator1.Name = "_toolStripSeparator1";
-        _toolStripSeparator1.Size = new Size(6, 44);
+        _toolStripSeparator1.Size = new Size(6, 25);
         // 
         // _styleSelector
         // 
         _styleSelector.DropDownStyle = ComboBoxStyle.DropDownList;
         _styleSelector.Name = "_styleSelector";
-        _styleSelector.Size = new Size(105, 44);
+        _styleSelector.Size = new Size(75, 25);
         // 
         // toolStripSeparator3
         // 
         toolStripSeparator3.Name = "toolStripSeparator3";
-        toolStripSeparator3.Size = new Size(6, 44);
+        toolStripSeparator3.Size = new Size(6, 25);
         // 
-        // colorSelector
+        // _colorSelector
         // 
-        colorSelector.DropDownStyle = ComboBoxStyle.DropDownList;
-        colorSelector.Name = "colorSelector";
-        colorSelector.Size = new Size(105, 44);
+        _colorSelector.DropDownStyle = ComboBoxStyle.DropDownList;
+        _colorSelector.Name = "_colorSelector";
+        _colorSelector.Size = new Size(75, 25);
         // 
         // toolStripButton1
         // 
@@ -120,27 +121,27 @@ partial class MainWindow
         toolStripButton1.Image = (Image)resources.GetObject("toolStripButton1.Image");
         toolStripButton1.ImageTransparentColor = Color.Magenta;
         toolStripButton1.Name = "toolStripButton1";
-        toolStripButton1.Size = new Size(34, 39);
+        toolStripButton1.Size = new Size(28, 22);
         toolStripButton1.Text = "toolStripButton1";
         // 
         // toolStripSeparator2
         // 
         toolStripSeparator2.Name = "toolStripSeparator2";
-        toolStripSeparator2.Size = new Size(6, 44);
+        toolStripSeparator2.Size = new Size(6, 25);
         // 
         // _thicknessSelector
         // 
         _thicknessSelector.DropDownStyle = ComboBoxStyle.DropDownList;
         _thicknessSelector.Name = "_thicknessSelector";
-        _thicknessSelector.Size = new Size(105, 44);
+        _thicknessSelector.Size = new Size(75, 25);
         // 
         // _canvasOwner
         // 
         _canvasOwner.BackColor = SystemColors.Control;
-        _canvasOwner.Location = new Point(0, 44);
+        _canvasOwner.Location = new Point(0, 25);
         _canvasOwner.Margin = new Padding(0);
         _canvasOwner.Name = "_canvasOwner";
-        _canvasOwner.Size = new Size(1143, 1047);
+        _canvasOwner.Size = new Size(800, 612);
         _canvasOwner.TabIndex = 1;
         _canvasOwner.TabStop = false;
         _canvasOwner.Paint += CanvasOwnerPaint;
@@ -148,15 +149,25 @@ partial class MainWindow
         _canvasOwner.MouseMove += CanvasOwnerMouseMove;
         _canvasOwner.MouseUp += CanvasOwnerMouseUp;
         // 
+        // openFolderDialog
+        // 
+        openFolderDialog.FileName = "openFileDialog1";
+        openFolderDialog.Filter = "| *.txt";
+        openFolderDialog.ShowHiddenFiles = true;
+        // 
+        // saveFolderDialog
+        // 
+        saveFolderDialog.Filter = "| *.txt";
+        saveFolderDialog.ShowHiddenFiles = true;
+        // 
         // MainWindow
         // 
-        AutoScaleDimensions = new SizeF(10F, 25F);
+        AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = SystemColors.InactiveCaption;
-        ClientSize = new Size(1143, 1102);
+        ClientSize = new Size(800, 637);
         Controls.Add(_mainTable);
-        Margin = new Padding(4, 5, 4, 5);
-        MinimumSize = new Size(705, 629);
+        MinimumSize = new Size(498, 393);
         Name = "MainWindow";
         Text = "Рисунки";
         _mainTable.ResumeLayout(false);
@@ -170,16 +181,17 @@ partial class MainWindow
     #endregion
 
     private TableLayoutPanel _mainTable;
+    private PictureBox _canvasOwner;
     private ToolStrip _controlsPanel;
     private ToolStripButton _loadButton;
     private ToolStripButton _saveButton;
-    private ToolStripComboBox _styleSelector;
-    private ToolStripComboBox colorSelector;
-    private ToolStripComboBox _thicknessSelector;
-    private PictureBox _canvasOwner;
     private ToolStripSeparator _toolStripSeparator1;
-    private ToolStripButton toolStripButton1;
+    private ToolStripComboBox _styleSelector;
     private ToolStripSeparator toolStripSeparator3;
+    private ToolStripComboBox _colorSelector;
+    private ToolStripButton toolStripButton1;
     private ToolStripSeparator toolStripSeparator2;
-    private ColorDialog _colorDialogSelector;
+    private ToolStripComboBox _thicknessSelector;
+    private OpenFileDialog openFolderDialog;
+    private SaveFileDialog saveFolderDialog;
 }
