@@ -1,0 +1,185 @@
+﻿namespace LaboratoryWorkTwo;
+
+partial class MainWindow
+{
+    /// <summary>
+    ///  Required designer variable.
+    /// </summary>
+    private System.ComponentModel.IContainer components = null;
+
+    /// <summary>
+    ///  Clean up any resources being used.
+    /// </summary>
+    /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing && (components != null))
+        {
+            components.Dispose();
+        }
+
+        base.Dispose(disposing);
+    }
+
+    #region Windows Form Designer generated code
+
+    /// <summary>
+    ///  Required method for Designer support - do not modify
+    ///  the contents of this method with the code editor.
+    /// </summary>
+    private void InitializeComponent()
+    {
+        System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainWindow));
+        _mainTable = new TableLayoutPanel();
+        _controlsPanel = new ToolStrip();
+        _loadButton = new ToolStripButton();
+        _saveButton = new ToolStripButton();
+        _toolStripSeparator1 = new ToolStripSeparator();
+        _styleSelector = new ToolStripComboBox();
+        toolStripSeparator3 = new ToolStripSeparator();
+        colorSelector = new ToolStripComboBox();
+        toolStripButton1 = new ToolStripButton();
+        toolStripSeparator2 = new ToolStripSeparator();
+        _thicknessSelector = new ToolStripComboBox();
+        _canvasOwner = new PictureBox();
+        _colorDialogSelector = new ColorDialog();
+        _mainTable.SuspendLayout();
+        _controlsPanel.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)_canvasOwner).BeginInit();
+        SuspendLayout();
+        // 
+        // _mainTable
+        // 
+        _mainTable.ColumnCount = 1;
+        _mainTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+        _mainTable.Controls.Add(_controlsPanel, 0, 0);
+        _mainTable.Controls.Add(_canvasOwner, 0, 1);
+        _mainTable.Dock = DockStyle.Fill;
+        _mainTable.Location = new Point(0, 0);
+        _mainTable.Margin = new Padding(0);
+        _mainTable.Name = "_mainTable";
+        _mainTable.RowCount = 2;
+        _mainTable.RowStyles.Add(new RowStyle(SizeType.Percent, 4F));
+        _mainTable.RowStyles.Add(new RowStyle(SizeType.Percent, 96F));
+        _mainTable.Size = new Size(1143, 1102);
+        _mainTable.TabIndex = 0;
+        // 
+        // _controlsPanel
+        // 
+        _controlsPanel.Dock = DockStyle.Fill;
+        _controlsPanel.ImageScalingSize = new Size(24, 24);
+        _controlsPanel.Items.AddRange(new ToolStripItem[] { _loadButton, _saveButton, _toolStripSeparator1, _styleSelector, toolStripSeparator3, colorSelector, toolStripButton1, toolStripSeparator2, _thicknessSelector });
+        _controlsPanel.Location = new Point(0, 0);
+        _controlsPanel.Name = "_controlsPanel";
+        _controlsPanel.Padding = new Padding(0, 0, 3, 0);
+        _controlsPanel.Size = new Size(1143, 44);
+        _controlsPanel.TabIndex = 0;
+        _controlsPanel.Text = "controlsPanel";
+        // 
+        // _loadButton
+        // 
+        _loadButton.DisplayStyle = ToolStripItemDisplayStyle.Text;
+        _loadButton.Name = "_loadButton";
+        _loadButton.Size = new Size(96, 39);
+        _loadButton.Text = "Загрузить";
+        _loadButton.Click += LoadButtonClick;
+        // 
+        // _saveButton
+        // 
+        _saveButton.DisplayStyle = ToolStripItemDisplayStyle.Text;
+        _saveButton.Name = "_saveButton";
+        _saveButton.Size = new Size(102, 39);
+        _saveButton.Text = "Сохранить";
+        _saveButton.Click += SaveButtonClick;
+        // 
+        // _toolStripSeparator1
+        // 
+        _toolStripSeparator1.Name = "_toolStripSeparator1";
+        _toolStripSeparator1.Size = new Size(6, 44);
+        // 
+        // _styleSelector
+        // 
+        _styleSelector.DropDownStyle = ComboBoxStyle.DropDownList;
+        _styleSelector.Name = "_styleSelector";
+        _styleSelector.Size = new Size(105, 44);
+        // 
+        // toolStripSeparator3
+        // 
+        toolStripSeparator3.Name = "toolStripSeparator3";
+        toolStripSeparator3.Size = new Size(6, 44);
+        // 
+        // colorSelector
+        // 
+        colorSelector.DropDownStyle = ComboBoxStyle.DropDownList;
+        colorSelector.Name = "colorSelector";
+        colorSelector.Size = new Size(105, 44);
+        // 
+        // toolStripButton1
+        // 
+        toolStripButton1.DisplayStyle = ToolStripItemDisplayStyle.Image;
+        toolStripButton1.Image = (Image)resources.GetObject("toolStripButton1.Image");
+        toolStripButton1.ImageTransparentColor = Color.Magenta;
+        toolStripButton1.Name = "toolStripButton1";
+        toolStripButton1.Size = new Size(34, 39);
+        toolStripButton1.Text = "toolStripButton1";
+        // 
+        // toolStripSeparator2
+        // 
+        toolStripSeparator2.Name = "toolStripSeparator2";
+        toolStripSeparator2.Size = new Size(6, 44);
+        // 
+        // _thicknessSelector
+        // 
+        _thicknessSelector.DropDownStyle = ComboBoxStyle.DropDownList;
+        _thicknessSelector.Name = "_thicknessSelector";
+        _thicknessSelector.Size = new Size(105, 44);
+        // 
+        // _canvasOwner
+        // 
+        _canvasOwner.BackColor = SystemColors.Control;
+        _canvasOwner.Location = new Point(0, 44);
+        _canvasOwner.Margin = new Padding(0);
+        _canvasOwner.Name = "_canvasOwner";
+        _canvasOwner.Size = new Size(1143, 1047);
+        _canvasOwner.TabIndex = 1;
+        _canvasOwner.TabStop = false;
+        _canvasOwner.Paint += CanvasOwnerPaint;
+        _canvasOwner.MouseDown += CanvasOwnerMouseDown;
+        _canvasOwner.MouseMove += CanvasOwnerMouseMove;
+        _canvasOwner.MouseUp += CanvasOwnerMouseUp;
+        // 
+        // MainWindow
+        // 
+        AutoScaleDimensions = new SizeF(10F, 25F);
+        AutoScaleMode = AutoScaleMode.Font;
+        BackColor = SystemColors.InactiveCaption;
+        ClientSize = new Size(1143, 1102);
+        Controls.Add(_mainTable);
+        Margin = new Padding(4, 5, 4, 5);
+        MinimumSize = new Size(705, 629);
+        Name = "MainWindow";
+        Text = "Рисунки";
+        _mainTable.ResumeLayout(false);
+        _mainTable.PerformLayout();
+        _controlsPanel.ResumeLayout(false);
+        _controlsPanel.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)_canvasOwner).EndInit();
+        ResumeLayout(false);
+    }
+
+    #endregion
+
+    private TableLayoutPanel _mainTable;
+    private ToolStrip _controlsPanel;
+    private ToolStripButton _loadButton;
+    private ToolStripButton _saveButton;
+    private ToolStripComboBox _styleSelector;
+    private ToolStripComboBox colorSelector;
+    private ToolStripComboBox _thicknessSelector;
+    private PictureBox _canvasOwner;
+    private ToolStripSeparator _toolStripSeparator1;
+    private ToolStripButton toolStripButton1;
+    private ToolStripSeparator toolStripSeparator3;
+    private ToolStripSeparator toolStripSeparator2;
+    private ColorDialog _colorDialogSelector;
+}
