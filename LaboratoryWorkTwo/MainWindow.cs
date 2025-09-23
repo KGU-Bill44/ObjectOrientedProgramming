@@ -15,12 +15,12 @@ public partial class MainWindow : Form
         _lines = new List<LineImpl>();
         _canvasOwner.CreateGraphics();
 
-        SetupComboBox(_thicknessSelector, [1], ThicknessSelectorOnDrawItem);
-        SetupComboBox(_colorSelector, [Color.Black], ColorSelectorOnDrawItem);
-        SetupComboBox(_styleSelector, Enum.GetValues(typeof(DashStyle)).Cast<object>().ToArray(), StyleSelectorOnDrawItem);
+        SetupCustomComboBox(_thicknessSelector, [1], DrawThicknessSelectorItem);
+        SetupCustomComboBox(_colorSelector, [Color.Black], DrawColorSelectorItem);
+        SetupCustomComboBox(_styleSelector, Enum.GetValues(typeof(DashStyle)).Cast<object>().ToArray(), DrawLineStyleSelectorItem);
     }
 
-    private void SetupComboBox(ToolStripComboBox toolStrip, object[] items, DrawItemEventHandler handler)
+    private void SetupCustomComboBox(ToolStripComboBox toolStrip, object[] items, DrawItemEventHandler handler)
     {
         toolStrip.Items.AddRange(items);
         toolStrip.ComboBox.DrawMode = DrawMode.OwnerDrawFixed;
@@ -28,48 +28,30 @@ public partial class MainWindow : Form
         toolStrip.ComboBox.SelectedIndex = 0;
     }
 
-    private void ThicknessSelectorOnDrawItem(object sender, DrawItemEventArgs e)
+    private void DrawThicknessSelectorItem(object sender, DrawItemEventArgs e)
     {
         if (sender is ComboBox comboBox)
         {
             e.Graphics.DrawRectangle(BlackPan, e.Bounds);
-            DrawLineCenter(e.Graphics, e.Bounds, (int)comboBox.Items[e.Index]);
+            DrawCenteredLinePreview(e.Graphics, e.Bounds, (int)comboBox.Items[e.Index]);
         }
     }
 
-    private void DrawLineCenter(Graphics graphics, Rectangle bounds, int size)
+    private void DrawCenteredLinePreview(Graphics graphics, Rectangle bounds, int size)
     {
-        CalculateStartAndEndPoints(bounds, out Point start, out Point end);
+        PointUtils.CalculateHorizontalCenterLinePoints(bounds, out Point start, out Point end);
         Pen pen = new Pen(Color.Black, size);
         graphics.DrawLine(pen, start, end);
     }
 
     private void DrawLineCenter(Graphics graphics, Rectangle bounds, DashStyle style)
     {
-        CalculateStartAndEndPoints(bounds, out Point start, out Point end);
-        Pen pen = new Pen(Color.Black, 1);
-        pen.DashStyle = style;
+        PointUtils.CalculateHorizontalCenterLinePoints(bounds, out Point start, out Point end);
+        Pen pen = new Pen(Color.Black, 1) { DashStyle = style };
         graphics.DrawLine(pen, start, end);
     }
 
-    private void CalculateStartAndEndPoints(Rectangle bounds, out Point start, out Point end)
-    {
-        int heightOfLine = CalculateHalf(bounds.Height);
-        int deltaSideOfLine = CalculateQuarter(bounds.Width);
-        start = new Point(bounds.Left + deltaSideOfLine, bounds.Top + heightOfLine);
-        end = new Point(bounds.Right - deltaSideOfLine, bounds.Top + heightOfLine);
-    }
-
-    private int CalculateQuarter(int interval)
-    {
-        return interval / 4;
-    }
-    private int CalculateHalf(int interval)
-    {
-        return interval / 2;
-    }
-
-    private void ColorSelectorOnDrawItem(object sender, DrawItemEventArgs e)
+    private void DrawColorSelectorItem(object sender, DrawItemEventArgs e)
     {
         if (sender is ComboBox comboBox)
         {
@@ -79,7 +61,7 @@ public partial class MainWindow : Form
         }
     }
 
-    private void StyleSelectorOnDrawItem(object sender, DrawItemEventArgs e)
+    private void DrawLineStyleSelectorItem(object sender, DrawItemEventArgs e)
     {
         if (sender is ComboBox comboBox)
         {
@@ -88,7 +70,7 @@ public partial class MainWindow : Form
         }
     }
 
-    private void CanvasOwnerPaint(object sender, PaintEventArgs e)
+    private void RedrawCanvas(object sender, PaintEventArgs e)
     {
         e.Graphics.Clear(Color.White);
         foreach (LineImpl line in _lines)
@@ -106,7 +88,7 @@ public partial class MainWindow : Form
         }
     }
 
-    private void CanvasOwnerMouseUp(object sender, MouseEventArgs e)
+    private void HandleCanvasMouseUp(object sender, MouseEventArgs e)
     {
         if (e.Button != MouseButtons.Left)
         {
@@ -130,14 +112,14 @@ public partial class MainWindow : Form
         }
     }
 
-    private void CanvasOwnerMouseDown(object sender, MouseEventArgs e)
+    private void HandleCanvasMouseDown(object sender, MouseEventArgs e)
     {
         if (e.Button != MouseButtons.Left)
         {
             return;
         }
 
-        LineImpl impl = _lines.Find(l => PointsMath.IsPointOnLine(e.Location, l.StartPoint, l.EndPoint));
+        LineImpl impl = _lines.Find(l => PointUtils.IsPointNearLine(e.Location, l.StartPoint, l.EndPoint));
 
         if (impl != null)
         {
@@ -188,7 +170,7 @@ public partial class MainWindow : Form
         _canvasOwner.Invalidate();
     }
 
-    private void CanvasOwnerMouseMove(object sender, MouseEventArgs e)
+    private void HandleCanvasMouseMove(object sender, MouseEventArgs e)
     {
         if (e.Button != MouseButtons.Left)
         {
@@ -228,7 +210,7 @@ public partial class MainWindow : Form
         }
     }
 
-    private void SaveButtonClick(object sender, EventArgs e)
+    private void SaveLinesToFile(object sender, EventArgs e)
     {
         if (saveFolderDialog.ShowDialog() == DialogResult.OK)
         {
@@ -246,7 +228,7 @@ public partial class MainWindow : Form
         }
     }
 
-    private void LoadButtonClick(object sender, EventArgs e)
+    private void LoadLinesFromFile(object sender, EventArgs e)
     {
         List<LineImpl> backupLines = new List<LineImpl>(_lines);
         if (openFolderDialog.ShowDialog() == DialogResult.OK)
@@ -270,7 +252,7 @@ public partial class MainWindow : Form
         }
     }
 
-    private void ClearButtonOnClick(object sender, EventArgs e)
+    private void ClearCanvas(object sender, EventArgs e)
     {
         _lines.Clear();
         if (_selectLine != null)

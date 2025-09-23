@@ -83,7 +83,7 @@ partial class MainWindow
         _loadButton.Name = "_loadButton";
         _loadButton.Size = new Size(65, 22);
         _loadButton.Text = "Загрузить";
-        _loadButton.Click += LoadButtonClick;
+        _loadButton.Click += LoadLinesFromFile;
         // 
         // _saveButton
         // 
@@ -91,7 +91,7 @@ partial class MainWindow
         _saveButton.Name = "_saveButton";
         _saveButton.Size = new Size(70, 22);
         _saveButton.Text = "Сохранить";
-        _saveButton.Click += SaveButtonClick;
+        _saveButton.Click += SaveLinesToFile;
         // 
         // _toolStripSeparator1
         // 
@@ -144,10 +144,10 @@ partial class MainWindow
         _canvasOwner.Size = new Size(800, 612);
         _canvasOwner.TabIndex = 1;
         _canvasOwner.TabStop = false;
-        _canvasOwner.Paint += CanvasOwnerPaint;
-        _canvasOwner.MouseDown += CanvasOwnerMouseDown;
-        _canvasOwner.MouseMove += CanvasOwnerMouseMove;
-        _canvasOwner.MouseUp += CanvasOwnerMouseUp;
+        _canvasOwner.Paint += RedrawCanvas;
+        _canvasOwner.MouseDown += HandleCanvasMouseDown;
+        _canvasOwner.MouseMove += HandleCanvasMouseMove;
+        _canvasOwner.MouseUp += HandleCanvasMouseUp;
         // 
         // openFolderDialog
         // 
