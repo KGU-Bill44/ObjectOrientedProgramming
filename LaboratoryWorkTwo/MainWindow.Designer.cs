@@ -38,12 +38,15 @@ partial class MainWindow
         _styleSelector = new ToolStripComboBox();
         toolStripSeparator3 = new ToolStripSeparator();
         _colorSelector = new ToolStripComboBox();
-        toolStripButton1 = new ToolStripButton();
+        _colorInput = new ToolStripButton();
         toolStripSeparator2 = new ToolStripSeparator();
         _thicknessSelector = new ToolStripComboBox();
+        toolStripSeparator1 = new ToolStripSeparator();
+        toolStripComboBox1 = new ToolStripComboBox();
         _canvasOwner = new PictureBox();
         openFolderDialog = new OpenFileDialog();
         saveFolderDialog = new SaveFileDialog();
+        colorDialog = new ColorDialog();
         _mainTable.SuspendLayout();
         _controlsPanel.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)_canvasOwner).BeginInit();
@@ -69,7 +72,7 @@ partial class MainWindow
         // 
         _controlsPanel.Dock = DockStyle.Fill;
         _controlsPanel.ImageScalingSize = new Size(24, 24);
-        _controlsPanel.Items.AddRange(new ToolStripItem[] { _loadButton, _saveButton, _toolStripSeparator1, _styleSelector, toolStripSeparator3, _colorSelector, toolStripButton1, toolStripSeparator2, _thicknessSelector });
+        _controlsPanel.Items.AddRange(new ToolStripItem[] { _loadButton, _saveButton, _toolStripSeparator1, _styleSelector, toolStripSeparator3, _colorSelector, _colorInput, toolStripSeparator2, _thicknessSelector, toolStripSeparator1, toolStripComboBox1 });
         _controlsPanel.Location = new Point(0, 0);
         _controlsPanel.Name = "_controlsPanel";
         _controlsPanel.Padding = new Padding(0, 0, 2, 0);
@@ -115,14 +118,15 @@ partial class MainWindow
         _colorSelector.Name = "_colorSelector";
         _colorSelector.Size = new Size(75, 25);
         // 
-        // toolStripButton1
+        // _colorInput
         // 
-        toolStripButton1.DisplayStyle = ToolStripItemDisplayStyle.Image;
-        toolStripButton1.Image = (Image)resources.GetObject("toolStripButton1.Image");
-        toolStripButton1.ImageTransparentColor = Color.Magenta;
-        toolStripButton1.Name = "toolStripButton1";
-        toolStripButton1.Size = new Size(28, 22);
-        toolStripButton1.Text = "toolStripButton1";
+        _colorInput.DisplayStyle = ToolStripItemDisplayStyle.Image;
+        _colorInput.Image = (Image)resources.GetObject("_colorInput.Image");
+        _colorInput.ImageTransparentColor = Color.Magenta;
+        _colorInput.Name = "_colorInput";
+        _colorInput.Size = new Size(28, 22);
+        _colorInput.Text = "toolStripButton1";
+        _colorInput.Click += HandleColorSelectorClick;
         // 
         // toolStripSeparator2
         // 
@@ -131,9 +135,19 @@ partial class MainWindow
         // 
         // _thicknessSelector
         // 
-        _thicknessSelector.DropDownStyle = ComboBoxStyle.DropDownList;
         _thicknessSelector.Name = "_thicknessSelector";
         _thicknessSelector.Size = new Size(75, 25);
+        _thicknessSelector.KeyDown += HandleThicknessSelectorKeyDown;
+        // 
+        // toolStripSeparator1
+        // 
+        toolStripSeparator1.Name = "toolStripSeparator1";
+        toolStripSeparator1.Size = new Size(6, 25);
+        // 
+        // toolStripComboBox1
+        // 
+        toolStripComboBox1.Name = "toolStripComboBox1";
+        toolStripComboBox1.Size = new Size(121, 25);
         // 
         // _canvasOwner
         // 
@@ -189,9 +203,12 @@ partial class MainWindow
     private ToolStripComboBox _styleSelector;
     private ToolStripSeparator toolStripSeparator3;
     private ToolStripComboBox _colorSelector;
-    private ToolStripButton toolStripButton1;
     private ToolStripSeparator toolStripSeparator2;
     private ToolStripComboBox _thicknessSelector;
     private OpenFileDialog openFolderDialog;
     private SaveFileDialog saveFolderDialog;
+    private ToolStripSeparator toolStripSeparator1;
+    private ToolStripComboBox toolStripComboBox1;
+    private ToolStripButton _colorInput;
+    private ColorDialog colorDialog;
 }
