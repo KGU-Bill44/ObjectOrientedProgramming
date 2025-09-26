@@ -7,6 +7,7 @@ public partial class MainWindow : Form
     private List<DrawnObject> _drawnObjects;
     private LayoutDrawnObject _creatingObject;
     private Pen BlackPan = new Pen(Color.Black, 1);
+    private delegate void DrawShape(Graphics graphics, Rectangle bounds, Pen pen);
 
     public MainWindow()
     {
@@ -17,6 +18,7 @@ public partial class MainWindow : Form
         SetupCustomComboBox(_thicknessSelector, [1], DrawThicknessSelectorItem);
         SetupCustomComboBox(_colorSelector, [Color.Black], DrawColorSelectorItem);
         SetupCustomComboBox(_styleSelector, Enum.GetValues(typeof(DashStyle)).Cast<object>().ToArray(), DrawLineStyleSelectorItem);
+        SetupCustomComboBox(_shapeSelector, [ShapeGallery.DrawElipse, ShapeGallery.DrawLine, ShapeGallery.DrawRectangle, ShapeGallery.DrawPoint], DrawShapeSelectorItem);
     }
 
     private void SetupCustomComboBox(ToolStripComboBox toolStrip, object[] items, DrawItemEventHandler handler)
@@ -63,11 +65,16 @@ public partial class MainWindow : Form
         graphics.DrawLine(pen, start, end);
     }
 
+    private void DrawShapeSelectorItem(object sender, DrawItemEventArgs e)
+    {
+        (_shapeSelector.Items[e.Index] as DrawShape).Invoke(e.Graphics, e.Bounds, BlackPan);
+    }
+
     private void RedrawCanvas(object sender, PaintEventArgs e)
     {
-        e.Graphics.Clear(Color.White);
-        _drawnObjects.ForEach(obj => obj.OnDraw(e.Graphics, e.ClipRectangle));
-        _creatingObject?.OnDraw(e.Graphics, e.ClipRectangle);
+        //e.Graphics.Clear(Color.White);
+        //_drawnObjects.ForEach(obj => obj.OnDraw(e.Graphics, e.ClipRectangle));
+        //_creatingObject?.OnDraw(e.Graphics, e.ClipRectangle);
     }
 
     private void HandleCanvasMouseUp(object sender, MouseEventArgs e)
