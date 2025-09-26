@@ -23,6 +23,14 @@
             return (float)(area / lineLength);
         }
 
+        public static void CalculateCenterRectangle(Rectangle bounds, Size size, out Rectangle result)
+        {
+            int halfOfHeight = CalculateHalf(bounds.Height);
+            int halfOfWidth = CalculateHalf(bounds.Width);
+            Size halfOfSize = size / 2;
+            result = new Rectangle(halfOfWidth - halfOfSize.Width, halfOfHeight - halfOfSize.Height, size.Width, size.Width);
+        }
+
         public static float CalculateDistanceBetweenPoints(Point first, Point second)
         {
             return (float)Math.Sqrt(Math.Pow(first.X - second.X, 2) + Math.Pow(first.Y - second.Y, 2));
@@ -43,6 +51,15 @@
         public static int CalculateHalf(int interval)
         {
             return interval / 2;
+        }
+
+        public static Rectangle CalculateRectangle(Point p1, Point p2)
+        {
+            int x = Math.Min(p1.X, p2.X);
+            int y = Math.Min(p1.Y, p2.Y);
+            int width = Math.Abs(p1.X - p2.X);
+            int height = Math.Abs(p1.Y - p2.Y);
+            return new Rectangle(x, y, width, height);
         }
     }
 }

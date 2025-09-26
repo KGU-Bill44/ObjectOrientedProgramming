@@ -2,7 +2,9 @@
 {
     public static class ShapeGallery
     {
-        public static void DrawElipse(Graphics graphics, Rectangle bounds, Pen pen)
+        public delegate void DrawShape(Graphics graphics, Rectangle bounds, Pen pen);
+
+        public static void DrawEllipse(Graphics graphics, Rectangle bounds, Pen pen)
         {
             graphics.DrawEllipse(pen, bounds);
         }

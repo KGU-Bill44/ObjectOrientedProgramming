@@ -1,24 +1,24 @@
 using System.Drawing.Drawing2D;
+using static LaboratoryWorkTwo.ShapeGallery;
 
 namespace LaboratoryWorkTwo;
 
 public partial class MainWindow : Form
 {
-    private List<DrawnObject> _drawnObjects;
+    private LinkedList<DrawnObject> _drawnObjects;
     private LayoutDrawnObject _creatingObject;
     private Pen BlackPan = new Pen(Color.Black, 1);
-    private delegate void DrawShape(Graphics graphics, Rectangle bounds, Pen pen);
 
     public MainWindow()
     {
         InitializeComponent();
-        _drawnObjects = new List<DrawnObject>();
+        _drawnObjects = new LinkedList<DrawnObject>();
         _canvasOwner.CreateGraphics();
 
         SetupCustomComboBox(_thicknessSelector, [1], DrawThicknessSelectorItem);
         SetupCustomComboBox(_colorSelector, [Color.Black], DrawColorSelectorItem);
         SetupCustomComboBox(_styleSelector, Enum.GetValues(typeof(DashStyle)).Cast<object>().ToArray(), DrawLineStyleSelectorItem);
-        SetupCustomComboBox(_shapeSelector, [ShapeGallery.DrawElipse, ShapeGallery.DrawLine, ShapeGallery.DrawRectangle, ShapeGallery.DrawPoint], DrawShapeSelectorItem);
+        SetupCustomComboBox(_shapeSelector, (DrawShape[])[DrawEllipse,DrawLine,DrawRectangle], DrawShapeSelectorItem);
     }
 
     private void SetupCustomComboBox(ToolStripComboBox toolStrip, object[] items, DrawItemEventHandler handler)
@@ -67,21 +67,27 @@ public partial class MainWindow : Form
 
     private void DrawShapeSelectorItem(object sender, DrawItemEventArgs e)
     {
-        (_shapeSelector.Items[e.Index] as DrawShape).Invoke(e.Graphics, e.Bounds, BlackPan);
+        e.Graphics.DrawRectangle(BlackPan, e.Bounds);
+        PointUtils.CalculateCenterRectangle(e.Bounds, new Size(15, 15), out Rectangle prototype);
+        prototype.Offset(new Point(0, e.Bounds.Y));
+        (_shapeSelector.Items[e.Index] as DrawShape).Invoke(e.Graphics, prototype, BlackPan);
     }
 
     private void RedrawCanvas(object sender, PaintEventArgs e)
     {
-        //e.Graphics.Clear(Color.White);
-        //_drawnObjects.ForEach(obj => obj.OnDraw(e.Graphics, e.ClipRectangle));
-        //_creatingObject?.OnDraw(e.Graphics, e.ClipRectangle);
+        e.Graphics.Clear(Color.White);
+        foreach (DrawnObject item in _drawnObjects)
+        {
+            item.OnDraw(e.Graphics, e.ClipRectangle);
+        };
+        _creatingObject?.OnDraw(e.Graphics, e.ClipRectangle);
     }
 
     private void HandleCanvasMouseUp(object sender, MouseEventArgs e)
     {
         if (e.Button == MouseButtons.Left)
         {
-            _drawnObjects.Add(_creatingObject.Create());
+            _drawnObjects.AddLast(_creatingObject.Create());
             _creatingObject = null;
         }
     }
@@ -93,7 +99,7 @@ public partial class MainWindow : Form
             _creatingObject = new LayoutDrawnObject(e.Location, e.Location,
                 (int)_thicknessSelector.SelectedItem,
                 (Color)_colorSelector.SelectedItem,
-                (DashStyle)_styleSelector.SelectedItem);
+                (DashStyle)_styleSelector.SelectedItem, (DrawShape)_shapeSelector.SelectedItem);
         }
     }
 
@@ -109,6 +115,10 @@ public partial class MainWindow : Form
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);
+        if (e.KeyData == (Keys.Control | Keys.Z))
+        {
+            UndoLastShape();
+        }
     }
 
     private void SaveLinesToFile(object sender, EventArgs e)
@@ -137,9 +147,26 @@ public partial class MainWindow : Form
         {
             if (int.TryParse(_thicknessSelector.Text, out int someInt))
             {
-                _thicknessSelector.SelectedIndex = _thicknessSelector.Items.Add(someInt);
-                ActiveControl = null;
+                if (someInt > 0 && someInt < 16)
+                {
+                    int indexOfValue = _thicknessSelector.Items.IndexOf(someInt);
+                    _thicknessSelector.SelectedIndex = indexOfValue != -1 ? indexOfValue : _thicknessSelector.Items.Add(someInt);
+                }
+                else
+                {
+                    _thicknessSelector.SelectedIndex = 0;
+                }
             }
+            ActiveControl = null;
+        }
+    }
+
+    private void UndoLastShape()
+    {
+        if (_drawnObjects.Any())
+        {
+            _drawnObjects.RemoveLast();
+            _canvasOwner.Invalidate();
         }
     }
 }
