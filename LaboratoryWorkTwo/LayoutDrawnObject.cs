@@ -29,7 +29,7 @@ public class LayoutDrawnObject : IDrawable
 
     public void OnDraw(Graphics graphics, Rectangle clipRectangle)
     {
-        _drawShape.Invoke(graphics, PointUtils.CalculateRectangle(_startPoint, _endPoint), new Pen(_color, _thickness) { DashStyle = _dashStyle });
+        _drawShape.Invoke(graphics, _startPoint, _endPoint, new Pen(_color, _thickness) { DashStyle = _dashStyle });
     }
 
     public DrawnObject Create()

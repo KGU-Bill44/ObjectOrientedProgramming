@@ -18,7 +18,7 @@ public partial class MainWindow : Form
         SetupCustomComboBox(_thicknessSelector, [1], DrawThicknessSelectorItem);
         SetupCustomComboBox(_colorSelector, [Color.Black], DrawColorSelectorItem);
         SetupCustomComboBox(_styleSelector, Enum.GetValues(typeof(DashStyle)).Cast<object>().ToArray(), DrawLineStyleSelectorItem);
-        SetupCustomComboBox(_shapeSelector, (DrawShape[])[DrawEllipse,DrawLine,DrawRectangle], DrawShapeSelectorItem);
+        SetupCustomComboBox(_shapeSelector, (DrawShape[])[DrawEllipse, DrawLine, DrawRectangle], DrawShapeSelectorItem);
     }
 
     private void SetupCustomComboBox(ToolStripComboBox toolStrip, object[] items, DrawItemEventHandler handler)
@@ -70,7 +70,7 @@ public partial class MainWindow : Form
         e.Graphics.DrawRectangle(BlackPan, e.Bounds);
         PointUtils.CalculateCenterRectangle(e.Bounds, new Size(15, 15), out Rectangle prototype);
         prototype.Offset(new Point(0, e.Bounds.Y));
-        (_shapeSelector.Items[e.Index] as DrawShape).Invoke(e.Graphics, prototype, BlackPan);
+        (_shapeSelector.Items[e.Index] as DrawShape).Invoke(e.Graphics, prototype.Location, Point.Add(prototype.Location, prototype.Size), BlackPan);
     }
 
     private void RedrawCanvas(object sender, PaintEventArgs e)
