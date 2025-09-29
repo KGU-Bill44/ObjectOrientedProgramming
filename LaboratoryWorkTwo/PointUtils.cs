@@ -53,13 +53,19 @@
             return interval / 2;
         }
 
-        public static Rectangle CalculateRectangle(Point p1, Point p2)
+        public static Rectangle CalculateRectangle(Point firstPoint, Point secondPoint)
         {
-            int x = Math.Min(p1.X, p2.X);
-            int y = Math.Min(p1.Y, p2.Y);
-            int width = Math.Abs(p1.X - p2.X);
-            int height = Math.Abs(p1.Y - p2.Y);
+            int x = Math.Min(firstPoint.X, secondPoint.X);
+            int y = Math.Min(firstPoint.Y, secondPoint.Y);
+            int width = Math.Abs(firstPoint.X - secondPoint.X);
+            int height = Math.Abs(firstPoint.Y - secondPoint.Y);
             return new Rectangle(x, y, width, height);
+        }
+        
+        public static Rectangle CalculateRectangle(Point firstPoint, int thickness)
+        {
+            int halfThickness = CalculateHalf(thickness);
+            return new Rectangle(firstPoint.X - halfThickness, firstPoint.Y - halfThickness, thickness, thickness);
         }
     }
 }

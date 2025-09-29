@@ -8,6 +8,7 @@ public partial class MainWindow : Form
     private LinkedList<DrawnObject> _drawnObjects;
     private LayoutDrawnObject _creatingObject;
     private Pen BlackPan = new Pen(Color.Black, 1);
+    private DrawingToolMode _drawToolMode;
 
     public MainWindow()
     {
@@ -17,8 +18,10 @@ public partial class MainWindow : Form
 
         SetupCustomComboBox(_thicknessSelector, [1], DrawThicknessSelectorItem);
         SetupCustomComboBox(_colorSelector, [Color.Black], DrawColorSelectorItem);
-        SetupCustomComboBox(_styleSelector, Enum.GetValues(typeof(DashStyle)).Cast<object>().ToArray(), DrawLineStyleSelectorItem);
-        SetupCustomComboBox(_shapeSelector, (DrawShape[])[DrawEllipse, DrawLine, DrawRectangle], DrawShapeSelectorItem);
+        SetupCustomComboBox(_styleSelector, Enum.GetValues(typeof(DashStyle)).Cast<object>().ToArray(),
+            DrawLineStyleSelectorItem);
+        SetupCustomComboBox(_shapeSelector, (DrawShape[]) [DrawEllipse, DrawLine, DrawRectangle],
+            DrawShapeSelectorItem);
     }
 
     private void SetupCustomComboBox(ToolStripComboBox toolStrip, object[] items, DrawItemEventHandler handler)
@@ -70,7 +73,8 @@ public partial class MainWindow : Form
         e.Graphics.DrawRectangle(BlackPan, e.Bounds);
         PointUtils.CalculateCenterRectangle(e.Bounds, new Size(15, 15), out Rectangle prototype);
         prototype.Offset(new Point(0, e.Bounds.Y));
-        (_shapeSelector.Items[e.Index] as DrawShape).Invoke(e.Graphics, prototype.Location, Point.Add(prototype.Location, prototype.Size), BlackPan);
+        (_shapeSelector.Items[e.Index] as DrawShape).Invoke(e.Graphics, prototype.Location,
+            Point.Add(prototype.Location, prototype.Size), BlackPan);
     }
 
     private void RedrawCanvas(object sender, PaintEventArgs e)
@@ -79,7 +83,8 @@ public partial class MainWindow : Form
         foreach (DrawnObject item in _drawnObjects)
         {
             item.OnDraw(e.Graphics, e.ClipRectangle);
-        };
+        }
+
         _creatingObject?.OnDraw(e.Graphics, e.ClipRectangle);
     }
 
@@ -96,10 +101,27 @@ public partial class MainWindow : Form
     {
         if (e.Button == MouseButtons.Left)
         {
-            _creatingObject = new LayoutDrawnObject(e.Location, e.Location,
-                (int)_thicknessSelector.SelectedItem,
-                (Color)_colorSelector.SelectedItem,
-                (DashStyle)_styleSelector.SelectedItem, (DrawShape)_shapeSelector.SelectedItem);
+            switch (_drawToolMode)
+            {
+                case DrawingToolMode.Shape:
+                    _creatingObject = new ShapeDrawnObject(e.Location, e.Location,
+                        (int)_thicknessSelector.SelectedItem,
+                        (Color)_colorSelector.SelectedItem,
+                        (DashStyle)_styleSelector.SelectedItem, (DrawShape)_shapeSelector.SelectedItem);
+                    break;
+                case DrawingToolMode.Eraser:
+                    break;
+                case DrawingToolMode.FreeDrawing:
+                    _creatingObject = new FreeLayoutDrawnObject(e.Location,
+                        (int)_thicknessSelector.SelectedItem,
+                        (Color)_colorSelector.SelectedItem,
+                        (DashStyle)_styleSelector.SelectedItem);
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+
+            _canvasOwner.Invalidate();
         }
     }
 
@@ -107,7 +129,16 @@ public partial class MainWindow : Form
     {
         if (e.Button == MouseButtons.Left)
         {
-            _creatingObject.EndPoint = e.Location;
+            switch (_creatingObject)
+            {
+                case ShapeDrawnObject creatingObject:
+                    creatingObject.EndPoint = e.Location;
+                    break;
+                case FreeLayoutDrawnObject creatingObject:
+                    creatingObject.AddPoint(e.Location);
+                    break;
+            }
+
             _canvasOwner.Invalidate();
         }
     }
@@ -123,12 +154,10 @@ public partial class MainWindow : Form
 
     private void SaveLinesToFile(object sender, EventArgs e)
     {
-
     }
 
     private void LoadLinesFromFile(object sender, EventArgs e)
     {
-
     }
 
     private void HandleColorSelectorClick(object sender, EventArgs e)
@@ -150,13 +179,15 @@ public partial class MainWindow : Form
                 if (someInt > 0 && someInt < 16)
                 {
                     int indexOfValue = _thicknessSelector.Items.IndexOf(someInt);
-                    _thicknessSelector.SelectedIndex = indexOfValue != -1 ? indexOfValue : _thicknessSelector.Items.Add(someInt);
+                    _thicknessSelector.SelectedIndex =
+                        indexOfValue != -1 ? indexOfValue : _thicknessSelector.Items.Add(someInt);
                 }
                 else
                 {
                     _thicknessSelector.SelectedIndex = 0;
                 }
             }
+
             ActiveControl = null;
         }
     }
@@ -168,5 +199,10 @@ public partial class MainWindow : Form
             _drawnObjects.RemoveLast();
             _canvasOwner.Invalidate();
         }
+    }
+
+    private void GotFocus(object sender, EventArgs e)
+    {
+        _drawToolMode = (DrawingToolMode)Enum.Parse(typeof(DrawingToolMode), (string)(sender as ToolStripItem).Tag);
     }
 }

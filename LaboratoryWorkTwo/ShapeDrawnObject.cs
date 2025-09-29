@@ -1,0 +1,33 @@
+﻿using System.Drawing.Drawing2D;
+using static LaboratoryWorkTwo.ShapeGallery;
+
+namespace LaboratoryWorkTwo;
+
+public class ShapeDrawnObject : LayoutDrawnObject
+{
+    private readonly Point _startPoint;
+    private Point _endPoint;
+    private readonly DrawShape _drawShape;
+
+    public ShapeDrawnObject(Point startPoint, Point endPoint, int thickness, Color color, DashStyle dashStyle, DrawShape selected) : base(thickness, color, dashStyle)
+    {
+        _startPoint = startPoint;
+        _endPoint = endPoint;
+        _drawShape = selected;
+    }
+
+    public Point EndPoint
+    {
+        set => _endPoint = value;
+    }
+
+    public override void OnDraw(Graphics graphics, Rectangle clipRectangle)
+    {
+        _drawShape.Invoke(graphics, _startPoint, _endPoint, new Pen(Color, Thickness) { DashStyle = DashStyle });
+    }
+
+    public override ShapeObject Create()
+    {
+        return new ShapeObject(_startPoint, _endPoint, Thickness, Color, DashStyle, _drawShape);
+    }
+}

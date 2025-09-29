@@ -43,13 +43,13 @@ partial class MainWindow
         _thicknessSelector = new ToolStripComboBox();
         toolStripSeparator1 = new ToolStripSeparator();
         _shapeSelector = new ToolStripComboBox();
+        toolStripSeparator4 = new ToolStripSeparator();
+        pointerDrawer = new ToolStripButton();
+        eraser = new ToolStripButton();
         _canvasOwner = new PictureBox();
         openFolderDialog = new OpenFileDialog();
         saveFolderDialog = new SaveFileDialog();
         colorDialog = new ColorDialog();
-        toolStripSeparator4 = new ToolStripSeparator();
-        pointerDrawer = new ToolStripButton();
-        toolStripButton1 = new ToolStripButton();
         _mainTable.SuspendLayout();
         _controlsPanel.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)_canvasOwner).BeginInit();
@@ -75,7 +75,7 @@ partial class MainWindow
         // 
         _controlsPanel.Dock = DockStyle.Fill;
         _controlsPanel.ImageScalingSize = new Size(24, 24);
-        _controlsPanel.Items.AddRange(new ToolStripItem[] { _loadButton, _saveButton, _toolStripSeparator1, _styleSelector, toolStripSeparator3, _colorSelector, _colorInput, toolStripSeparator2, _thicknessSelector, toolStripSeparator1, _shapeSelector, toolStripSeparator4, pointerDrawer, toolStripButton1 });
+        _controlsPanel.Items.AddRange(new ToolStripItem[] { _loadButton, _saveButton, _toolStripSeparator1, _styleSelector, toolStripSeparator3, _colorSelector, _colorInput, toolStripSeparator2, _thicknessSelector, toolStripSeparator1, _shapeSelector, toolStripSeparator4, pointerDrawer, eraser });
         _controlsPanel.Location = new Point(0, 0);
         _controlsPanel.Name = "_controlsPanel";
         _controlsPanel.Padding = new Padding(0, 0, 2, 0);
@@ -140,6 +140,7 @@ partial class MainWindow
         // 
         _thicknessSelector.Name = "_thicknessSelector";
         _thicknessSelector.Size = new Size(75, 25);
+        _thicknessSelector.Tag = "";
         _thicknessSelector.KeyDown += HandleThicknessSelectorKeyDown;
         // 
         // toolStripSeparator1
@@ -152,6 +153,35 @@ partial class MainWindow
         _shapeSelector.DropDownStyle = ComboBoxStyle.DropDownList;
         _shapeSelector.Name = "_shapeSelector";
         _shapeSelector.Size = new Size(75, 25);
+        _shapeSelector.Tag = "Shape";
+        _shapeSelector.Enter += GotFocus;
+        // 
+        // toolStripSeparator4
+        // 
+        toolStripSeparator4.Name = "toolStripSeparator4";
+        toolStripSeparator4.Size = new Size(6, 25);
+        // 
+        // pointerDrawer
+        // 
+        pointerDrawer.DisplayStyle = ToolStripItemDisplayStyle.Image;
+        pointerDrawer.Image = (Image)resources.GetObject("pointerDrawer.Image");
+        pointerDrawer.ImageTransparentColor = Color.Magenta;
+        pointerDrawer.Name = "pointerDrawer";
+        pointerDrawer.Size = new Size(28, 22);
+        pointerDrawer.Tag = "FreeDrawing";
+        pointerDrawer.Text = "Режим ручки";
+        pointerDrawer.Click += GotFocus;
+        // 
+        // eraser
+        // 
+        eraser.DisplayStyle = ToolStripItemDisplayStyle.Image;
+        eraser.Image = (Image)resources.GetObject("eraser.Image");
+        eraser.ImageTransparentColor = Color.Magenta;
+        eraser.Name = "eraser";
+        eraser.Size = new Size(28, 22);
+        eraser.Tag = "Eraser";
+        eraser.Text = "Ластик";
+        eraser.Click += GotFocus;
         // 
         // _canvasOwner
         // 
@@ -177,29 +207,6 @@ partial class MainWindow
         // 
         saveFolderDialog.Filter = "| *.txt";
         saveFolderDialog.ShowHiddenFiles = true;
-        // 
-        // toolStripSeparator4
-        // 
-        toolStripSeparator4.Name = "toolStripSeparator4";
-        toolStripSeparator4.Size = new Size(6, 25);
-        // 
-        // pointerDrawer
-        // 
-        pointerDrawer.DisplayStyle = ToolStripItemDisplayStyle.Image;
-        pointerDrawer.Image = (Image)resources.GetObject("pointerDrawer.Image");
-        pointerDrawer.ImageTransparentColor = Color.Magenta;
-        pointerDrawer.Name = "pointerDrawer";
-        pointerDrawer.Size = new Size(28, 22);
-        pointerDrawer.Text = "Режим ручки";
-        // 
-        // toolStripButton1
-        // 
-        toolStripButton1.DisplayStyle = ToolStripItemDisplayStyle.Image;
-        toolStripButton1.Image = (Image)resources.GetObject("toolStripButton1.Image");
-        toolStripButton1.ImageTransparentColor = Color.Magenta;
-        toolStripButton1.Name = "toolStripButton1";
-        toolStripButton1.Size = new Size(28, 22);
-        toolStripButton1.Text = "toolStripButton1";
         // 
         // MainWindow
         // 
@@ -240,5 +247,5 @@ partial class MainWindow
     private ColorDialog colorDialog;
     private ToolStripSeparator toolStripSeparator4;
     private ToolStripButton pointerDrawer;
-    private ToolStripButton toolStripButton1;
+    private ToolStripButton eraser;
 }
