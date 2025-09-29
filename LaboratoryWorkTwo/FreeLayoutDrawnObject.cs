@@ -26,13 +26,13 @@ public class FreeLayoutDrawnObject : LayoutDrawnObject
             DashStyle = dashStyle
         };
         
-        if (_listOfPoints.Count < 2)
+        if (points.Count < 2)
         {
-            graphics.FillEllipse(pen.Brush, PointUtils.CalculateRectangle(_listOfPoints.FirstOrDefault(new Point(0, 0)), thickness));
+            graphics.FillEllipse(pen.Brush, PointUtils.CalculateRectangle(points.FirstOrDefault(new Point(0, 0)), thickness));
         }
         else
         {
-            graphics.DrawCurve(pen, _listOfPoints.ToArray());
+            graphics.DrawCurve(pen, points.ToArray());
         }
     }
 
