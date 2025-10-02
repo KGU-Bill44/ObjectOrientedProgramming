@@ -154,7 +154,7 @@ partial class MainWindow
         _shapeSelector.Name = "_shapeSelector";
         _shapeSelector.Size = new Size(75, 25);
         _shapeSelector.Tag = "Shape";
-        _shapeSelector.Enter += GotFocus;
+        _shapeSelector.Click += GotFocus;
         // 
         // toolStripSeparator4
         // 

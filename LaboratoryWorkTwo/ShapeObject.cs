@@ -22,4 +22,9 @@ public class ShapeObject : DrawnObject
     {
         _drawShape.Invoke(graphics, _startPoint, _endPoint, new Pen(Color, Thickness) { DashStyle = DashStyle });
     }
+
+    public override bool Includes(Point point)
+    {
+        return PointUtils.CalculateRectangle(_startPoint, _endPoint).Contains(point);
+    }
 }

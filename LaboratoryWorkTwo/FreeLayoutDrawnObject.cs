@@ -18,6 +18,11 @@ public class FreeLayoutDrawnObject : LayoutDrawnObject
         DrawPoints(_listOfPoints, Color, Thickness, DashStyle, graphics, clipRectangle);
     }
 
+    public override bool Includes(Point point)
+    {
+        return _listOfPoints.Exists(p => PointUtils.IsPointNear(point, p));
+    }
+
     private void DrawPoints(List<Point> points, Color color, int thickness, DashStyle dashStyle, Graphics graphics,
         Rectangle clipRectangle)
     {

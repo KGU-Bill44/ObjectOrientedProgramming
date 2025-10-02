@@ -26,6 +26,11 @@ public class ShapeDrawnObject : LayoutDrawnObject
         _drawShape.Invoke(graphics, _startPoint, _endPoint, new Pen(Color, Thickness) { DashStyle = DashStyle });
     }
 
+    public override bool Includes(Point point)
+    {
+        return PointUtils.CalculateRectangle(_startPoint, _endPoint).Contains(point);
+    }
+
     public override ShapeObject Create()
     {
         return new ShapeObject(_startPoint, _endPoint, Thickness, Color, DashStyle, _drawShape);

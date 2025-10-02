@@ -20,5 +20,6 @@ public abstract class LayoutDrawnObject : IDrawable
     protected DashStyle DashStyle => _dashStyle;
 
     public abstract void OnDraw(Graphics graphics, Rectangle clipRectangle);
+    public abstract bool Includes(Point point);
     public abstract DrawnObject Create();
 }

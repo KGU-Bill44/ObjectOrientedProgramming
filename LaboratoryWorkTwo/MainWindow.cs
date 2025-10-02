@@ -90,11 +90,11 @@ public partial class MainWindow : Form
 
     private void HandleCanvasMouseUp(object sender, MouseEventArgs e)
     {
-        if (e.Button == MouseButtons.Left)
-        {
-            _drawnObjects.AddLast(_creatingObject.Create());
-            _creatingObject = null;
-        }
+        if (_drawToolMode == DrawingToolMode.Eraser || 
+            e.Button != MouseButtons.Left || 
+            _creatingObject == null) return;
+        _drawnObjects.AddLast(_creatingObject.Create());
+        _creatingObject = null;
     }
 
     private void HandleCanvasMouseDown(object sender, MouseEventArgs e)
@@ -110,6 +110,7 @@ public partial class MainWindow : Form
                         (DashStyle)_styleSelector.SelectedItem, (DrawShape)_shapeSelector.SelectedItem);
                     break;
                 case DrawingToolMode.Eraser:
+                    RemoveImageByLocation(e.Location);
                     break;
                 case DrawingToolMode.FreeDrawing:
                     _creatingObject = new FreeLayoutDrawnObject(e.Location,
@@ -129,14 +130,21 @@ public partial class MainWindow : Form
     {
         if (e.Button == MouseButtons.Left)
         {
-            switch (_creatingObject)
+            if (_drawToolMode == DrawingToolMode.Eraser)
             {
-                case ShapeDrawnObject creatingObject:
-                    creatingObject.EndPoint = e.Location;
-                    break;
-                case FreeLayoutDrawnObject creatingObject:
-                    creatingObject.AddPoint(e.Location);
-                    break;
+                RemoveImageByLocation(e.Location);
+            }
+            else
+            {
+                switch (_creatingObject)
+                {
+                    case ShapeDrawnObject creatingObject:
+                        creatingObject.EndPoint = e.Location;
+                        break;
+                    case FreeLayoutDrawnObject creatingObject:
+                        creatingObject.AddPoint(e.Location);
+                        break;
+                }
             }
 
             _canvasOwner.Invalidate();
@@ -204,5 +212,11 @@ public partial class MainWindow : Form
     private void GotFocus(object sender, EventArgs e)
     {
         _drawToolMode = (DrawingToolMode)Enum.Parse(typeof(DrawingToolMode), (string)(sender as ToolStripItem).Tag);
+    }
+
+    private void RemoveImageByLocation(Point point)
+    {
+        DrawnObject @do = _drawnObjects.FirstOrDefault(@do => @do.Includes(point), null);
+        _drawnObjects.Remove(@do);
     }
 }

@@ -19,4 +19,9 @@ public class FreeDrawnObject : DrawnObject
     {
         _drawPoints.Invoke(_points, Color, Thickness, DashStyle, graphics, clipRectangle);
     }
+
+    public override bool Includes(Point point)
+    {
+        return _points.Exists(p => PointUtils.IsPointNear(point, p));
+    }
 }

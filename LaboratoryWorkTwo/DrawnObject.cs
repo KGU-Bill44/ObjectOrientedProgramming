@@ -20,4 +20,5 @@ public abstract class DrawnObject : IDrawable
     public DashStyle DashStyle => _dashStyle;
 
     public abstract void OnDraw(Graphics graphics, Rectangle clipRectangle);
+    public abstract bool Includes(Point point);
 }
