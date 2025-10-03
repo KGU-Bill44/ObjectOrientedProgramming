@@ -231,6 +231,23 @@ public partial class MainWindow : Form
     {
         ToolStripItem item = sender as ToolStripItem;
         _drawToolMode = (DrawingToolMode)Enum.Parse(typeof(DrawingToolMode), (string)(item).Tag);
+
+        pointerDrawer.BackColor = SystemColors.Window;
+        eraser.BackColor = SystemColors.Window;
+        _shapeSelector.BackColor = SystemColors.Window;
+
+        switch (_drawToolMode)
+        {
+            case DrawingToolMode.FreeDrawing:
+                pointerDrawer.BackColor = SystemColors.ActiveCaption;
+                break;
+            case DrawingToolMode.Eraser:
+                eraser.BackColor = SystemColors.ActiveCaption;
+                break;
+            case DrawingToolMode.Shape:
+                _shapeSelector.BackColor = SystemColors.ActiveCaption;
+                break;
+        }
     }
 
     private void RemoveImageByLocation(Point point)
