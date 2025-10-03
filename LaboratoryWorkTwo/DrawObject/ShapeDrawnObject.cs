@@ -3,22 +3,41 @@ using static LaboratoryWorkTwo.DrawObject.ShapeGallery;
 
 namespace LaboratoryWorkTwo.DrawObject;
 
-public class ShapeDrawnObject : LayoutDrawnObject
+public class ShapeDrawnObject : DrawnObject
 {
-    private readonly Point _startPoint;
+    private Point _startPoint;
     private Point _endPoint;
-    private readonly DrawShape _drawShape;
+    private DrawShape _drawShape;
 
-    public ShapeDrawnObject(Point startPoint, Point endPoint, int thickness, Color color, DashStyle dashStyle, DrawShape selected) : base(thickness, color, dashStyle)
+    public ShapeDrawnObject()
+    {
+    }
+    
+    public ShapeDrawnObject(Point startPoint, Point endPoint, int thickness, Color color, DashStyle dashStyle,
+        DrawShape drawShape)
+        : base(thickness, color, dashStyle)
     {
         _startPoint = startPoint;
         _endPoint = endPoint;
-        _drawShape = selected;
+        _drawShape = drawShape;
     }
 
+    public Point StartPoint
+    {
+        get => _startPoint;
+        set => _startPoint = value;
+    }
+    
     public Point EndPoint
     {
+        get => _endPoint;
         set => _endPoint = value;
+    }
+
+    public string ShapeName
+    {
+        get => DelegateName[_drawShape];
+        set => _drawShape = NameDelegate[value];
     }
 
     public override void OnDraw(Graphics graphics, Rectangle clipRectangle)
@@ -29,10 +48,5 @@ public class ShapeDrawnObject : LayoutDrawnObject
     public override bool Includes(Point point)
     {
         return PointUtils.CalculateRectangle(_startPoint, _endPoint).Contains(point);
-    }
-
-    public override ShapeObject Create()
-    {
-        return new ShapeObject(_startPoint, _endPoint, Thickness, Color, DashStyle, _drawShape);
     }
 }

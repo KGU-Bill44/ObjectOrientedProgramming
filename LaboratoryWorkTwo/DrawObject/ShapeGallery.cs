@@ -1,4 +1,6 @@
-﻿namespace LaboratoryWorkTwo.DrawObject
+﻿using System.Drawing.Drawing2D;
+
+namespace LaboratoryWorkTwo.DrawObject
 {
     public static class ShapeGallery
     {
@@ -29,6 +31,26 @@
         public static void DrawLine(Graphics graphics, Point start, Point end, Pen pen)
         {
             graphics.DrawLine(pen, start, end);
+        }
+
+        public static void DrawPoints(List<Point> points, Color color, int thickness, DashStyle dashStyle,
+            Graphics graphics,
+            Rectangle clipRectangle)
+        {
+            Pen pen = new Pen(color, thickness)
+            {
+                DashStyle = dashStyle
+            };
+
+            if (points.Count < 2)
+            {
+                graphics.FillEllipse(pen.Brush,
+                    PointUtils.CalculateRectangle(points.FirstOrDefault(new Point(0, 0)), thickness));
+            }
+            else
+            {
+                graphics.DrawCurve(pen, points.ToArray());
+            }
         }
     }
 }

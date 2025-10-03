@@ -1,5 +1,6 @@
 using System.Drawing.Drawing2D;
 using LaboratoryWorkTwo.DrawObject;
+using LaboratoryWorkTwo.Serialization;
 using static LaboratoryWorkTwo.DrawObject.ShapeGallery;
 
 namespace LaboratoryWorkTwo;
@@ -7,7 +8,7 @@ namespace LaboratoryWorkTwo;
 public partial class MainWindow : Form
 {
     private LinkedList<DrawnObject> _drawnObjects;
-    private LayoutDrawnObject _creatingObject;
+    private DrawnObject _creatingObject;
     private Pen BlackPan = new Pen(Color.Black, 1);
     private DrawingToolMode _drawToolMode;
 
@@ -91,10 +92,10 @@ public partial class MainWindow : Form
 
     private void HandleCanvasMouseUp(object sender, MouseEventArgs e)
     {
-        if (_drawToolMode == DrawingToolMode.Eraser || 
-            e.Button != MouseButtons.Left || 
+        if (_drawToolMode == DrawingToolMode.Eraser ||
+            e.Button != MouseButtons.Left ||
             _creatingObject == null) return;
-        _drawnObjects.AddLast(_creatingObject.Create());
+        _drawnObjects.AddLast(_creatingObject);
         _creatingObject = null;
     }
 
@@ -114,7 +115,7 @@ public partial class MainWindow : Form
                     RemoveImageByLocation(e.Location);
                     break;
                 case DrawingToolMode.FreeDrawing:
-                    _creatingObject = new FreeLayoutDrawnObject(e.Location,
+                    _creatingObject = new FreeDrawnObject(e.Location,
                         (int)_thicknessSelector.SelectedItem,
                         (Color)_colorSelector.SelectedItem,
                         (DashStyle)_styleSelector.SelectedItem);
@@ -142,7 +143,7 @@ public partial class MainWindow : Form
                     case ShapeDrawnObject creatingObject:
                         creatingObject.EndPoint = e.Location;
                         break;
-                    case FreeLayoutDrawnObject creatingObject:
+                    case FreeDrawnObject creatingObject:
                         creatingObject.AddPoint(e.Location);
                         break;
                 }
@@ -161,12 +162,35 @@ public partial class MainWindow : Form
         }
     }
 
-    private void SaveLinesToFile(object sender, EventArgs e)
+    private void SaveToFile(object sender, EventArgs e)
     {
+        if (saveFolderDialog.ShowDialog() == DialogResult.OK)
+        {
+            try
+            {
+                SerializationHelper.Serialize(saveFolderDialog.FileName, _drawnObjects);
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Произошла ошибка при записи файла", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
     }
 
-    private void LoadLinesFromFile(object sender, EventArgs e)
+    private void LoadFromFile(object sender, EventArgs e)
     {
+        if (openFolderDialog.ShowDialog() == DialogResult.OK)
+        {
+            try
+            {
+                _drawnObjects = SerializationHelper.Deserialize(openFolderDialog.FileName);
+                _canvasOwner.Invalidate();
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Произошла ошибка при чтении файла", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
     }
 
     private void HandleColorSelectorClick(object sender, EventArgs e)
@@ -185,16 +209,10 @@ public partial class MainWindow : Form
         {
             if (int.TryParse(_thicknessSelector.Text, out int someInt))
             {
-                if (someInt > 0 && someInt < 16)
-                {
-                    int indexOfValue = _thicknessSelector.Items.IndexOf(someInt);
-                    _thicknessSelector.SelectedIndex =
-                        indexOfValue != -1 ? indexOfValue : _thicknessSelector.Items.Add(someInt);
-                }
-                else
-                {
-                    _thicknessSelector.SelectedIndex = 0;
-                }
+                someInt = Math.Clamp(someInt, 1, 15);
+                int indexOfValue = _thicknessSelector.Items.IndexOf(someInt);
+                _thicknessSelector.SelectedIndex =
+                    indexOfValue != -1 ? indexOfValue : _thicknessSelector.Items.Add(someInt);
             }
 
             ActiveControl = null;
@@ -212,7 +230,8 @@ public partial class MainWindow : Form
 
     private void GotFocus(object sender, EventArgs e)
     {
-        _drawToolMode = (DrawingToolMode)Enum.Parse(typeof(DrawingToolMode), (string)(sender as ToolStripItem).Tag);
+        ToolStripItem item = sender as ToolStripItem;
+        _drawToolMode = (DrawingToolMode)Enum.Parse(typeof(DrawingToolMode), (string)(item).Tag);
     }
 
     private void RemoveImageByLocation(Point point)
