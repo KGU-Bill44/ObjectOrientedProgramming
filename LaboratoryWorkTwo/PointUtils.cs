@@ -18,6 +18,11 @@
             result = new Rectangle(halfOfWidth - halfOfSize.Width, halfOfHeight - halfOfSize.Height, size.Width, size.Width);
         }
 
+        public static Rectangle Clip(Rectangle bounds, int size)
+        {
+            return new Rectangle(bounds.Location, new Size(bounds.Size.Width - size, bounds.Height - size));
+        }
+
         public static double CalculateDistanceBetweenPoints(Point first, Point second)
         {
             return Math.Sqrt(Math.Pow(first.X - second.X, 2) + Math.Pow(first.Y - second.Y, 2));

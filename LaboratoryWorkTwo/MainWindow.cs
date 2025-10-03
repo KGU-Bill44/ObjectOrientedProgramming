@@ -37,7 +37,7 @@ public partial class MainWindow : Form
     private void DrawThicknessSelectorItem(object sender, DrawItemEventArgs e)
     {
         if (sender is not ComboBox comboBox) return;
-        e.Graphics.DrawRectangle(BlackPan, e.Bounds);
+        e.Graphics.DrawRectangle(BlackPan, PointUtils.Clip(e.Bounds, 1));
         DrawCenteredLinePreview(e.Graphics, e.Bounds, (int)comboBox.Items[e.Index]);
     }
 
@@ -59,7 +59,7 @@ public partial class MainWindow : Form
     private void DrawLineStyleSelectorItem(object sender, DrawItemEventArgs e)
     {
         if (sender is not ComboBox comboBox) return;
-        e.Graphics.DrawRectangle(BlackPan, e.Bounds);
+        e.Graphics.DrawRectangle(BlackPan, PointUtils.Clip(e.Bounds, 1));
         DrawLineCenter(e.Graphics, e.Bounds, (DashStyle)comboBox.Items[e.Index]);
     }
 
@@ -72,8 +72,8 @@ public partial class MainWindow : Form
 
     private void DrawShapeSelectorItem(object sender, DrawItemEventArgs e)
     {
-        e.Graphics.DrawRectangle(BlackPan, e.Bounds);
-        PointUtils.CalculateCenterRectangle(e.Bounds, new Size(15, 15), out Rectangle prototype);
+        e.Graphics.DrawRectangle(BlackPan, PointUtils.Clip(e.Bounds, 1));
+        PointUtils.CalculateCenterRectangle(e.Bounds, new Size(12, 12), out Rectangle prototype);
         prototype.Offset(new Point(0, e.Bounds.Y));
         (_shapeSelector.Items[e.Index] as DrawShape).Invoke(e.Graphics, prototype.Location,
             Point.Add(prototype.Location, prototype.Size), BlackPan);
