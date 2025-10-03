@@ -68,7 +68,7 @@ partial class MainWindow
         _mainTable.RowCount = 2;
         _mainTable.RowStyles.Add(new RowStyle(SizeType.Percent, 4F));
         _mainTable.RowStyles.Add(new RowStyle(SizeType.Percent, 96F));
-        _mainTable.Size = new Size(1143, 1062);
+        _mainTable.Size = new Size(800, 637);
         _mainTable.TabIndex = 0;
         // 
         // _controlsPanel
@@ -78,8 +78,8 @@ partial class MainWindow
         _controlsPanel.Items.AddRange(new ToolStripItem[] { _loadButton, _saveButton, _toolStripSeparator1, _styleSelector, toolStripSeparator3, _colorSelector, _colorInput, toolStripSeparator2, _thicknessSelector, toolStripSeparator1, _shapeSelector, toolStripSeparator4, pointerDrawer, eraser });
         _controlsPanel.Location = new Point(0, 0);
         _controlsPanel.Name = "_controlsPanel";
-        _controlsPanel.Padding = new Padding(0, 0, 3, 0);
-        _controlsPanel.Size = new Size(1143, 42);
+        _controlsPanel.Padding = new Padding(0, 0, 2, 0);
+        _controlsPanel.Size = new Size(800, 25);
         _controlsPanel.TabIndex = 0;
         _controlsPanel.Text = "controlsPanel";
         // 
@@ -87,7 +87,7 @@ partial class MainWindow
         // 
         _loadButton.DisplayStyle = ToolStripItemDisplayStyle.Text;
         _loadButton.Name = "_loadButton";
-        _loadButton.Size = new Size(96, 37);
+        _loadButton.Size = new Size(65, 22);
         _loadButton.Text = "Загрузить";
         _loadButton.Click += LoadFromFile;
         // 
@@ -95,31 +95,31 @@ partial class MainWindow
         // 
         _saveButton.DisplayStyle = ToolStripItemDisplayStyle.Text;
         _saveButton.Name = "_saveButton";
-        _saveButton.Size = new Size(102, 37);
+        _saveButton.Size = new Size(70, 22);
         _saveButton.Text = "Сохранить";
         _saveButton.Click += SaveToFile;
         // 
         // _toolStripSeparator1
         // 
         _toolStripSeparator1.Name = "_toolStripSeparator1";
-        _toolStripSeparator1.Size = new Size(6, 42);
+        _toolStripSeparator1.Size = new Size(6, 25);
         // 
         // _styleSelector
         // 
         _styleSelector.DropDownStyle = ComboBoxStyle.DropDownList;
         _styleSelector.Name = "_styleSelector";
-        _styleSelector.Size = new Size(105, 42);
+        _styleSelector.Size = new Size(75, 25);
         // 
         // toolStripSeparator3
         // 
         toolStripSeparator3.Name = "toolStripSeparator3";
-        toolStripSeparator3.Size = new Size(6, 42);
+        toolStripSeparator3.Size = new Size(6, 25);
         // 
         // _colorSelector
         // 
         _colorSelector.DropDownStyle = ComboBoxStyle.DropDownList;
         _colorSelector.Name = "_colorSelector";
-        _colorSelector.Size = new Size(105, 42);
+        _colorSelector.Size = new Size(75, 25);
         // 
         // _colorInput
         // 
@@ -127,39 +127,39 @@ partial class MainWindow
         _colorInput.Image = (Image)resources.GetObject("_colorInput.Image");
         _colorInput.ImageTransparentColor = Color.Magenta;
         _colorInput.Name = "_colorInput";
-        _colorInput.Size = new Size(34, 37);
+        _colorInput.Size = new Size(28, 22);
         _colorInput.Text = "toolStripButton1";
         _colorInput.Click += HandleColorSelectorClick;
         // 
         // toolStripSeparator2
         // 
         toolStripSeparator2.Name = "toolStripSeparator2";
-        toolStripSeparator2.Size = new Size(6, 42);
+        toolStripSeparator2.Size = new Size(6, 25);
         // 
         // _thicknessSelector
         // 
         _thicknessSelector.Name = "_thicknessSelector";
-        _thicknessSelector.Size = new Size(105, 42);
+        _thicknessSelector.Size = new Size(75, 25);
         _thicknessSelector.Tag = "";
         _thicknessSelector.KeyDown += HandleThicknessSelectorKeyDown;
         // 
         // toolStripSeparator1
         // 
         toolStripSeparator1.Name = "toolStripSeparator1";
-        toolStripSeparator1.Size = new Size(6, 42);
+        toolStripSeparator1.Size = new Size(6, 25);
         // 
         // _shapeSelector
         // 
         _shapeSelector.DropDownStyle = ComboBoxStyle.DropDownList;
         _shapeSelector.Name = "_shapeSelector";
-        _shapeSelector.Size = new Size(105, 42);
+        _shapeSelector.Size = new Size(75, 25);
         _shapeSelector.Tag = "Shape";
-        _shapeSelector.Click += GotFocus;
+        _shapeSelector.Click += OnChangeMode;
         // 
         // toolStripSeparator4
         // 
         toolStripSeparator4.Name = "toolStripSeparator4";
-        toolStripSeparator4.Size = new Size(6, 42);
+        toolStripSeparator4.Size = new Size(6, 25);
         // 
         // pointerDrawer
         // 
@@ -167,10 +167,10 @@ partial class MainWindow
         pointerDrawer.Image = (Image)resources.GetObject("pointerDrawer.Image");
         pointerDrawer.ImageTransparentColor = Color.Magenta;
         pointerDrawer.Name = "pointerDrawer";
-        pointerDrawer.Size = new Size(34, 37);
+        pointerDrawer.Size = new Size(28, 22);
         pointerDrawer.Tag = "FreeDrawing";
         pointerDrawer.Text = "Режим ручки";
-        pointerDrawer.Click += GotFocus;
+        pointerDrawer.Click += OnChangeMode;
         // 
         // eraser
         // 
@@ -178,18 +178,19 @@ partial class MainWindow
         eraser.Image = (Image)resources.GetObject("eraser.Image");
         eraser.ImageTransparentColor = Color.Magenta;
         eraser.Name = "eraser";
-        eraser.Size = new Size(34, 37);
+        eraser.Size = new Size(28, 22);
         eraser.Tag = "Eraser";
         eraser.Text = "Ластик";
-        eraser.Click += GotFocus;
+        eraser.Click += OnChangeMode;
         // 
         // _canvasOwner
         // 
         _canvasOwner.BackColor = SystemColors.Control;
-        _canvasOwner.Location = new Point(0, 42);
+        _canvasOwner.Dock = DockStyle.Fill;
+        _canvasOwner.Location = new Point(0, 25);
         _canvasOwner.Margin = new Padding(0);
         _canvasOwner.Name = "_canvasOwner";
-        _canvasOwner.Size = new Size(1133, 1010);
+        _canvasOwner.Size = new Size(800, 612);
         _canvasOwner.TabIndex = 1;
         _canvasOwner.TabStop = false;
         _canvasOwner.Paint += RedrawCanvas;
@@ -210,13 +211,12 @@ partial class MainWindow
         // 
         // MainWindow
         // 
-        AutoScaleDimensions = new SizeF(10F, 25F);
+        AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = SystemColors.InactiveCaption;
-        ClientSize = new Size(1143, 1062);
+        ClientSize = new Size(800, 637);
         Controls.Add(_mainTable);
-        Margin = new Padding(4, 5, 4, 5);
-        MinimumSize = new Size(699, 606);
+        MinimumSize = new Size(494, 379);
         Name = "MainWindow";
         Text = "Рисунки";
         _mainTable.ResumeLayout(false);

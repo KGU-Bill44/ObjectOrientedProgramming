@@ -22,7 +22,7 @@ public partial class MainWindow : Form
         SetupCustomComboBox(_colorSelector, [Color.Black], DrawColorSelectorItem);
         SetupCustomComboBox(_styleSelector, Enum.GetValues(typeof(DashStyle)).Cast<object>().ToArray(),
             DrawLineStyleSelectorItem);
-        SetupCustomComboBox(_shapeSelector, (DrawShape[]) [DrawEllipse, DrawLine, DrawRectangle],
+        SetupCustomComboBox(_shapeSelector, (DrawShape[])[DrawEllipse, DrawLine, DrawRectangle],
             DrawShapeSelectorItem);
     }
 
@@ -197,9 +197,12 @@ public partial class MainWindow : Form
     {
         if (colorDialog.ShowDialog() == DialogResult.OK)
         {
-            int addedColorIndex = _colorSelector.Items.Add(colorDialog.Color);
-            _colorSelector.SelectedIndex = addedColorIndex;
-            ActiveControl = null;
+            int indexOfSelectColor = _colorSelector.Items.IndexOf(colorDialog.Color);
+            if (indexOfSelectColor == -1)
+            {
+                indexOfSelectColor = _colorSelector.Items.Add(colorDialog.Color);
+            }
+            _colorSelector.SelectedIndex = indexOfSelectColor;
         }
     }
 
@@ -214,8 +217,6 @@ public partial class MainWindow : Form
                 _thicknessSelector.SelectedIndex =
                     indexOfValue != -1 ? indexOfValue : _thicknessSelector.Items.Add(someInt);
             }
-
-            ActiveControl = null;
         }
     }
 
@@ -228,7 +229,7 @@ public partial class MainWindow : Form
         }
     }
 
-    private void GotFocus(object sender, EventArgs e)
+    private void OnChangeMode(object sender, EventArgs e)
     {
         ToolStripItem item = sender as ToolStripItem;
         _drawToolMode = (DrawingToolMode)Enum.Parse(typeof(DrawingToolMode), (string)(item).Tag);
