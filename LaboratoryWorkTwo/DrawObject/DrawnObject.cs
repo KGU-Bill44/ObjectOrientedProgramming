@@ -1,6 +1,6 @@
 ﻿using System.Drawing.Drawing2D;
 
-namespace LaboratoryWorkTwo;
+namespace LaboratoryWorkTwo.DrawObject;
 
 public abstract class DrawnObject : IDrawable
 {

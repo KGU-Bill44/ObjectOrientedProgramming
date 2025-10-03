@@ -1,7 +1,7 @@
 ﻿using System.Drawing.Drawing2D;
-using static LaboratoryWorkTwo.ShapeGallery;
+using static LaboratoryWorkTwo.DrawObject.ShapeGallery;
 
-namespace LaboratoryWorkTwo;
+namespace LaboratoryWorkTwo.DrawObject;
 
 public class ShapeObject : DrawnObject
 {

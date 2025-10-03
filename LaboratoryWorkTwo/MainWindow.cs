@@ -1,5 +1,6 @@
 using System.Drawing.Drawing2D;
-using static LaboratoryWorkTwo.ShapeGallery;
+using LaboratoryWorkTwo.DrawObject;
+using static LaboratoryWorkTwo.DrawObject.ShapeGallery;
 
 namespace LaboratoryWorkTwo;
 

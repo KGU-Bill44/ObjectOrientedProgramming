@@ -1,4 +1,4 @@
-﻿namespace LaboratoryWorkTwo
+﻿namespace LaboratoryWorkTwo.DrawObject
 {
     public enum DrawingToolMode
     {
