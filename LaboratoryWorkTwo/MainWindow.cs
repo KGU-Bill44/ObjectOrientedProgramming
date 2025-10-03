@@ -152,10 +152,8 @@ public partial class MainWindow : Form
             _canvasOwner.Invalidate();
         }
     }
-
-    protected override void OnKeyDown(KeyEventArgs e)
+    private void CanvasKeyDown(object sender, PreviewKeyDownEventArgs e)
     {
-        base.OnKeyDown(e);
         if (e.KeyData == (Keys.Control | Keys.Z))
         {
             UndoLastShape();
@@ -239,5 +237,10 @@ public partial class MainWindow : Form
     {
         DrawnObject @do = _drawnObjects.FirstOrDefault(@do => @do.Includes(point), null);
         _drawnObjects.Remove(@do);
+    }
+
+    private void CanvasClick(object sender, EventArgs e)
+    {
+        (sender as PictureBox).Focus();
     }
 }

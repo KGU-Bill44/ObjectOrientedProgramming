@@ -219,6 +219,8 @@ partial class MainWindow
         MinimumSize = new Size(494, 379);
         Name = "MainWindow";
         Text = "Рисунки";
+        _canvasOwner.Click += CanvasClick;
+        _canvasOwner.PreviewKeyDown += CanvasKeyDown;
         _mainTable.ResumeLayout(false);
         _mainTable.PerformLayout();
         _controlsPanel.ResumeLayout(false);
