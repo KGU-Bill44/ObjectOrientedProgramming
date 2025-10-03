@@ -1,4 +1,5 @@
 ﻿using System.Drawing.Drawing2D;
+using System.Xml.Serialization;
 
 namespace LaboratoryWorkTwo.DrawObject;
 
@@ -10,13 +11,14 @@ public class FreeDrawnObject : DrawnObject
     {
     }
 
-    public FreeDrawnObject(Point startPoint, int thickness, Color color, DashStyle dashStyle) : 
+    public FreeDrawnObject(Point startPoint, int thickness, Color color, DashStyle dashStyle) :
         base(thickness, color, dashStyle)
     {
         _points = new List<Point>();
         _points.Add(startPoint);
     }
 
+    [XmlElement(IsNullable = false)]
     public List<Point> Points
     {
         get => _points;
@@ -25,7 +27,20 @@ public class FreeDrawnObject : DrawnObject
 
     public override void OnDraw(Graphics graphics, Rectangle clipRectangle)
     {
-        ShapeGallery.DrawPoints(_points, Color, Thickness, DashStyle, graphics, clipRectangle);
+        Pen pen = new Pen(Color, Thickness)
+        {
+            DashStyle = DashStyle
+        };
+
+        if (Points.Count < 2)
+        {
+            graphics.FillEllipse(pen.Brush,
+                PointUtils.CalculateRectangle(Points.FirstOrDefault(new Point(0, 0)), Thickness));
+        }
+        else
+        {
+            graphics.DrawCurve(pen, Points.ToArray());
+        }
     }
 
     public override bool Includes(Point point)

@@ -21,6 +21,7 @@ public abstract class DrawnObject : IDrawable
         _dashStyle = dashStyle;
     }
 
+    [XmlElement(IsNullable = false)]
     public int Thickness
     {
         get => _thickness;
@@ -34,12 +35,14 @@ public abstract class DrawnObject : IDrawable
         set => _color = value;
     }
 
+    [XmlElement(IsNullable = false)]
     public int ColorInt
     {
         get => _color.ToArgb();
         set => _color = Color.FromArgb(value);
     }
 
+    [XmlElement(IsNullable = false)]
     public DashStyle DashStyle
     {
         get => _dashStyle;

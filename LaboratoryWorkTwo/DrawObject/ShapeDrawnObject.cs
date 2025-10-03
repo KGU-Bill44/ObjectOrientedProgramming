@@ -1,4 +1,5 @@
 ﻿using System.Drawing.Drawing2D;
+using System.Xml.Serialization;
 using static LaboratoryWorkTwo.DrawObject.ShapeGallery;
 
 namespace LaboratoryWorkTwo.DrawObject;
@@ -22,18 +23,21 @@ public class ShapeDrawnObject : DrawnObject
         _drawShape = drawShape;
     }
 
+    [XmlElement(IsNullable = false)]
     public Point StartPoint
     {
         get => _startPoint;
         set => _startPoint = value;
     }
     
+    [XmlElement(IsNullable = false)]
     public Point EndPoint
     {
         get => _endPoint;
         set => _endPoint = value;
     }
 
+    [XmlElement(IsNullable = false)]
     public string ShapeName
     {
         get => DelegateName[_drawShape];
