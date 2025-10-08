@@ -260,4 +260,10 @@ public partial class MainWindow : Form
     {
         (sender as PictureBox).Focus();
     }
+
+    private void ClearCanvasClick(object sender, EventArgs e)
+    {
+        _drawnObjects.Clear();
+        _canvasOwner.Invalidate();
+    }
 }
