@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+﻿using System;
 using LaboratoryWorkThree.Models;
 using ReactiveUI;
 
@@ -6,24 +6,21 @@ namespace LaboratoryWorkThree.ViewModels;
 
 public class MainWindowViewModel : GameLoopViewModel
 {
-    private ObservableCollection<BathyscapheModel> _bathyscaphes;
+    private OceanWorldModel _oceanWorldModel;
 
     public MainWindowViewModel()
     {
-        Bathyscaphes = new ObservableCollection<BathyscapheModel>();
+        _oceanWorldModel = new OceanWorldModel();
     }
 
-    public ObservableCollection<BathyscapheModel> Bathyscaphes
+    public OceanWorldModel OceanWorldModel
     {
-        get => _bathyscaphes;
-        private set => this.RaiseAndSetIfChanged(ref _bathyscaphes, value);
+        get => _oceanWorldModel;
+        private set => this.RaiseAndSetIfChanged(ref _oceanWorldModel, value);
     }
 
     protected override void Update(float deltaTime)
     {
-        foreach (var bathyscapheModel in _bathyscaphes)
-        {
-            bathyscapheModel.Update(deltaTime);
-        }
+        _oceanWorldModel.Update(deltaTime);
     }
 }
