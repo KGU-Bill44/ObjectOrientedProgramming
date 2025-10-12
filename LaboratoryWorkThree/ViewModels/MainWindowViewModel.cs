@@ -1,8 +1,29 @@
-﻿namespace LaboratoryWorkThree.ViewModels;
+﻿using System.Collections.ObjectModel;
+using LaboratoryWorkThree.Models;
+using ReactiveUI;
 
-public class MainWindowViewModel : ViewModelBase
+namespace LaboratoryWorkThree.ViewModels;
+
+public class MainWindowViewModel : GameLoopViewModel
 {
-#pragma warning disable CA1822 // Mark members as static
-    public string Greeting => "Welcome to Avalonia!";
-#pragma warning restore CA1822 // Mark members as static
+    private ObservableCollection<BathyscapheModel> _bathyscaphes;
+
+    public MainWindowViewModel()
+    {
+        Bathyscaphes = new ObservableCollection<BathyscapheModel>();
+    }
+
+    public ObservableCollection<BathyscapheModel> Bathyscaphes
+    {
+        get => _bathyscaphes;
+        private set => this.RaiseAndSetIfChanged(ref _bathyscaphes, value);
+    }
+
+    protected override void Update(float deltaTime)
+    {
+        foreach (var bathyscapheModel in _bathyscaphes)
+        {
+            bathyscapheModel.Update(deltaTime);
+        }
+    }
 }

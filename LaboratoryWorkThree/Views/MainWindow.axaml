@@ -3,6 +3,8 @@
         xmlns:vm="using:LaboratoryWorkThree.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:c="clr-namespace:LaboratoryWorkThree.Views.Control"
+        xmlns:m="clr-namespace:LaboratoryWorkThree.Models"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="LaboratoryWorkThree.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
@@ -10,7 +12,27 @@
         Title="Submarine">
 
     <Design.DataContext>
-        <vm:MainWindowViewModel/>
+        <vm:MainWindowViewModel />
     </Design.DataContext>
+
+    <ItemsControl ItemsSource="{Binding Bathyscaphes}">
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <Canvas Background="Beige" />
+            </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+            <DataTemplate DataType="m:BathyscapheModel">
+                <c:BathyscapheControl DataContext="{Binding .}">
+                </c:BathyscapheControl>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+        <ItemsControl.Styles>
+            <Style Selector="ContentPresenter" x:DataType="m:BathyscapheModel">
+                <Setter Property="Canvas.Left" Value="{Binding Position[0]}" />
+                <Setter Property="Canvas.Top" Value="{Binding Position[1]}" />
+            </Style>
+        </ItemsControl.Styles>
+    </ItemsControl>
 
 </Window>
