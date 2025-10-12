@@ -1,5 +1,4 @@
-﻿using System;
-using LaboratoryWorkThree.Models;
+﻿using LaboratoryWorkThree.Models;
 using ReactiveUI;
 
 namespace LaboratoryWorkThree.ViewModels;
