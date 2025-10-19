@@ -19,10 +19,10 @@ public abstract class GameLoopViewModel : ViewModelBase
     private void Tick(object? sender, EventArgs e)
     {
         DateTime currentFrame = DateTime.Now;
-        float deltaTime = (float)(currentFrame - _lastFrameTime).TotalSeconds;
+        double deltaTime = (currentFrame - _lastFrameTime).TotalSeconds;
         _lastFrameTime = currentFrame;
         Update(deltaTime);
     }
 
-    protected abstract void Update(float deltaTime);
+    protected abstract void Update(double deltaTime);
 }

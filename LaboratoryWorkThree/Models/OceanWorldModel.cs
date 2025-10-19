@@ -1,6 +1,5 @@
 ﻿using System.Collections.ObjectModel;
 using Avalonia;
-using LaboratoryWorkThree.Util;
 using ReactiveUI;
 
 namespace LaboratoryWorkThree.Models;
@@ -27,7 +26,7 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
         set => this.RaiseAndSetIfChanged(ref _bounds, value);
     }
 
-    public void Update(float deltaTime)
+    public void Update(double deltaTime)
     {
         foreach (var bathyscapheModel in _bathyscaphes)
         {
@@ -37,6 +36,6 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
 
     public void AddBathyscaphe()
     {
-        _bathyscaphes.Add(new BathyscapheModel(_bounds.Center.ToVector2()));
+        _bathyscaphes.Add(new BathyscapheModel(_bounds.Center, this));
     }
 }

@@ -2,5 +2,5 @@
 
 public interface IUpdatable
 {
-  void Update(float deltaTime);
+  void Update(double deltaTime);
 }

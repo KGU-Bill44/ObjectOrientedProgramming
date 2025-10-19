@@ -8,7 +8,9 @@
              Focusable="True"
              x:DataType="m:BathyscapheModel">
 
-    <Image Source="../../Assets/Image/bathyscapheImage.png" Width="150" Height="100">
+    <Image Source="../../Assets/Image/bathyscapheImage.png" 
+           Width="{Binding Bounds.Width}" 
+           Height="{Binding Bounds.Height}">
         <Image.Styles>
             <Style Selector="Image:focused">
                 <Setter Property="Effect">

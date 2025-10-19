@@ -1,54 +1,59 @@
-﻿using System.Numerics;
+﻿using Avalonia;
 using ReactiveUI;
 
 namespace LaboratoryWorkThree.Models;
 
 public class BathyscapheModel : ReactiveObject, IUpdatable
 {
-    private Vector2 _position;
-    private Vector2 _trajectoryOfMovement;
+    private OceanWorldModel _ocean;
+    private Vector _trajectoryOfMovement;
+    private Rect _bounds;
     private int _speed;
 
-    public BathyscapheModel()
+    public BathyscapheModel(Vector position, OceanWorldModel ocean)
     {
-        _trajectoryOfMovement = Vector2.Zero;
         _speed = 30;
+        Bounds = new Rect(position.X, position.Y, 150, 100);
+        _trajectoryOfMovement = Vector.Zero;
+        _ocean = ocean;
     }
 
-    public BathyscapheModel(Vector2 position)
+    public Rect Bounds
     {
-        _position = position;
-        _speed = 30;
-    }
-
-    public Vector2 Position
-    {
-        get => _position;
-        private set => this.RaiseAndSetIfChanged(ref _position, value);
+        get => _bounds;
+        private set => this.RaiseAndSetIfChanged(ref _bounds, value);
     }
 
     public void Ascent()
     {
-        _trajectoryOfMovement += Vector2.UnitY;
+        _trajectoryOfMovement += Vector.UnitY;
     }
 
     public void Diving()
     {
-        _trajectoryOfMovement -= Vector2.UnitY;
+        _trajectoryOfMovement -= Vector.UnitY;
     }
 
     public void Left()
     {
-        _trajectoryOfMovement -= Vector2.UnitX;
+        _trajectoryOfMovement -= Vector.UnitX;
     }
 
     public void Right()
     {
-        _trajectoryOfMovement += Vector2.UnitX;
+        _trajectoryOfMovement += Vector.UnitX;
     }
 
-    public void Update(float deltaTime)
+    public void Update(double deltaTime)
     {
-        Position = _position + _trajectoryOfMovement * deltaTime * _speed;
+        Rect newBounds = new Rect(Bounds.Position + _trajectoryOfMovement * deltaTime * _speed, Bounds.Size) ;
+        if (_ocean.Bounds.Contains(newBounds))
+        {
+            Bounds = newBounds;
+        }
+        else
+        {
+            _trajectoryOfMovement = Vector.Zero;
+        }
     }
 }

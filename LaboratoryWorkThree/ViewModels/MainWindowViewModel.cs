@@ -18,7 +18,7 @@ public class MainWindowViewModel : GameLoopViewModel
         private set => this.RaiseAndSetIfChanged(ref _oceanWorldModel, value);
     }
 
-    protected override void Update(float deltaTime)
+    protected override void Update(double deltaTime)
     {
         _oceanWorldModel.Update(deltaTime);
     }

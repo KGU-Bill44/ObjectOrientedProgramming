@@ -22,8 +22,8 @@
         </ItemsControl.ItemTemplate>
         <ItemsControl.Styles>
             <Style Selector="ContentPresenter" x:DataType="m:BathyscapheModel">
-                <Setter Property="Canvas.Left" Value="{Binding Position[0]}" />
-                <Setter Property="Canvas.Top" Value="{Binding Position[1]}" />
+                <Setter Property="Canvas.Left" Value="{Binding Bounds.X}" />
+                <Setter Property="Canvas.Top" Value="{Binding Bounds.Y}" />
             </Style>
         </ItemsControl.Styles>
     </ItemsControl>
