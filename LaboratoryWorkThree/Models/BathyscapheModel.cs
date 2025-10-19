@@ -15,6 +15,12 @@ public class BathyscapheModel : ReactiveObject, IUpdatable
         _speed = 30;
     }
 
+    public BathyscapheModel(Vector2 position)
+    {
+        _position = position;
+        _speed = 30;
+    }
+
     public Vector2 Position
     {
         get => _position;
