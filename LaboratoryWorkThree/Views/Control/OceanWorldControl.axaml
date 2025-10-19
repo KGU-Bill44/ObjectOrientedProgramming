@@ -11,7 +11,7 @@
     <ItemsControl ItemsSource="{Binding Bathyscaphes}">
         <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate>
-                <Canvas Background="Beige" Bounds="{Binding Bounds, Mode=OneWayToSource}"/>
+                <Canvas Background="#06bbd0" Bounds="{Binding Bounds, Mode=OneWayToSource}"/>
             </ItemsPanelTemplate>
         </ItemsControl.ItemsPanel>
         <ItemsControl.ItemTemplate>
