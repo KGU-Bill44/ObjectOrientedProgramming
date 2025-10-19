@@ -23,14 +23,21 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
     public Rect Bounds
     {
         get => _bounds;
-        set => this.RaiseAndSetIfChanged(ref _bounds, value);
+        set
+        {
+            this.RaiseAndSetIfChanged(ref _bounds, value);
+            foreach (var bathyscaphe in _bathyscaphes)
+            {
+                bathyscaphe.FixRegion();
+            }
+        }
     }
 
     public void Update(double deltaTime)
     {
-        foreach (var bathyscapheModel in _bathyscaphes)
+        foreach (var bathyscaphe in _bathyscaphes)
         {
-            bathyscapheModel.Update(deltaTime);
+            bathyscaphe.Update(deltaTime);
         }
     }
 

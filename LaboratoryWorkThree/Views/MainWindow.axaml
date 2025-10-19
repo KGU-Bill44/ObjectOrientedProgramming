@@ -7,6 +7,8 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="LaboratoryWorkThree.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
+        MinWidth="300"
+        MinHeight="200"
         Icon="/Assets/submarine.ico"
         Title="Submarine">
 

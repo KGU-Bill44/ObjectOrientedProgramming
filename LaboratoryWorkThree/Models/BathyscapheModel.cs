@@ -1,4 +1,5 @@
-﻿using Avalonia;
+﻿using System;
+using Avalonia;
 using ReactiveUI;
 
 namespace LaboratoryWorkThree.Models;
@@ -46,7 +47,7 @@ public class BathyscapheModel : ReactiveObject, IUpdatable
 
     public void Update(double deltaTime)
     {
-        Rect newBounds = new Rect(Bounds.Position + _trajectoryOfMovement * deltaTime * _speed, Bounds.Size) ;
+        Rect newBounds = new Rect(Bounds.Position + _trajectoryOfMovement * deltaTime * _speed, Bounds.Size);
         if (_ocean.Bounds.Contains(newBounds))
         {
             Bounds = newBounds;
@@ -55,5 +56,15 @@ public class BathyscapheModel : ReactiveObject, IUpdatable
         {
             _trajectoryOfMovement = Vector.Zero;
         }
+    }
+
+    public void FixRegion()
+    {
+        Rect boundsOfRegion = _ocean.Bounds;
+        if (boundsOfRegion.Contains(_bounds)) return;
+        Bounds = new Rect(
+            Math.Clamp(Bounds.X, boundsOfRegion.X, boundsOfRegion.Right - Bounds.Width),
+            Math.Clamp(Bounds.Y, boundsOfRegion.Y, boundsOfRegion.Bottom - Bounds.Height),
+            Bounds.Width, Bounds.Height);
     }
 }
