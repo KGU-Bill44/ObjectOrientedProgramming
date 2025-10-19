@@ -14,7 +14,7 @@ public class BathyscapheModel : ReactiveObject, IUpdatable
     public BathyscapheModel(Vector position, OceanWorldModel ocean)
     {
         _speed = 30;
-        Bounds = new Rect(position.X, position.Y, 150, 100);
+        Bounds = new Rect(position.X, position.Y, 0, 0).Inflate(new Thickness(75, 50));
         _trajectoryOfMovement = Vector.Zero;
         _ocean = ocean;
     }

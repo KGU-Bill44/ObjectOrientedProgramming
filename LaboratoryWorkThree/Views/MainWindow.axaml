@@ -20,5 +20,12 @@
             DataContext="{Binding OceanWorldModel}"
             Grid.Column="0" Grid.Row="1" Grid.RowSpan="2" Grid.ColumnSpan="3">
         </c:OceanWorldControl>
+
+        <Button HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Content="Новый батискаф"
+                Command="{Binding AddBathyscapheCommand}"
+                Grid.Row="0" Grid.Column="0">
+        </Button>
     </Grid>
 </Window>
