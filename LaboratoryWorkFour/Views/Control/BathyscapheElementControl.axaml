@@ -8,23 +8,23 @@
              x:DataType="m:BathyscapheElementControlModel">
 
     <Grid ColumnDefinitions="*, *, *" RowDefinitions="*, *, *">
-
-        <Grid.Styles>
-            <Style Selector="Button">
-                <Setter Property="HorizontalAlignment" Value="Stretch" />
-                <Setter Property="VerticalAlignment" Value="Center" />
-            </Style>
-            <Style Selector="StackPanel">
-                <Setter Property="HorizontalAlignment" Value="Stretch" />
-                <Setter Property="VerticalAlignment" Value="Stretch" />
-            </Style>
-        </Grid.Styles>
-        
-        <Button Command="{Binding AscentCommand}" Grid.Column="1" Grid.Row="0" />
-        <Button Command="{Binding DivingCommand}" Grid.Column="1" Grid.Row="2" />
-        <Button Command="{Binding LeftCommand}" Grid.Column="0" Grid.Row="1" />
-        <Button Command="{Binding RightCommand}" Grid.Column="2" Grid.Row="1" />
-        <StackPanel  Grid.Column="1" Grid.Row="1">
+        <Button Command="{Binding AscentCommand}" Grid.Column="1" Grid.Row="0">
+            <Image Source="/Assets/Image/upArrow.png" />
+        </Button>
+        <Button Command="{Binding DivingCommand}" Grid.Column="1" Grid.Row="2">
+            <Image Source="/Assets/Image/downArrow.png" />
+        </Button>
+        <Button Command="{Binding LeftCommand}" Grid.Column="0" Grid.Row="1">
+            <Image Source="/Assets/Image/leftArrow.png" />
+        </Button>
+        <Button Command="{Binding RightCommand}" Grid.Column="2" Grid.Row="1">
+            <Image Source="/Assets/Image/rightArrow.png" />
+        </Button>
+        <StackPanel Grid.Column="1" Grid.Row="1">
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Speed" />
+                <TextBox Text="{Binding Ocean.SelectedBathyscaphe.Speed}"></TextBox>
+            </StackPanel>
             <StackPanel Orientation="Horizontal">
                 <Label Content="Speed" />
                 <TextBox Text="{Binding Ocean.SelectedBathyscaphe.Speed}"></TextBox>
