@@ -10,12 +10,13 @@ public class BathyscapheModel : ReactiveObject, IUpdatable
     private Vector _trajectoryOfMovement;
     private Rect _bounds;
     private int _speed;
+    private bool _isSelected;
 
     public BathyscapheModel(Vector position, OceanWorldModel ocean)
     {
         _speed = 30;
         Bounds = new Rect(position.X, position.Y, 0, 0).Inflate(new Thickness(75, 50));
-        _trajectoryOfMovement = Vector.Zero;
+        TrajectoryOfMovement = Vector.Zero;
         _ocean = ocean;
     }
 
@@ -25,36 +26,48 @@ public class BathyscapheModel : ReactiveObject, IUpdatable
         private set => this.RaiseAndSetIfChanged(ref _bounds, value);
     }
 
+    public bool IsSelected
+    {
+        get => _isSelected;
+        set => this.RaiseAndSetIfChanged(ref _isSelected, value);
+    }
+
+    public Vector TrajectoryOfMovement
+    {
+        get => _trajectoryOfMovement;
+        private set => this.RaiseAndSetIfChanged(ref _trajectoryOfMovement, value);
+    }
+
     public void Ascent()
     {
-        _trajectoryOfMovement += Vector.UnitY;
+        TrajectoryOfMovement += Vector.UnitY;
     }
 
     public void Diving()
     {
-        _trajectoryOfMovement -= Vector.UnitY;
+        TrajectoryOfMovement -= Vector.UnitY;
     }
 
     public void Left()
     {
-        _trajectoryOfMovement -= Vector.UnitX;
+        TrajectoryOfMovement -= Vector.UnitX;
     }
 
     public void Right()
     {
-        _trajectoryOfMovement += Vector.UnitX;
+        TrajectoryOfMovement += Vector.UnitX;
     }
 
     public void Update(double deltaTime)
     {
-        Rect newBounds = new Rect(Bounds.Position + _trajectoryOfMovement * deltaTime * _speed, Bounds.Size);
+        Rect newBounds = new Rect(Bounds.Position + TrajectoryOfMovement * deltaTime * _speed, Bounds.Size);
         if (_ocean.Bounds.Contains(newBounds))
         {
             Bounds = newBounds;
         }
         else
         {
-            _trajectoryOfMovement = Vector.Zero;
+            TrajectoryOfMovement = Vector.Zero;
         }
     }
 

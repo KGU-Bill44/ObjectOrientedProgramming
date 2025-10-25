@@ -1,4 +1,5 @@
-﻿using System.Collections.ObjectModel;
+﻿using System;
+using System.Collections.ObjectModel;
 using Avalonia;
 using ReactiveUI;
 
@@ -8,6 +9,7 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
 {
     private ObservableCollection<BathyscapheModel> _bathyscaphes;
     private Rect _bounds;
+    private BathyscapheModel _selectedBathyscaphe;
 
     public OceanWorldModel()
     {
@@ -33,6 +35,12 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
         }
     }
 
+    public BathyscapheModel SelectedBathyscaphe
+    {
+        get => _selectedBathyscaphe;
+        private set => this.RaiseAndSetIfChanged(ref _selectedBathyscaphe, value);
+    }
+
     public void Update(double deltaTime)
     {
         foreach (var bathyscaphe in _bathyscaphes)
@@ -43,6 +51,10 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
 
     public void AddBathyscaphe()
     {
-        _bathyscaphes.Add(new BathyscapheModel(_bounds.Center, this));
+        BathyscapheModel addedResult = new BathyscapheModel(_bounds.Center, this);
+        addedResult
+            .WhenAnyValue(m => m.IsSelected)
+            .Subscribe(m => SelectedBathyscaphe = addedResult);
+        _bathyscaphes.Add(addedResult);
     }
 }
