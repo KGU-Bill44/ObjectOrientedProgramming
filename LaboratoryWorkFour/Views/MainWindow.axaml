@@ -2,7 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:control="clr-namespace:LaboratoryWorkFour.Views.Control"
+        xmlns:c="clr-namespace:LaboratoryWorkFour.Views.Control"
         xmlns:vm="clr-namespace:LaboratoryWorkFour.ViewModels"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="LaboratoryWorkFour.Views.MainWindow"
@@ -16,10 +16,13 @@
         <Canvas Background="#f4e8d4" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="3">
             <Ellipse Fill="#d31b25" Width="120" Height="120" Canvas.Right="-10" Canvas.Top="10"></Ellipse>
         </Canvas>
-        <control:OceanWorldControl
+        <c:BathyscapheElementControl HorizontalAlignment="Stretch" VerticalAlignment="Stretch" 
+                                     DataContext="{Binding BathyscapheElementControl}"
+            Grid.Column="2" Grid.Row="0"></c:BathyscapheElementControl>
+        <c:OceanWorldControl
             DataContext="{Binding OceanWorldModel}"
             Grid.Column="0" Grid.Row="1" Grid.RowSpan="2" Grid.ColumnSpan="3">
-        </control:OceanWorldControl>
+        </c:OceanWorldControl>
 
         <Button HorizontalAlignment="Center"
                 VerticalAlignment="Center"

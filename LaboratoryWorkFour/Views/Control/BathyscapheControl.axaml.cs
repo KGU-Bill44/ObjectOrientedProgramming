@@ -29,7 +29,7 @@ public partial class BathyscapheControl : UserControl
         {
             case Key.W:
             case Key.Up:
-                _model.Diving();
+                _model.Ascent();
                 break;
             case Key.A:
             case Key.Left:
@@ -37,7 +37,7 @@ public partial class BathyscapheControl : UserControl
                 break;
             case Key.S:
             case Key.Down:
-                _model.Ascent();
+                _model.Diving();
                 break;
             case Key.D:
             case Key.Right:

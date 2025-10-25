@@ -40,12 +40,12 @@ public class BathyscapheModel : ReactiveObject, IUpdatable
 
     public void Ascent()
     {
-        TrajectoryOfMovement += Vector.UnitY;
+        TrajectoryOfMovement -= Vector.UnitY;
     }
 
     public void Diving()
     {
-        TrajectoryOfMovement -= Vector.UnitY;
+        TrajectoryOfMovement += Vector.UnitY;
     }
 
     public void Left()
