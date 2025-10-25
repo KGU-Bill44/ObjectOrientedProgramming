@@ -24,4 +24,5 @@ public class BathyscapheElementControlModel
     public ICommand DivingCommand => _divingCommand;
     public ICommand LeftCommand => _leftCommand;
     public ICommand RightCommand => _rightCommand;
+    public OceanWorldModel Ocean => _ocean;
 }

@@ -32,6 +32,12 @@ public class BathyscapheModel : ReactiveObject, IUpdatable
         set => this.RaiseAndSetIfChanged(ref _isSelected, value);
     }
 
+    public int Speed
+    {
+        get => _speed;
+        set => this.RaiseAndSetIfChanged(ref _speed, Math.Max(0, value));
+    }
+
     public Vector TrajectoryOfMovement
     {
         get => _trajectoryOfMovement;
