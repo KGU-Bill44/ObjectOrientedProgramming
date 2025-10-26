@@ -1,0 +1,58 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:m="clr-namespace:LaboratoryWorkFour.Models"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="LaboratoryWorkFour.Views.Control.BathyscapheElementControl"
+             x:DataType="m:BathyscapheElementControlModel">
+
+    <Grid ColumnDefinitions="*, *, *" RowDefinitions="*, *, *">
+        <Grid.Styles>
+            <Style Selector="Button:pressed > Image">
+                <Setter Property="Effect">
+                    <Setter.Value>
+                        <DropShadowEffect/>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style Selector="Button > Image">
+                <Setter Property="Margin" Value="10"/>
+            </Style>
+        </Grid.Styles>
+        <Button Command="{Binding AscentCommand}" Grid.Column="1" Grid.Row="0">
+            <Button.Template>
+                <ControlTemplate>
+                    <Image Source="/Assets/Image/upArrow.png" />
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button Command="{Binding DivingCommand}" Grid.Column="1" Grid.Row="2">
+            <Button.Template>
+                <ControlTemplate>
+                    <Image Source="/Assets/Image/downArrow.png" />
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button Command="{Binding LeftCommand}" Grid.Column="0" Grid.Row="1">
+            <Button.Template>
+                <ControlTemplate>
+                    <Image Source="/Assets/Image/leftArrow.png" />
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Button Command="{Binding RightCommand}" Grid.Column="2" Grid.Row="1">
+            <Button.Template>
+                <ControlTemplate>
+                    <Image Source="/Assets/Image/rightArrow.png" />
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <StackPanel Grid.Column="1" Grid.Row="1">
+            <StackPanel Orientation="Horizontal">
+                <Label Content="Speed" />
+                <TextBox Text="{Binding Ocean.SelectedBathyscaphe.Speed}"></TextBox>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

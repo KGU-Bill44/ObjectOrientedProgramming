@@ -1,0 +1,31 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:LaboratoryWorkThree.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:c="clr-namespace:LaboratoryWorkThree.Views.Control"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="LaboratoryWorkThree.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        MinWidth="300"
+        MinHeight="200"
+        Icon="/Assets/submarine.ico"
+        Title="Submarine">
+
+    <Grid ColumnDefinitions="*,*,*" RowDefinitions="*,*,*">
+        <Canvas Background="#f4e8d4" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="3">
+            <Ellipse Fill="#d31b25" Width="120" Height="120" Canvas.Right="-10" Canvas.Top="10"></Ellipse>
+        </Canvas>
+        <c:OceanWorldControl
+            DataContext="{Binding OceanWorldModel}"
+            Grid.Column="0" Grid.Row="1" Grid.RowSpan="2" Grid.ColumnSpan="3">
+        </c:OceanWorldControl>
+
+        <Button HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Content="Новый батискаф"
+                Command="{Binding AddBathyscapheCommand}"
+                Grid.Row="0" Grid.Column="0">
+        </Button>
+    </Grid>
+</Window>
