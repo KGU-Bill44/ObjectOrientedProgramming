@@ -3,18 +3,17 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:models="clr-namespace:LaboratoryWorkFour.Models"
-             xmlns:control="clr-namespace:LaboratoryWorkFour.Views.Control"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="LaboratoryWorkFour.Views.Control.BathyscapheControl"
              Focusable="True" IsTabStop="False"
-             x:DataType="models:BathyscapheModel"
-             IsFocused="{Binding IsSelected, Mode=TwoWay}">
+             x:DataType="models:BathyscapheModel">
 
     <Image Source="../../Assets/Image/bathyscapheImage.png" 
            Width="{Binding Bounds.Width}" 
-           Height="{Binding Bounds.Height}">
+           Height="{Binding Bounds.Height}"
+           Classes.BathyscapheSelected="{Binding IsSelected}">
         <Image.Styles>
-            <Style Selector="control|BathyscapheControl:focus > Image">
+            <Style Selector="Image.BathyscapheSelected">
                 <Setter Property="Effect">
                     <DropShadowEffect Color="Brown" BlurRadius="10"/>
                 </Setter>

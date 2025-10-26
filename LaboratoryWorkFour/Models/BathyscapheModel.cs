@@ -29,7 +29,7 @@ public class BathyscapheModel : ReactiveObject, IUpdatable
     public bool IsSelected
     {
         get => _isSelected;
-        set => this.RaiseAndSetIfChanged(ref _isSelected, value);
+        private set => this.RaiseAndSetIfChanged(ref _isSelected, value);
     }
 
     public int Speed
@@ -62,6 +62,16 @@ public class BathyscapheModel : ReactiveObject, IUpdatable
     public void Right()
     {
         TrajectoryOfMovement += Vector.UnitX;
+    }
+
+    public void Select()
+    {
+        IsSelected = true;
+    }
+
+    public void UnSelect()
+    {
+        IsSelected = false;
     }
 
     public void Update(double deltaTime)

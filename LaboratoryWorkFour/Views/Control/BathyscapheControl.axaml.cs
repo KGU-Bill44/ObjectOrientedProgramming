@@ -21,6 +21,12 @@ public partial class BathyscapheControl : UserControl
         base.OnDataContextChanged(e);
     }
 
+    protected override void OnGotFocus(GotFocusEventArgs e)
+    {
+        _model.Select();
+        base.OnGotFocus(e);
+    }
+
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);

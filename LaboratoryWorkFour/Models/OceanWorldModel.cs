@@ -54,7 +54,15 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
         BathyscapheModel addedResult = new BathyscapheModel(_bounds.Center, this);
         addedResult
             .WhenAnyValue(m => m.IsSelected)
-            .Subscribe(m => SelectedBathyscaphe = addedResult);
+            .Subscribe(_ =>
+            {
+                if (SelectedBathyscaphe != null && SelectedBathyscaphe != addedResult)
+                {
+                    SelectedBathyscaphe.UnSelect();
+                }
+                SelectedBathyscaphe = addedResult;
+            });
+        addedResult.Select();
         _bathyscaphes.Add(addedResult);
     }
 }
