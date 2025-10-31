@@ -2,26 +2,26 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:models="clr-namespace:LaboratoryWorkFour.Models"
+             xmlns:m="clr-namespace:LaboratoryWorkFour.Models"
              xmlns:control="clr-namespace:LaboratoryWorkFour.Views.Control"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="LaboratoryWorkFour.Views.Control.OceanWorldControl"
-             x:DataType="models:OceanWorldModel">
-    
+             x:DataType="m:OceanWorldModel">
+
     <ItemsControl ItemsSource="{Binding Bathyscaphes}">
         <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate>
-                <Canvas Background="#06bbd0" Bounds="{Binding Bounds, Mode=OneWayToSource}"/>
+                <Canvas Background="#06bbd0" Bounds="{Binding Bounds, Mode=OneWayToSource}" />
             </ItemsPanelTemplate>
         </ItemsControl.ItemsPanel>
         <ItemsControl.ItemTemplate>
-            <DataTemplate DataType="models:BathyscapheModel">
+            <DataTemplate DataType="m:BathyscapheModel">
                 <control:BathyscapheControl DataContext="{Binding .}">
                 </control:BathyscapheControl>
             </DataTemplate>
         </ItemsControl.ItemTemplate>
         <ItemsControl.Styles>
-            <Style Selector="ContentPresenter" x:DataType="models:BathyscapheModel">
+            <Style Selector="ContentPresenter" x:DataType="m:BathyscapheModel">
                 <Setter Property="Canvas.Left" Value="{Binding Bounds.X}" />
                 <Setter Property="Canvas.Top" Value="{Binding Bounds.Y}" />
             </Style>
