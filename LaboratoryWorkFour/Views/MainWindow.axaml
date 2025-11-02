@@ -21,6 +21,7 @@
             Grid.Column="2" Grid.Row="0"></c:BathyscapheElementControl>
         <c:OceanWorldControl
             DataContext="{Binding OceanWorldModel}"
+            Bounds="{Binding Bounds, Mode=OneWay}"
             Grid.Column="0" Grid.Row="1" Grid.RowSpan="2" Grid.ColumnSpan="3">
         </c:OceanWorldControl>
 

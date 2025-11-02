@@ -28,11 +28,18 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
         set
         {
             this.RaiseAndSetIfChanged(ref _bounds, value);
+            this.RaisePropertyChanged(nameof(Deep));
             foreach (var bathyscaphe in _bathyscaphes)
             {
                 bathyscaphe.FixRegion();
             }
         }
+    }
+
+    public double Deep
+    {
+        get => _bounds.Height;
+        set => Bounds = Bounds.WithHeight(Math.Max(value, 150));
     }
 
     public BathyscapheModel SelectedBathyscaphe
@@ -60,6 +67,7 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
                 {
                     SelectedBathyscaphe.UnSelect();
                 }
+
                 SelectedBathyscaphe = addedResult;
             });
         addedResult.Select();
