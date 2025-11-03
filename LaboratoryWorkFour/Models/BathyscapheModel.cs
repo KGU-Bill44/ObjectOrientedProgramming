@@ -11,13 +11,15 @@ public class BathyscapheModel : ReactiveObject, IUpdatable
     private Rect _bounds;
     private int _speed;
     private bool _isSelected;
+    private int _maxSpeed;
 
-    public BathyscapheModel(Vector position, OceanWorldModel ocean)
+    public BathyscapheModel(Vector position, OceanWorldModel ocean, int maxSpeed)
     {
         _speed = 30;
         Bounds = new Rect(position.X, position.Y, 0, 0).Inflate(new Thickness(75, 50));
         TrajectoryOfMovement = Vector.Zero;
         _ocean = ocean;
+        _maxSpeed = maxSpeed;
     }
 
     public Rect Bounds
@@ -35,7 +37,7 @@ public class BathyscapheModel : ReactiveObject, IUpdatable
     public int Speed
     {
         get => _speed;
-        set => this.RaiseAndSetIfChanged(ref _speed, Math.Max(0, value));
+        set => this.RaiseAndSetIfChanged(ref _speed, Math.Clamp(value, 0, _maxSpeed));
     }
 
     public Vector TrajectoryOfMovement
