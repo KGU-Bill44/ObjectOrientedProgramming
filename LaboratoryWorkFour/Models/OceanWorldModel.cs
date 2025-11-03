@@ -11,10 +11,12 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
     private Rect _bounds;
     private Rect _maxBounds;
     private BathyscapheModel _selectedBathyscaphe;
+    private bool _deepNotSet;
 
     public OceanWorldModel()
     {
         Bathyscaphes = new ObservableCollection<BathyscapheModel>();
+        _deepNotSet = true;
     }
 
     public ObservableCollection<BathyscapheModel> Bathyscaphes
@@ -40,13 +42,28 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
     public Rect MaxBounds
     {
         get => _maxBounds;
-        set => this.RaiseAndSetIfChanged(ref _maxBounds, value);
+        set
+        {
+            this.RaiseAndSetIfChanged(ref _maxBounds, value);
+            if (_deepNotSet)
+            {
+                Bounds = value;
+            }
+            else if (_maxBounds.Intersects(Bounds))
+            {
+                Bounds = value;
+            }
+        }
     }
 
     public double Deep
     {
         get => _bounds.Height;
-        set => Bounds = Bounds.WithHeight(Math.Clamp(value, 150, MaxBounds.Height));
+        set
+        {
+            Bounds = Bounds.WithHeight(Math.Clamp(value, 150, MaxBounds.Height));
+            _deepNotSet = false;
+        }
     }
 
     public BathyscapheModel SelectedBathyscaphe
