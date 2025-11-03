@@ -3,10 +3,11 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:m="clr-namespace:LaboratoryWorkFour.Models"
-             xmlns:control="clr-namespace:LaboratoryWorkFour.Views.Control"
+             xmlns:c="clr-namespace:LaboratoryWorkFour.Views.Control"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="LaboratoryWorkFour.Views.Control.OceanWorldControl"
-             x:DataType="m:OceanWorldModel">
+             x:DataType="m:OceanWorldModel"
+             Height="{Binding Deep, Mode=OneWay}">
 
     <ItemsControl ItemsSource="{Binding Bathyscaphes}">
         <ItemsControl.ItemsPanel>
@@ -16,8 +17,8 @@
         </ItemsControl.ItemsPanel>
         <ItemsControl.ItemTemplate>
             <DataTemplate DataType="m:BathyscapheModel">
-                <control:BathyscapheControl DataContext="{Binding .}">
-                </control:BathyscapheControl>
+                <c:BathyscapheControl DataContext="{Binding .}">
+                </c:BathyscapheControl>
             </DataTemplate>
         </ItemsControl.ItemTemplate>
         <ItemsControl.Styles>

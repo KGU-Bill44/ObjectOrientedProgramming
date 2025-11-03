@@ -12,17 +12,21 @@
         Icon="/Assets/submarine.ico"
         Title="Submarine">
 
-    <Grid ColumnDefinitions="*,*,*" RowDefinitions="*,*,*">
-        <Canvas Background="#f4e8d4" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="3">
+    <Grid ColumnDefinitions="*,*,*" RowDefinitions="*,2*">
+        <Canvas Background="#f4e8d4" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="3" Grid.RowSpan="2">
             <Ellipse Fill="#d31b25" Width="120" Height="120" Canvas.Right="-10" Canvas.Top="10"></Ellipse>
         </Canvas>
-        <c:BathyscapheElementControl HorizontalAlignment="Stretch" VerticalAlignment="Stretch" 
+        <c:BathyscapheElementControl HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                                      DataContext="{Binding BathyscapheElementControl}"
-            Grid.Column="2" Grid.Row="0"></c:BathyscapheElementControl>
+                                     Grid.Column="2" Grid.Row="0">
+        </c:BathyscapheElementControl>
+        <Border Bounds="{Binding  OceanWorldModel.MaxBounds, Mode=TwoWay}"
+                Grid.ColumnSpan="3" Grid.Column="0" Grid.Row="1">
+        </Border>
         <c:OceanWorldControl
             DataContext="{Binding OceanWorldModel}"
-            Bounds="{Binding Bounds, Mode=OneWay}"
-            Grid.Column="0" Grid.Row="1" Grid.RowSpan="2" Grid.ColumnSpan="3">
+            VerticalAlignment="Bottom"
+            Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="3">
         </c:OceanWorldControl>
 
         <Button HorizontalAlignment="Center"

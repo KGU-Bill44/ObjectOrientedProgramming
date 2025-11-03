@@ -9,6 +9,7 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
 {
     private ObservableCollection<BathyscapheModel> _bathyscaphes;
     private Rect _bounds;
+    private Rect _maxBounds;
     private BathyscapheModel _selectedBathyscaphe;
 
     public OceanWorldModel()
@@ -36,10 +37,16 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
         }
     }
 
+    public Rect MaxBounds
+    {
+        get => _maxBounds;
+        set => this.RaiseAndSetIfChanged(ref _maxBounds, value);
+    }
+
     public double Deep
     {
         get => _bounds.Height;
-        set => Bounds = Bounds.WithHeight(Math.Max(value, 150));
+        set => Bounds = Bounds.WithHeight(Math.Clamp(value, 150, MaxBounds.Height));
     }
 
     public BathyscapheModel SelectedBathyscaphe
