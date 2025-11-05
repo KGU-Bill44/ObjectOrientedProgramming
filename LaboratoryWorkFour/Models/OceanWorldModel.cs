@@ -97,4 +97,18 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
         addedResult.Select();
         _bathyscaphes.Add(addedResult);
     }
+
+    public void SelectNext()
+    {
+        if (Bathyscaphes.Count == 0) return;
+        int nextBathyscapheIndex = Bathyscaphes.IndexOf(SelectedBathyscaphe) + 1;
+        if (Bathyscaphes.Count == nextBathyscapheIndex)
+        {
+            Bathyscaphes[0].Select();
+        }
+        else
+        {
+            Bathyscaphes[nextBathyscapheIndex].Select();
+        }
+    }
 }

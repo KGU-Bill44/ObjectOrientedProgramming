@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:m="clr-namespace:LaboratoryWorkFour.Models"
+             xmlns:convers="clr-namespace:LaboratoryWorkFour.Convers"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="LaboratoryWorkFour.Views.Control.BathyscapheElementControl"
              x:DataType="m:BathyscapheElementControlModel">
@@ -53,12 +54,12 @@
                 </ControlTemplate>
             </Button.Template>
         </Button>
-        <Grid ColumnDefinitions="*, *" RowDefinitions="*, *" MinWidth="125"
+        <Grid ColumnDefinitions="*, *" RowDefinitions="*, *, *" MinWidth="125"
               HorizontalAlignment="Center" VerticalAlignment="Center"
               Grid.Column="1" Grid.Row="1">
             <Grid.Styles>
-                <Style Selector="Label, TextBox">
-                    <Setter Property="Margin" Value="1"></Setter>
+                <Style Selector="Label, TextBox, Button">
+                    <Setter Property="Margin" Value="2"></Setter>
                 </Style>
             </Grid.Styles>
             <Label Content="Скорость" Grid.Column="0" Grid.Row="0" />
@@ -66,8 +67,11 @@
                 Text="{Binding Ocean.SelectedBathyscaphe.Speed, Mode=TwoWay, StringFormat={}{0:n0}, UpdateSourceTrigger=PropertyChanged}"
                 Grid.Column="1" Grid.Row="0" />
             <Label Content="Глубина" Grid.Column="0" Grid.Row="1" />
-            <TextBox Text="{Binding Ocean.Deep, Mode=TwoWay, StringFormat={}{0:n0}}"
-                     Grid.Column="1" Grid.Row="1" />
+            <TextBox
+                Text="{Binding Ocean.Deep, Mode=TwoWay, StringFormat={}{0:n0}, UpdateSourceTrigger=LostFocus, Converter={x:Static convers:IntegerConvert.Instance }}"
+                Grid.Column="1" Grid.Row="1" />
+            <Button Content="Следующий" Grid.Column="0" Grid.Row="2" Grid.ColumnSpan="2"
+                    Command="{Binding NextCommand}" />
         </Grid>
     </Grid>
 </UserControl>
