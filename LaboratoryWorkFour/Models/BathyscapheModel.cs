@@ -89,13 +89,12 @@ public class BathyscapheModel : ReactiveObject, IUpdatable
         }
     }
 
-    public void FixRegion()
+    public void FixRegion(Rect newOceanBounds, Rect oldOceanBounds)
     {
-        Rect boundsOfRegion = _ocean.Bounds;
-        if (boundsOfRegion.Contains(_bounds)) return;
+        Vector coefficientOfChange = newOceanBounds.Size / oldOceanBounds.Size;
         Bounds = new Rect(
-            Math.Clamp(Bounds.X, boundsOfRegion.X, boundsOfRegion.Right - Bounds.Width),
-            Math.Clamp(Bounds.Y, boundsOfRegion.Y, boundsOfRegion.Bottom - Bounds.Height),
+            Math.Clamp(Bounds.X * coefficientOfChange.X, newOceanBounds.X, newOceanBounds.Right - Bounds.Width),
+            Math.Clamp(Bounds.Y * coefficientOfChange.Y, 0, newOceanBounds.Bottom - Bounds.Height),
             Bounds.Width, Bounds.Height);
     }
 }

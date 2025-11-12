@@ -30,12 +30,12 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
         get => _bounds;
         set
         {
-            this.RaiseAndSetIfChanged(ref _bounds, value);
-            this.RaisePropertyChanged(nameof(Deep));
             foreach (var bathyscaphe in _bathyscaphes)
             {
-                bathyscaphe.FixRegion();
+                bathyscaphe.FixRegion(value, _bounds);
             }
+            this.RaiseAndSetIfChanged(ref _bounds, value);
+            this.RaisePropertyChanged(nameof(Deep));
         }
     }
 
