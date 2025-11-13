@@ -19,7 +19,7 @@ public class BathyscapheElementControlModel
         _divingCommand = ReactiveCommand.Create(() => ocean.SelectedBathyscaphe?.Diving());
         _leftCommand = ReactiveCommand.Create(() => ocean.SelectedBathyscaphe?.Left());
         _rightCommand = ReactiveCommand.Create(() => ocean.SelectedBathyscaphe?.Right());
-        _nextCommand = ReactiveCommand.Create(() => ocean.SelectNext());
+        _nextCommand = ReactiveCommand.Create(ocean.SelectNext);
     }
 
     public ICommand AscentCommand => _ascentCommand;

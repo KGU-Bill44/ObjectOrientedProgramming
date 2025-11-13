@@ -45,14 +45,7 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
         set
         {
             this.RaiseAndSetIfChanged(ref _maxBounds, value);
-            if (_deepNotSet)
-            {
-                Bounds = value;
-            }
-            else if (_maxBounds.Intersects(Bounds))
-            {
-                Bounds = value;
-            }
+            Bounds = _deepNotSet ? value : value.WithY(0).Intersect(Bounds);
         }
     }
 
@@ -82,7 +75,7 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
 
     public void AddBathyscaphe()
     {
-        BathyscapheModel addedResult = new BathyscapheModel(_bounds.Center, this, 100);
+        BathyscapheModel addedResult = new BathyscapheModel(_bounds.Center, this);
         addedResult
             .WhenAnyValue(m => m.IsSelected)
             .Subscribe(_ =>

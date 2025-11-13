@@ -11,15 +11,13 @@ public class BathyscapheModel : ReactiveObject, IUpdatable
     private Rect _bounds;
     private int _speed;
     private bool _isSelected;
-    private int _maxSpeed;
 
-    public BathyscapheModel(Vector position, OceanWorldModel ocean, int maxSpeed)
+    public BathyscapheModel(Vector position, OceanWorldModel ocean)
     {
         _speed = 30;
         Bounds = new Rect(position.X, position.Y, 0, 0).Inflate(new Thickness(75, 50));
         TrajectoryOfMovement = Vector.Zero;
         _ocean = ocean;
-        _maxSpeed = maxSpeed;
     }
 
     public Rect Bounds
@@ -38,12 +36,8 @@ public class BathyscapheModel : ReactiveObject, IUpdatable
         private set => this.RaiseAndSetIfChanged(ref _isSelected, value);
     }
 
-    public int Speed
-    {
-        get => _speed;
-        set => this.RaiseAndSetIfChanged(ref _speed, Math.Clamp(value, 0, _maxSpeed));
-    }
-    
+    public double InstantaneousSpeed => _speed * _trajectoryOfMovement.Length;
+
     public double Deep
     {
         get => _bounds.Y;
@@ -56,10 +50,14 @@ public class BathyscapheModel : ReactiveObject, IUpdatable
         }
     }
 
-    public Vector TrajectoryOfMovement
+    private Vector TrajectoryOfMovement
     {
         get => _trajectoryOfMovement;
-        private set => this.RaiseAndSetIfChanged(ref _trajectoryOfMovement, value);
+        set
+        {
+            this.RaiseAndSetIfChanged(ref _trajectoryOfMovement, value);
+            this.RaisePropertyChanged(nameof(InstantaneousSpeed));
+        }
     }
 
     public void Ascent()
