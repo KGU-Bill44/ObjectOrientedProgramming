@@ -25,7 +25,11 @@ public class BathyscapheModel : ReactiveObject, IUpdatable
     public Rect Bounds
     {
         get => _bounds;
-        private set => this.RaiseAndSetIfChanged(ref _bounds, value);
+        private set
+        {
+            this.RaiseAndSetIfChanged(ref _bounds, value);
+            this.RaisePropertyChanged(nameof(Deep));
+        }
     }
 
     public bool IsSelected
@@ -38,6 +42,18 @@ public class BathyscapheModel : ReactiveObject, IUpdatable
     {
         get => _speed;
         set => this.RaiseAndSetIfChanged(ref _speed, Math.Clamp(value, 0, _maxSpeed));
+    }
+    
+    public double Deep
+    {
+        get => _bounds.Y;
+        set
+        {
+            this.RaiseAndSetIfChanged(
+                ref _bounds,
+                _bounds.WithY(Math.Clamp(value, _ocean.Bounds.Y, _ocean.Bounds.Bottom - _bounds.Height)));
+            this.RaisePropertyChanged(nameof(Bounds));
+        }
     }
 
     public Vector TrajectoryOfMovement

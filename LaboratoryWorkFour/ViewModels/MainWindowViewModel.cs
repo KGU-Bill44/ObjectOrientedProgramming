@@ -8,12 +8,16 @@ public class MainWindowViewModel : GameLoopViewModel
 {
     private OceanWorldModel _oceanWorldModel;
     private ICommand _addBathyscapheCommand;
+    private ICommand _plusDeepCommand;
+    private ICommand _minusDeepCommand;
     private BathyscapheElementControlModel _elementControl;
 
     public MainWindowViewModel()
     {
         _oceanWorldModel = new OceanWorldModel();
         AddBathyscapheCommand = ReactiveCommand.Create(_oceanWorldModel.AddBathyscaphe);
+        PlusDeepCommand = ReactiveCommand.Create(() => _oceanWorldModel.Deep += 10);
+        MinusDeepCommand = ReactiveCommand.Create(() => _oceanWorldModel.Deep -= 10);
         BathyscapheElementControl = new BathyscapheElementControlModel(_oceanWorldModel);
     }
 
@@ -33,6 +37,18 @@ public class MainWindowViewModel : GameLoopViewModel
     {
         get => _addBathyscapheCommand;
         private set => this.RaiseAndSetIfChanged(ref _addBathyscapheCommand, value);
+    }
+
+    public ICommand PlusDeepCommand
+    {
+        get => _plusDeepCommand;
+        private set => this.RaiseAndSetIfChanged(ref _plusDeepCommand, value);
+    }
+
+    public ICommand MinusDeepCommand
+    {
+        get => _minusDeepCommand;
+        private set => this.RaiseAndSetIfChanged(ref _minusDeepCommand, value);
     }
 
     protected override void Update(double deltaTime)
