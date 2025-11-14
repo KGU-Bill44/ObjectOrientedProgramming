@@ -15,6 +15,9 @@ public class MainWindowViewModel : GameLoopViewModel
     public MainWindowViewModel()
     {
         _oceanWorldModel = new OceanWorldModel();
+        _oceanWorldModel.AddBathyscaphe();
+        _oceanWorldModel.Bathyscaphes[0].Select();
+        
         AddBathyscapheCommand = ReactiveCommand.Create(_oceanWorldModel.AddBathyscaphe);
         PlusDeepCommand = ReactiveCommand.Create(() => _oceanWorldModel.Deep += 10);
         MinusDeepCommand = ReactiveCommand.Create(() => _oceanWorldModel.Deep -= 10);

@@ -7,8 +7,8 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="LaboratoryWorkFour.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
-        MinWidth="300"
-        MinHeight="200"
+        MinWidth="600"
+        MinHeight="600"
         Icon="/Assets/submarine.ico"
         Title="Submarine">
 
@@ -30,7 +30,7 @@
                                      Grid.Column="2" Grid.Row="0">
         </c:BathyscapheElementControl>
         <StackPanel Orientation="Vertical" HorizontalAlignment="Center"
-                    VerticalAlignment="Center" Grid.Row="0" Grid.Column="0">
+                    VerticalAlignment="Center" Grid.Row="0" Grid.Column="0" MinHeight="100" MinWidth="70">
 
             <StackPanel.Styles>
                 <Style Selector="Button">
