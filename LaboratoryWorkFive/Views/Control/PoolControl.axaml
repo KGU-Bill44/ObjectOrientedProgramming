@@ -5,14 +5,10 @@
              xmlns:m="clr-namespace:LaboratoryWorkFive.Models"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="LaboratoryWorkFive.Views.Control.PoolControl"
-             x:DataType="m:PoolModel"
-             Height="{Binding MaximumVolumeOfWater}">
+             x:DataType="m:PoolModel">
     <Grid>
-        <Rectangle HorizontalAlignment="Stretch" Fill="Blue"
-                   Height="{Binding CurrentVolumeOfWater}">
-        </Rectangle>
-        <Image Name="JarImage" HorizontalAlignment="Stretch" 
-               Height="{Binding MaximumVolumeOfWater}"
-               Source="../../Assets/medicine.png"/>
+        <Rectangle Fill="Blue" Margin="2"
+                   VerticalAlignment="Bottom" HorizontalAlignment="Stretch" />
+        <Image Source="../../Assets/medicineCut.png" />
     </Grid>
 </UserControl>
