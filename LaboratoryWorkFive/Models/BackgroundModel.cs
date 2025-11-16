@@ -9,8 +9,11 @@ public abstract class BackgroundModel : BaseModel
     public BackgroundModel()
     {
         _worker = new BackgroundWorker();
+        _worker.WorkerSupportsCancellation = true;
         _worker.DoWork += InnerWork;
     }
+
+    protected bool IsCancel => _worker.CancellationPending;
 
     private void InnerWork(object? sender, DoWorkEventArgs e)
     {

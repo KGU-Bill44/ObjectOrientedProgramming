@@ -9,7 +9,20 @@
         x:DataType="vm:MainWindowViewModel"
         Icon="/Assets/avalonia-logo.ico"
         Title="BackWaterPool">
-    <c:PoolControl DataContext="{Binding  Pool}" 
-                   HorizontalAlignment="Center" VerticalAlignment="Center" 
-                   MaxWidth="100" MaxHeight="100"/>
+
+    <Grid ColumnDefinitions="2*, *">
+        <StackPanel Grid.Column="0" MinHeight="250" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <c:InletPipeControl DataContext="{Binding Pipe}"
+                                HorizontalAlignment="Center" VerticalAlignment="Top"
+                                MaxHeight="100" Margin="10" />
+            <c:PoolControl DataContext="{Binding  Pool}"
+                           HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                           Margin="10"
+                           MaxWidth="100" MaxHeight="100" />
+        </StackPanel>
+        <!--<StackPanel Grid.Column="1" Orientation="Vertical" Children="{Binding Pumps}">
+            
+        </StackPanel>-->
+    </Grid>
+
 </Window>

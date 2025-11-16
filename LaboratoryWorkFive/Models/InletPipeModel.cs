@@ -1,4 +1,5 @@
-﻿using ReactiveUI;
+﻿using System;
+using ReactiveUI;
 
 namespace LaboratoryWorkFive.Models;
 
@@ -6,16 +7,21 @@ public class InletPipeModel : BackgroundModel
 {
     private readonly PoolModel _pool;
     private double _waterSupplyCapacity;
+    private double _minWaterSupplyCapacity;
+    private double _maxWaterSupplyCapacity;
 
     public InletPipeModel(PoolModel pool)
     {
         _pool = pool;
+        _minWaterSupplyCapacity = 1;
+        _maxWaterSupplyCapacity = 100;
     }
 
     public double WaterSupplyCapacity
     {
         get => _waterSupplyCapacity;
-        set => this.RaiseAndSetIfChanged(ref _waterSupplyCapacity, value);
+        set => this.RaiseAndSetIfChanged(ref _waterSupplyCapacity,
+            Math.Clamp(value, _minWaterSupplyCapacity, _maxWaterSupplyCapacity));
     }
 
     protected override void Work()
