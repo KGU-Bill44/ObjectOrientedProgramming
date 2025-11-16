@@ -4,10 +4,11 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:c="clr-namespace:LaboratoryWorkFive.Views.Control"
+        xmlns:m="clr-namespace:LaboratoryWorkFive.Models"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="LaboratoryWorkFive.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
-        Icon="/Assets/avalonia-logo.ico"
+        Icon="/Assets/"
         Title="BackWaterPool">
 
     <Grid ColumnDefinitions="2*, *">
@@ -20,9 +21,20 @@
                            Margin="10"
                            MaxWidth="100" MaxHeight="100" />
         </StackPanel>
-        <!--<StackPanel Grid.Column="1" Orientation="Vertical" Children="{Binding Pumps}">
-            
-        </StackPanel>-->
+        <ItemsControl Grid.Column="1" ItemsSource="{Binding Pumps}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Vertical"
+                                VerticalAlignment="Center" HorizontalAlignment="Center" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.DataTemplates>
+                <DataTemplate DataType="m:PumpModel">
+                    <c:PumpControl MaxWidth="100" MaxHeight="100"
+                                   DataContext="{Binding .}" />
+                </DataTemplate>
+            </ItemsControl.DataTemplates>
+        </ItemsControl>
     </Grid>
 
 </Window>
