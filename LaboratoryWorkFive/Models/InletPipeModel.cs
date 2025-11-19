@@ -43,8 +43,8 @@ public class InletPipeModel : BackgroundModel
         }
     }
 
-    protected override void Work()
+    protected override void Work(double deltaTime)
     {
-        _pool.CurrentVolumeOfWater += WaterSupplyCapacity;
+        _pool.CurrentVolumeOfWater += (WaterSupplyCapacity * deltaTime);
     }
 }

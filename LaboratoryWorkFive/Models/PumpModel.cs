@@ -61,8 +61,8 @@ public class PumpModel : BackgroundModel
         }
     }
 
-    protected override void Work()
+    protected override void Work(double deltaTime)
     {
-        _pool.CurrentVolumeOfWater -= WaterPumpingCapacity;
+        _pool.CurrentVolumeOfWater -= (WaterPumpingCapacity * deltaTime);
     }
 }

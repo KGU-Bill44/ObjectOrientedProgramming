@@ -38,7 +38,13 @@ public class PoolModel : BaseModel
 
     public double CurrentVolumeOfWater
     {
-        get => _currentVolumeOfWater;
+        get
+        {
+            lock (_rootObject)
+            {
+                return _currentVolumeOfWater;
+            }
+        }
         set
         {
             lock (_rootObject)
