@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:c="clr-namespace:LaboratoryWorkFive.Views.Control"
         xmlns:m="clr-namespace:LaboratoryWorkFive.Models"
+        xmlns:s="clr-namespace:LaboratoryWorkFive"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="LaboratoryWorkFive.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
@@ -20,7 +21,10 @@
             </StackPanel.Styles>
             <TextBox Text="{Binding Pipe.WaterSupplyCapacity}"/>
             <TextBox Text="{Binding SelectPump.WaterPumpingCapacity}"/>
-            <Button Content="{Binding SelectPump.IsEnable}" Command="{Binding ResetPump}"/>
+            <Button Content="{Binding SelectPump.HasPower, 
+            Converter={x:Static s:ActiveConvert.Instance}, ConverterParameter=насос}" Command="{Binding ResetPump}"/>
+            <Button Content="{Binding Pipe.IsEnable, 
+            Converter={x:Static s:ActiveConvert.Instance}, ConverterParameter=трубу}" Command="{Binding ResetPipe}"/>
         </StackPanel>
         <StackPanel Grid.Column="0" MinHeight="250" VerticalAlignment="Center" HorizontalAlignment="Center">
             <c:InletPipeControl DataContext="{Binding Pipe}"

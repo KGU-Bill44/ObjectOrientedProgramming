@@ -9,6 +9,7 @@ public class InletPipeModel : BackgroundModel
     private double _waterSupplyCapacity;
     private double _minWaterSupplyCapacity;
     private double _maxWaterSupplyCapacity;
+    private bool _isEnable;
 
     public InletPipeModel(PoolModel pool)
     {
@@ -22,6 +23,24 @@ public class InletPipeModel : BackgroundModel
         get => _waterSupplyCapacity;
         set => this.RaiseAndSetIfChanged(ref _waterSupplyCapacity,
             Math.Clamp(value, _minWaterSupplyCapacity, _maxWaterSupplyCapacity));
+    }
+
+    public bool IsEnable
+    {
+        get => this._isEnable;
+        set
+        {
+            if (value)
+            {
+                this.Start();
+            }
+            else
+            {
+                this.Stop();
+            }
+
+            this.RaiseAndSetIfChanged(ref _isEnable, value);
+        }
     }
 
     protected override void Work()

@@ -6,5 +6,14 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="LaboratoryWorkFive.Views.Control.InletPipeControl"
              x:DataType="m:InletPipeModel">
-    <Image Source="../../Assets/water-tap.png"></Image>
+    <Image Classes.IsActive="{Binding IsEnable}">
+        <Image.Styles>
+            <Style Selector="Image.IsActive">
+                <Setter Property="Source" Value="../../Assets/water-tap.png" />
+            </Style>
+            <Style Selector="Image:not(.IsActive)">
+                <Setter Property="Source" Value="../../Assets/water-tap_disable.png" />
+            </Style>
+        </Image.Styles>
+    </Image>
 </UserControl>

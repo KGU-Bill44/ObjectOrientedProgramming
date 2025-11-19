@@ -6,12 +6,16 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="LaboratoryWorkFive.Views.Control.PumpControl"
              x:DataType="m:PumpModel">
-    <Image Classes.IsActive="{Binding IsEnable}">
+    <Image Classes.IsActive="{Binding IsEnable}"
+           Classes.IsDisable="{Binding !HasPower}">
         <Image.Styles>
-            <Style Selector="Image.IsActive">
+            <Style Selector="Image.IsDisable">
+                <Setter Property="Source" Value="../../Assets/pump_disable.png"/>
+            </Style>
+            <Style Selector="Image.IsActive:not(.IsDisable)">
                 <Setter Property="Source" Value="../../Assets/pump_active.png"/>
             </Style>
-            <Style Selector="Image:not(.IsActive)">
+            <Style Selector="Image:not(.IsActive):not(.IsDisable)">
                 <Setter Property="Source" Value="../../Assets/pump_nonactive.png"/>
             </Style>
         </Image.Styles>

@@ -21,8 +21,17 @@ public abstract class BackgroundModel : BaseModel
         }
     }
 
-    public void Stop() => _worker.CancelAsync();
-    public void Start() => _worker.RunWorkerAsync();
+    public void Stop()
+    {
+        if (_worker.IsBusy)
+            _worker.CancelAsync();
+    }
+
+    public void Start()
+    {
+        if (_worker.IsBusy) return;
+        _worker.RunWorkerAsync();
+    }
 
     protected abstract void Work();
 }

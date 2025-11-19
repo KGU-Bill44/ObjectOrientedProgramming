@@ -22,10 +22,13 @@ public class MainWindowViewModel : ViewModelBase
             AddPump();
         }
         
+        SelectPump = _pumps[0];
+
         ResetPump = ReactiveCommand.Create(() =>
         {
-            if (_selectPump != null) _selectPump.IsEnable = !_selectPump.IsEnable;
+            if (_selectPump != null) _selectPump.HasPower = !_selectPump.HasPower;
         });
+        ResetPipe = ReactiveCommand.Create(() => _pipe.IsEnable = !_pipe.IsEnable);
     }
 
     public PoolModel Pool => _pool;
@@ -35,6 +38,7 @@ public class MainWindowViewModel : ViewModelBase
     public ObservableCollection<PumpModel> Pumps => _pumps;
 
     public ICommand ResetPump { get; }
+    public ICommand ResetPipe { get; }
 
     public PumpModel SelectPump
     {
