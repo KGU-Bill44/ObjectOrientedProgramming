@@ -13,8 +13,6 @@ public abstract class BackgroundModel : BaseModel
         _worker.DoWork += InnerWork;
     }
 
-    protected bool IsCancel => _worker.CancellationPending;
-
     private void InnerWork(object? sender, DoWorkEventArgs e)
     {
         while (!_worker.CancellationPending)

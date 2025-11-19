@@ -12,6 +12,16 @@
         Title="BackWaterPool">
 
     <Grid ColumnDefinitions="2*, *">
+        <StackPanel VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10" Grid.Column="0">
+            <StackPanel.Styles>
+                <Style Selector="TextBox, Button">
+                    <Setter Property="Margin" Value="0, 5, 0, 5"/>
+                </Style>
+            </StackPanel.Styles>
+            <TextBox Text="{Binding Pipe.WaterSupplyCapacity}"/>
+            <TextBox Text="{Binding SelectPump.WaterPumpingCapacity}"/>
+            <Button Content="{Binding SelectPump.IsEnable}" Command="{Binding ResetPump}"/>
+        </StackPanel>
         <StackPanel Grid.Column="0" MinHeight="250" VerticalAlignment="Center" HorizontalAlignment="Center">
             <c:InletPipeControl DataContext="{Binding Pipe}"
                                 HorizontalAlignment="Center" VerticalAlignment="Top"
@@ -21,7 +31,8 @@
                            Margin="10"
                            MaxWidth="100" MaxHeight="100" />
         </StackPanel>
-        <ItemsControl Grid.Column="1" ItemsSource="{Binding Pumps}">
+        <ListBox Grid.Column="1" ItemsSource="{Binding Pumps}"
+                 SelectedItem="{Binding SelectPump}">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                     <StackPanel Orientation="Vertical"
@@ -34,7 +45,13 @@
                                    DataContext="{Binding .}" />
                 </DataTemplate>
             </ItemsControl.DataTemplates>
-        </ItemsControl>
+            
+            <ListBox.Styles>
+                <Style Selector="ListBox">
+                    <Setter Property="Background" Value="Transparent"/>
+                </Style>
+            </ListBox.Styles>
+        </ListBox>
     </Grid>
 
 </Window>

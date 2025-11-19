@@ -13,6 +13,7 @@ public class PoolModel : BaseModel
     {
         _maximumVolumeOfWater = maximumVolumeOfWater;
         _currentVolumeOfWater = currentVolumeOfWater;
+        _rootObject = new object();
     }
 
     public double MaximumVolumeOfWater

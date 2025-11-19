@@ -6,6 +6,7 @@ public class PumpModel : BackgroundModel
 {
     private PoolModel _pool;
     private double _waterPumpingCapacity;
+    private bool _isEnable;
 
     public PumpModel(PoolModel pool, double waterPumpingCapacity)
     {
@@ -21,7 +22,7 @@ public class PumpModel : BackgroundModel
 
     public bool IsEnable
     {
-        get => this.IsCancel;
+        get => this._isEnable;
         set
         {
             if (value)
@@ -33,7 +34,7 @@ public class PumpModel : BackgroundModel
                 this.Stop();
             }
 
-            this.RaisePropertyChanged();
+            this.RaiseAndSetIfChanged(ref _isEnable, value);
         }
     }
 
