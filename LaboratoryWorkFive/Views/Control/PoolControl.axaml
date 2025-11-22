@@ -6,9 +6,17 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="LaboratoryWorkFive.Views.Control.PoolControl"
              x:DataType="m:PoolModel">
-    <Grid>
-        <Rectangle Fill="Blue" Margin="2"
-                   VerticalAlignment="Bottom" HorizontalAlignment="Stretch" />
-        <Image Source="../../Assets/medicineCut.png" />
-    </Grid>
+    <StackPanel>
+        <Image Source="../../Assets/medicineCutUp.png" Margin="0,0,0,-2"/>
+        <Grid Margin="0">
+            <ProgressBar Orientation="Vertical" Maximum="{Binding MaximumVolumeOfWater}"
+                         Minimum="0"
+                         Value="{Binding CurrentVolumeOfWater}"
+                         VerticalAlignment="Bottom"
+                         MinHeight="{Binding ElementName=Image, Path=Bounds.Height}"
+                         Background="Transparent"/>
+            <Image Source="../../Assets/medicineCutBottom.png"
+                   VerticalAlignment="Bottom" Name="Image"/>
+        </Grid>
+    </StackPanel>
 </UserControl>

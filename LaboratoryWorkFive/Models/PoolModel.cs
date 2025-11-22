@@ -49,16 +49,17 @@ public class PoolModel : BaseModel
         {
             lock (_rootObject)
             {
-                this.RaiseAndSetIfChanged(ref _currentVolumeOfWater, Math.Clamp(value, 0, MaximumVolumeOfWater));
+                _currentVolumeOfWater = Math.Clamp(value, 0, MaximumVolumeOfWater);
                 if (_currentVolumeOfWater > 0.75 * _maximumVolumeOfWater)
                 {
-                    Dispatcher.UIThread.Invoke(() => OverflowHasBegun.Invoke(this, EventArgs.Empty));
+                    OverflowHasBegun.Invoke(this, EventArgs.Empty);
                 }
 
                 if (_currentVolumeOfWater == 0)
                 {
-                    Dispatcher.UIThread.Invoke(() => Empty.Invoke(this, EventArgs.Empty));
+                    Empty.Invoke(this, EventArgs.Empty);
                 }
+                Dispatcher.UIThread.Post(() => this.RaisePropertyChanged());
             }
         }
     }

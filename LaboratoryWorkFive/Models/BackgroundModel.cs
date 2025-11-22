@@ -1,29 +1,32 @@
 ﻿using System;
 using System.ComponentModel;
+using System.Threading;
 
 namespace LaboratoryWorkFive.Models;
 
 public abstract class BackgroundModel : BaseModel
 {
     private BackgroundWorker _worker;
-    private DateTime lastFrameTime;
+    private DateTime _lastFrameTime;
 
     public BackgroundModel()
     {
         _worker = new BackgroundWorker();
         _worker.WorkerSupportsCancellation = true;
         _worker.DoWork += InnerWork;
-        lastFrameTime = DateTime.Now;
     }
 
     private void InnerWork(object? sender, DoWorkEventArgs e)
     {
+        _lastFrameTime = DateTime.Now;
         while (!_worker.CancellationPending)
         {
             DateTime currentFrameTime = DateTime.Now;
-            double deltaTime = (currentFrameTime - lastFrameTime).TotalSeconds;
+            double deltaTime = (currentFrameTime - _lastFrameTime).TotalSeconds;
             Work(deltaTime);
-            lastFrameTime = currentFrameTime;
+            _lastFrameTime = currentFrameTime;
+            
+            Thread.Sleep(16);
         }
     }
 

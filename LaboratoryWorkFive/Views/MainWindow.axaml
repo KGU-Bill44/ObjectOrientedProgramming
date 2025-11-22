@@ -17,6 +17,7 @@
             <StackPanel.Styles>
                 <Style Selector="TextBox, Button">
                     <Setter Property="Margin" Value="0, 5, 0, 5"/>
+                    <Setter Property="HorizontalAlignment" Value="Stretch"/>
                 </Style>
             </StackPanel.Styles>
             <TextBox Text="{Binding Pipe.WaterSupplyCapacity}"/>
@@ -33,7 +34,7 @@
             <c:PoolControl DataContext="{Binding  Pool}"
                            HorizontalAlignment="Center" VerticalAlignment="Bottom"
                            Margin="10"
-                           MaxWidth="100" MaxHeight="100" />
+                           MaxWidth="200" MaxHeight="600" />
         </StackPanel>
         <ListBox Grid.Column="1" ItemsSource="{Binding Pumps}"
                  SelectedItem="{Binding SelectPump}">
