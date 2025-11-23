@@ -21,7 +21,8 @@
                 </Style>
             </StackPanel.Styles>
             <TextBox Text="{Binding Pipe.WaterSupplyCapacity}"/>
-            <TextBox Text="{Binding SelectPump.WaterPumpingCapacity}"/>
+            <TextBox Text="{Binding SelectPump.WaterPumpingCapacity}" IsReadOnly="True"/>
+            <NumericUpDown ValueChanged="NumericUpDownOnValueChanged" Minimum="0"  FormatString="0"/>
             <Button Content="{Binding SelectPump.HasPower, 
             Converter={x:Static s:ActiveConvert.Instance}, ConverterParameter=насос}" Command="{Binding ResetPump}"/>
             <Button Content="{Binding Pipe.IsEnable, 

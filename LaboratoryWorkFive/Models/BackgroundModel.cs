@@ -8,12 +8,19 @@ public abstract class BackgroundModel : BaseModel
 {
     private BackgroundWorker _worker;
     private DateTime _lastFrameTime;
+    private static double _timeScale = 1;
 
     public BackgroundModel()
     {
         _worker = new BackgroundWorker();
         _worker.WorkerSupportsCancellation = true;
         _worker.DoWork += InnerWork;
+    }
+
+    public static double TimeScale
+    {
+        get => _timeScale;
+        set => _timeScale = Math.Max(0, value);
     }
 
     private void InnerWork(object? sender, DoWorkEventArgs e)
@@ -23,9 +30,9 @@ public abstract class BackgroundModel : BaseModel
         {
             DateTime currentFrameTime = DateTime.Now;
             double deltaTime = (currentFrameTime - _lastFrameTime).TotalSeconds;
-            Work(deltaTime);
+            Work(deltaTime * TimeScale);
             _lastFrameTime = currentFrameTime;
-            
+
             Thread.Sleep(16);
         }
     }
