@@ -20,7 +20,9 @@
                     <Setter Property="HorizontalAlignment" Value="Stretch"/>
                 </Style>
             </StackPanel.Styles>
-            <TextBox Text="{Binding Pipe.WaterSupplyCapacity}"/>
+            <NumericUpDown Value="{Binding Pipe.WaterSupplyCapacity, 
+            Converter={x:Static s:NumberConvert.Instance}}" 
+                           Minimum="0"  FormatString="0" AllowSpin="False" ShowButtonSpinner="False"/>
             <TextBox Text="{Binding SelectPump.WaterPumpingCapacity}" IsReadOnly="True"/>
             <NumericUpDown ValueChanged="NumericUpDownOnValueChanged" Minimum="0"  FormatString="0"/>
             <Button Content="{Binding SelectPump.HasPower, 
