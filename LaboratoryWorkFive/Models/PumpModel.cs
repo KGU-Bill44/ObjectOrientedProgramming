@@ -39,7 +39,11 @@ public class PumpModel : BackgroundModel
         get => _hasPower;
         set
         {
-            IsEnable = false;
+            if (!value) Stop();
+            else
+            {
+                EnablePump(_isEnable, value);
+            }
             this.RaiseAndSetIfChanged(ref _hasPower, value);
         }
     }
