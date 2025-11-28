@@ -16,6 +16,7 @@ public class InletPipeModel : BackgroundModel
         _pool = pool;
         _minWaterSupplyCapacity = 1;
         _maxWaterSupplyCapacity = 100;
+        WaterSupplyCapacity = _minWaterSupplyCapacity;
     }
 
     public double WaterSupplyCapacity
