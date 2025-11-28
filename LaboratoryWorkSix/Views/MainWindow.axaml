@@ -3,9 +3,30 @@
         xmlns:vm="using:LaboratoryWorkSix.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:c="clr-namespace:LaboratoryWorkSix.Views.Control"
+        xmlns:m="clr-namespace:LaboratoryWorkSix.Models"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="LaboratoryWorkSix.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Icon="/Assets/avalonia-logo.ico"
         Title="Seeds">
+    <Grid ColumnDefinitions="*, *, *">
+        <c:FeedingTroughControl Grid.Column="0" />
+        <c:TreeControl Grid.Column="2" />
+
+        <ItemsControl ItemsSource="{Binding Birds}"
+            Grid.Column="0" Grid.ColumnSpan="3">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Canvas />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            
+            <ItemsControl.Items>
+                <DataTemplate x:DataType="m:BirdModel">
+                    <c:BirdControl DataContext="{Binding}"/>
+                </DataTemplate>
+            </ItemsControl.Items>
+        </ItemsControl>
+    </Grid>
 </Window>
