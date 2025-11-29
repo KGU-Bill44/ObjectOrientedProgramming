@@ -5,6 +5,7 @@
              xmlns:m="clr-namespace:LaboratoryWorkSix.Models"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:DataType="m:FeedingTroughModel"
+             Bounds="{Binding Bounds, Mode=OneWayToSource}"
              x:Class="LaboratoryWorkSix.Views.Control.FeedingTroughControl">
     <Image Source="../../Assets/trough.png" />
 </UserControl>

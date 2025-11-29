@@ -11,22 +11,36 @@
         Icon="/Assets/avalonia-logo.ico"
         Title="Seeds">
     <Grid ColumnDefinitions="*, *, *">
-        <c:FeedingTroughControl Grid.Column="0" />
-        <c:TreeControl Grid.Column="2" />
+        <c:FeedingTroughControl DataContext="{Binding Trough}" Grid.Column="0" />
+        <c:TreeControl DataContext="{Binding Tree}" Grid.Column="2" />
 
-        <ItemsControl ItemsSource="{Binding Birds}"
-            Grid.Column="0" Grid.ColumnSpan="3">
+        <ItemsControl ItemsSource="{Binding Path=Birds}"
+                      Grid.Column="0" Grid.ColumnSpan="3">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                     <Canvas />
                 </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
-            
-            <ItemsControl.Items>
+
+            <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="m:BirdModel">
-                    <c:BirdControl DataContext="{Binding}"/>
+                    <c:BirdControl DataContext="{Binding}" />
                 </DataTemplate>
-            </ItemsControl.Items>
+            </ItemsControl.ItemTemplate>
+            <ItemsControl.Styles>
+                <Style Selector="ContentPresenter" x:DataType="m:BirdModel">
+                    <Setter Property="Canvas.Left" Value="{Binding X}" />
+                    <Setter Property="Canvas.Top" Value="{Binding  Y}" />
+                    <Setter Property="Transitions">
+                        <Setter.Value>
+                           <Transitions>
+                               <DoubleTransition Property="Canvas.Top" Duration="0:0:10"/>
+                               <DoubleTransition Property="Canvas.Left" Duration="0:0:10"/>
+                           </Transitions>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </ItemsControl.Styles>
         </ItemsControl>
     </Grid>
 </Window>

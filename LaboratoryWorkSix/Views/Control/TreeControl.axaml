@@ -5,10 +5,7 @@
              xmlns:m="clr-namespace:LaboratoryWorkSix.Models"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:DataType="m:TreeModel"
-             x:Class="LaboratoryWorkSix.Views.Control.TreeControl">
+             x:Class="LaboratoryWorkSix.Views.Control.TreeControl"
+             Bounds="{Binding Bounds, Mode=OneWayToSource}">
     <Image Source="../../Assets/tree.png" />
-    <!--<UserControl.Transitions>
-        <DoubleTransition Property="Canvas.Top" Duration="0:0:20"/>
-        <DoubleTransition Property="Canvas.Left" Duration="0:0:20"/>
-    </UserControl.Transitions>-->
 </UserControl>

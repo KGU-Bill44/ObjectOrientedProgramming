@@ -6,8 +6,14 @@ namespace LaboratoryWorkSix.ViewModels;
 public class MainWindowViewModel : ViewModelBase
 {
     private TreeModel _tree;
-    private ObservableCollection<BirdModel> _birds = new ObservableCollection<BirdModel>();
     private FeedingTroughModel _trough;
+    private ObservableCollection<BirdModel> _birds = new ObservableCollection<BirdModel>();
+
+    public MainWindowViewModel()
+    {
+        _tree = new TreeModel();
+        _trough = new FeedingTroughModel();
+    }
 
     public TreeModel Tree => _tree;
 
