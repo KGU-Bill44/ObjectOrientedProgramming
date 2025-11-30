@@ -34,8 +34,8 @@
                     <Setter Property="Transitions">
                         <Setter.Value>
                            <Transitions>
-                               <DoubleTransition Property="Canvas.Top" Duration="0:0:10"/>
-                               <DoubleTransition Property="Canvas.Left" Duration="0:0:10"/>
+                               <DoubleTransition Property="Canvas.Top" Duration="0:0:3"/>
+                               <DoubleTransition Property="Canvas.Left" Duration="0:0:3"/>
                            </Transitions>
                         </Setter.Value>
                     </Setter>

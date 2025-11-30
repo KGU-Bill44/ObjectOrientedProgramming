@@ -1,4 +1,5 @@
-﻿using System.Threading;
+﻿using System;
+using System.Threading;
 using Avalonia;
 using ReactiveUI;
 
@@ -17,4 +18,11 @@ public class FeedingTroughModel : ReactiveObject
     }
 
     public static Semaphore Semaphore => semaphore;
+
+    public Point GetRandomPoint()
+    {
+        Rect aria = new Rect(_bounds.Center, new Size()).Inflate(40);
+        return new Point(Random.Shared.NextDouble() * aria.Width + aria.X,
+            Random.Shared.NextDouble() * aria.Height + aria.Y);
+    }
 }
