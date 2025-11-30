@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Threading;
 using LaboratoryWorkSix.Models;
@@ -12,6 +14,8 @@ public class MainWindowViewModel : ViewModelBase
     private FeedingTroughModel _trough;
     private ObservableCollection<BirdModel> _birds = new ObservableCollection<BirdModel>();
     private DispatcherTimer _timer;
+    private bool _isStopKillBirds = false;
+    private readonly Task _cleanupTask;
 
     public MainWindowViewModel()
     {
@@ -20,6 +24,7 @@ public class MainWindowViewModel : ViewModelBase
         _timer = new DispatcherTimer();
         _timer.Tick += OnTick;
         _timer.Start();
+        _cleanupTask = CreateKillBirdsTask();
     }
 
     private void OnTick(object? sender, EventArgs e)
@@ -28,10 +33,30 @@ public class MainWindowViewModel : ViewModelBase
         BirdModel bird = new BirdModel(new Point(-100, -100), _tree.GetRandomPoint(), _trough.GetRandomPoint());
         _birds.Add(bird);
     }
+    
+    private Task CreateKillBirdsTask()
+    {
+        return Task.Run(() =>
+        {
+            while (!_isStopKillBirds || _birds.Count > 0)
+            {
+                if (_birds.Count <= 0) continue;
+                int indexOfCompleted = Task.WaitAny(_birds.Select(b => b.FlightTask).ToArray());
+                Dispatcher.UIThread.Invoke(() => _birds.RemoveAt(indexOfCompleted));
+            }
+        });
+    }
 
     public TreeModel Tree => _tree;
 
     public ObservableCollection<BirdModel> Birds => _birds;
 
     public FeedingTroughModel Trough => _trough;
+
+    public void CanselAll()
+    {
+        _timer.Stop();
+        _isStopKillBirds = true;
+        _cleanupTask.Wait();
+    }
 }

@@ -8,6 +8,7 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="LaboratoryWorkSix.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
+        CanResize="False"
         Icon="/Assets/avalonia-logo.ico"
         Title="Seeds">
     <Grid ColumnDefinitions="*, *, *">
