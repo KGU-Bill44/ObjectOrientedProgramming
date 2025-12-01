@@ -30,7 +30,7 @@ public class MainWindowViewModel : ViewModelBase
     private void OnTick(object? sender, EventArgs e)
     {
         _timer.Interval = TimeSpan.FromSeconds(Random.Shared.Next(1, 3));
-        BirdModel bird = new BirdModel(new Point(-100, -100), _tree.GetRandomPoint(), _trough.GetRandomPoint());
+        BirdModel bird = new BirdModel(new Point(-100, -100), _tree, _trough);
         _birds.Add(bird);
     }
     

@@ -13,23 +13,23 @@ public class BirdModel : ReactiveObject
 {
     private double _x;
     private double _y;
-    private List<Point> _path;
+    private TreeModel _tree;
+    private TreeModel _trough;
+    
 
-    public BirdModel(params Point[] path)
+    public BirdModel(Point startPoint, TreeModel tree, FeedingTroughModel trough)
     {
-        _path = new List<Point>(path);
-        Point start = _path.First();
-        X = start.X;
-        Y = start.X;
+        ToPoint(startPoint);
         FlightTask = Task.Run(() =>
         {
-            ToPoint(_path[1]);
+            tree.Sit(this);
             FeedingTroughModel.Semaphore.WaitOne();
-            ToPoint(_path[2]);
+            tree.Fly(this);
+            trough.Sit(this);
             Thread.Sleep(Random.Shared.Next(5000, 10000));
-            ToPoint(_path[1]);
+            trough.Fly(this);
             FeedingTroughModel.Semaphore.Release();
-            ToPoint(_path[0]);
+            ToPoint(startPoint);
             Thread.Sleep(4000);
         });
     }
@@ -56,7 +56,7 @@ public class BirdModel : ReactiveObject
 
     public Task FlightTask { get; }
 
-    private void ToPoint(Point to)
+    public void ToPoint(Point to)
     {
         X = to.X;
         Y = to.Y;

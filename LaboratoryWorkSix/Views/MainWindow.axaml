@@ -12,6 +12,13 @@
         Icon="/Assets/avalonia-logo.ico"
         Title="Seeds">
     <Grid ColumnDefinitions="*, *, *">
+        <Grid HorizontalAlignment="Left" VerticalAlignment="Top"
+              ColumnDefinitions="*, *" RowDefinitions="*, *" Grid.Column="0">
+            <Label Content="Птиц на дереве" Grid.Row="0" Grid.Column="0" />
+            <Label Content="Птиц на кормушке" Grid.Row="1" Grid.Column="0" />
+            <TextBox IsReadOnly="True" Text="{Binding Tree.CountBirds, Mode=OneWay}" Grid.Row="0" Grid.Column="1" />
+            <TextBox IsReadOnly="True" Text="{Binding Trough.CountBirds, Mode=OneWay}" Grid.Row="1" Grid.Column="1" />
+        </Grid>
         <c:FeedingTroughControl DataContext="{Binding Trough}" Grid.Column="0" />
         <c:TreeControl DataContext="{Binding Tree}" Grid.Column="2" />
 
@@ -34,10 +41,10 @@
                     <Setter Property="Canvas.Top" Value="{Binding  Y}" />
                     <Setter Property="Transitions">
                         <Setter.Value>
-                           <Transitions>
-                               <DoubleTransition Property="Canvas.Top" Duration="0:0:3"/>
-                               <DoubleTransition Property="Canvas.Left" Duration="0:0:3"/>
-                           </Transitions>
+                            <Transitions>
+                                <DoubleTransition Property="Canvas.Top" Duration="0:0:3" />
+                                <DoubleTransition Property="Canvas.Left" Duration="0:0:3" />
+                            </Transitions>
                         </Setter.Value>
                     </Setter>
                 </Style>
