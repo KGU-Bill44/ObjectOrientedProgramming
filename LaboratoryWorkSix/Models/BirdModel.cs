@@ -13,22 +13,21 @@ public class BirdModel : ReactiveObject
 {
     private double _x;
     private double _y;
-    private TreeModel _tree;
-    private TreeModel _trough;
-    
+    private Semaphore _semaphore;
 
     public BirdModel(Point startPoint, TreeModel tree, FeedingTroughModel trough, int minFeedTime, int maxFeedTime)
     {
+        _semaphore = trough.Semaphore;
         ToPoint(startPoint);
         FlightTask = Task.Run(() =>
         {
             tree.Sit(this);
-            FeedingTroughModel.Semaphore.WaitOne();
+            _semaphore.WaitOne();
             tree.Fly(this);
             trough.Sit(this);
             Thread.Sleep(Random.Shared.Next(minFeedTime * 1000, maxFeedTime * 1000));
             trough.Fly(this);
-            FeedingTroughModel.Semaphore.Release();
+            _semaphore.Release();
             ToPoint(startPoint);
             Thread.Sleep(4000);
         });

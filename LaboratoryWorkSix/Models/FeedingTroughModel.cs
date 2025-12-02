@@ -8,21 +8,24 @@ namespace LaboratoryWorkSix.Models;
 
 public class FeedingTroughModel : ReactiveObject
 {
-    static readonly Semaphore semaphore = new Semaphore(3, 3);
-
     private Rect _bounds;
     private int _countBirds;
+    private int _lastSemaphoreCapacity;
+    private Semaphore _semaphore;
+
+    public FeedingTroughModel()
+    {
+        _lastSemaphoreCapacity = 3;
+        _semaphore = new Semaphore(_lastSemaphoreCapacity, _lastSemaphoreCapacity);
+    }
 
     public int CountBirds
     {
         get => _countBirds;
         private set
         {
-            lock (this)
-            {
-                this.RaiseAndSetIfChanged(ref _countBirds, value);
-                Dispatcher.UIThread.Invoke(() => this.RaisePropertyChanged());
-            }
+            this.RaiseAndSetIfChanged(ref _countBirds, value);
+            Dispatcher.UIThread.Invoke(() => this.RaisePropertyChanged());
         }
     }
 
@@ -32,7 +35,7 @@ public class FeedingTroughModel : ReactiveObject
         set => this.RaiseAndSetIfChanged(ref _bounds, value);
     }
 
-    public static Semaphore Semaphore => semaphore;
+    public Semaphore Semaphore => _semaphore;
 
     public Point GetRandomPoint()
     {
@@ -43,12 +46,34 @@ public class FeedingTroughModel : ReactiveObject
 
     public void Sit(BirdModel bird)
     {
-        CountBirds++;
+        lock (this)
+        {
+            CountBirds++;
+        }
+
         bird.ToPoint(GetRandomPoint());
     }
 
     public void Fly(BirdModel bird)
     {
-        CountBirds--;
+        lock (this)
+        {
+            CountBirds--;
+        }
+    }
+
+    public int SemaphoreCapacity
+    {
+        get => _lastSemaphoreCapacity;
+        set
+        {
+            this._lastSemaphoreCapacity = Math.Clamp(value, 3, 7);
+            lock (this)
+            {
+                _semaphore = new Semaphore(_lastSemaphoreCapacity, _lastSemaphoreCapacity);
+            }
+
+            this.RaisePropertyChanged();
+        }
     }
 }
