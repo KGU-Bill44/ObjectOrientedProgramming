@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:c="clr-namespace:LaboratoryWorkSix.Views.Control"
         xmlns:m="clr-namespace:LaboratoryWorkSix.Models"
+        xmlns:s="clr-namespace:LaboratoryWorkSix"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="LaboratoryWorkSix.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
@@ -12,16 +13,23 @@
         Icon="/Assets/avalonia-logo.ico"
         Title="Seeds">
     <Grid ColumnDefinitions="*, *, *">
-        <Grid HorizontalAlignment="Left" VerticalAlignment="Top"
-              ColumnDefinitions="*, *" RowDefinitions="*, *" Grid.Column="0">
-            <Label Content="Птиц на дереве" Grid.Row="0" Grid.Column="0" />
-            <Label Content="Птиц на кормушке" Grid.Row="1" Grid.Column="0" />
-            <TextBox IsReadOnly="True" Text="{Binding Tree.CountBirds, Mode=OneWay}" Grid.Row="0" Grid.Column="1" />
-            <TextBox IsReadOnly="True" Text="{Binding Trough.CountBirds, Mode=OneWay}" Grid.Row="1" Grid.Column="1" />
-        </Grid>
         <c:FeedingTroughControl DataContext="{Binding Trough}" Grid.Column="0" />
         <c:TreeControl DataContext="{Binding Tree}" Grid.Column="2" />
-
+        <Grid HorizontalAlignment="Left" VerticalAlignment="Top"
+              ColumnDefinitions="3*, *" RowDefinitions="*, *, *, *, *, *" Grid.Column="0">
+            <Label Content="Птиц на дереве" Grid.Row="0" Grid.Column="0" />
+            <Label Content="Птиц на кормушке" Grid.Row="1" Grid.Column="0" />
+            <Label Content="Минимальное количество секунд" Grid.Row="2" Grid.Column="0" />
+            <Label Content="Максимальное количество секунд" Grid.Row="3" Grid.Column="0" />
+            <Label Content="Минимальное время кормления новых птиц" Grid.Row="4" Grid.Column="0" />
+            <Label Content="Максимальное время кормления новых птиц" Grid.Row="5" Grid.Column="0" />
+            <TextBox IsReadOnly="True" Text="{Binding Tree.CountBirds, Mode=OneWay}" Grid.Row="0" Grid.Column="1" />
+            <TextBox IsReadOnly="True" Text="{Binding Trough.CountBirds, Mode=OneWay}" Grid.Row="1" Grid.Column="1" />
+            <NumericUpDown ShowButtonSpinner="False" AllowSpin="False" Value="{Binding IntervalMinSecond, Converter={x:Static s:NumberConvert.Instance}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Row="2" Grid.Column="1" />
+            <NumericUpDown ShowButtonSpinner="False" AllowSpin="False" Value="{Binding IntervalMaxSecond, Converter={x:Static s:NumberConvert.Instance}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Row="3" Grid.Column="1" />
+            <NumericUpDown ShowButtonSpinner="False" AllowSpin="False" Value="{Binding MinFeedTime, Converter={x:Static s:NumberConvert.Instance}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Row="4" Grid.Column="1" />
+            <NumericUpDown ShowButtonSpinner="False" AllowSpin="False" Value="{Binding MaxFeedTime, Converter={x:Static s:NumberConvert.Instance}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Grid.Row="5" Grid.Column="1" />
+        </Grid>
         <ItemsControl ItemsSource="{Binding Path=Birds}"
                       Grid.Column="0" Grid.ColumnSpan="3">
             <ItemsControl.ItemsPanel>
