@@ -41,6 +41,12 @@
             <NumericUpDown ShowButtonSpinner="False" AllowSpin="False"
                            Value="{Binding Trough.SemaphoreCapacity, Converter={x:Static s:NumberConvert.Instance}, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                            Grid.Row="6" Grid.Column="1" />
+            
+            <Grid.Styles>
+                <Style Selector="Label, TextBox, NumericUpDown">
+                    <Setter Property="Margin" Value="2"/>
+                </Style>
+            </Grid.Styles>
         </Grid>
         <ItemsControl ItemsSource="{Binding Path=Birds}"
                       Grid.Column="0" Grid.ColumnSpan="3">
