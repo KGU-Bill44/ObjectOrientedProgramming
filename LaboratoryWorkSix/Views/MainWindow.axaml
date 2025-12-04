@@ -24,8 +24,8 @@
             <Label Content="Минимальное время кормления новых птиц" Grid.Row="4" Grid.Column="0" />
             <Label Content="Максимальное время кормления новых птиц" Grid.Row="5" Grid.Column="0" />
             <Label Content="Вместимость кормушки" Grid.Row="6" Grid.Column="0" />
-            <TextBox IsReadOnly="True" Text="{Binding Tree.CountBirds, Mode=OneWay}" Grid.Row="0" Grid.Column="1" />
-            <TextBox IsReadOnly="True" Text="{Binding Trough.CountBirds, Mode=OneWay}" Grid.Row="1" Grid.Column="1" />
+            <TextBox Classes="ReadOnly" Text="{Binding Tree.CountBirds, Mode=OneWay}" Grid.Row="0" Grid.Column="1" />
+            <TextBox Classes="ReadOnly" Text="{Binding Trough.CountBirds, Mode=OneWay}" Grid.Row="1" Grid.Column="1" />
             <NumericUpDown ShowButtonSpinner="False" AllowSpin="False"
                            Value="{Binding IntervalMinSecond, Converter={x:Static s:NumberConvert.Instance}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                            Grid.Row="2" Grid.Column="1" />
@@ -41,10 +41,21 @@
             <NumericUpDown ShowButtonSpinner="False" AllowSpin="False"
                            Value="{Binding Trough.SemaphoreCapacity, Converter={x:Static s:NumberConvert.Instance}, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                            Grid.Row="6" Grid.Column="1" />
-            
+
             <Grid.Styles>
                 <Style Selector="Label, TextBox, NumericUpDown">
-                    <Setter Property="Margin" Value="2"/>
+                    <Setter Property="Margin" Value="2" />
+                </Style>
+                <Style Selector="TextBox.ReadOnly">
+                    <Setter Property="IsReadOnly" Value="True" />
+                    <Setter Property="Background" Value="#4A4A4A" />
+                    <Setter Property="Foreground" Value="White" />
+                </Style>
+                <Style Selector="TextBox.ReadOnly:pointerover /template/ Border#PART_BorderElement">
+                    <Setter Property="Background" Value="{Binding $parent[TextBox].Background}" />
+                </Style>
+                <Style Selector="TextBox.ReadOnly:focus /template/ Border#PART_BorderElement">
+                    <Setter Property="Background" Value="{Binding $parent[TextBox].Background}" />
                 </Style>
             </Grid.Styles>
         </Grid>
