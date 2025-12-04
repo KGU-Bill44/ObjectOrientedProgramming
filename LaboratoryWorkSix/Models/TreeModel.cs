@@ -15,11 +15,8 @@ public class TreeModel : ReactiveObject
         get => _countBirds;
         private set
         {
-            lock (this)
-            {
-                this.RaiseAndSetIfChanged(ref _countBirds, value);
-                Dispatcher.UIThread.Invoke(() => this.RaisePropertyChanged());
-            }
+            this.RaiseAndSetIfChanged(ref _countBirds, value);
+            Dispatcher.UIThread.Invoke(() => this.RaisePropertyChanged());
         }
     }
 
@@ -38,12 +35,19 @@ public class TreeModel : ReactiveObject
 
     public void Sit(BirdModel bird)
     {
-        CountBirds++;
+        lock (this)
+        {
+            CountBirds++;
+        }
+
         bird.ToPoint(GetRandomPoint());
     }
 
     public void Fly(BirdModel bird)
     {
-        CountBirds--;
+        lock (this)
+        {
+            CountBirds--;
+        }
     }
 }
