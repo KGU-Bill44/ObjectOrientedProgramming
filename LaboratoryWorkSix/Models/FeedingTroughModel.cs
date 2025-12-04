@@ -67,7 +67,7 @@ public class FeedingTroughModel : ReactiveObject
         get => _lastSemaphoreCapacity;
         set
         {
-            this._lastSemaphoreCapacity = Math.Clamp(value, 3, 7);
+            this._lastSemaphoreCapacity = Math.Max(value, 1);
             lock (this)
             {
                 _semaphore = new Semaphore(_lastSemaphoreCapacity, _lastSemaphoreCapacity);

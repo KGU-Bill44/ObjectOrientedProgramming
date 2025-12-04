@@ -22,7 +22,21 @@ public class BirdModel : ReactiveObject
         FlightTask = Task.Run(() =>
         {
             tree.Sit(this);
-            _semaphore.WaitOne();
+            
+            while (true)
+            {
+                _semaphore.WaitOne();
+                if (_semaphore != trough.Semaphore)
+                {
+                    _semaphore.Release();
+                    _semaphore = trough.Semaphore;
+                }
+                else
+                {
+                    break;
+                }
+            }
+
             tree.Fly(this);
             trough.Sit(this);
             Thread.Sleep(Random.Shared.Next(minFeedTime * 1000, maxFeedTime * 1000));
