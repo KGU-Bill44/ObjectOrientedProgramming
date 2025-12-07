@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:c="clr-namespace:LaboratoryWorkEight.Server.Views.Control"
+        xmlns:vm="clr-namespace:LaboratoryWorkEight.Server.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="LaboratoryWorkEight.Server.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        MinWidth="600"
+        MinHeight="600"
+        Icon="/Assets/submarine.ico"
+        Title="Submarine">
+
+    <Grid ColumnDefinitions="*,*,*" RowDefinitions="*,2*">
+        <Canvas Background="#f4e8d4" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="3" Grid.RowSpan="2">
+            <Ellipse Fill="#d31b25" Width="120" Height="120" Canvas.Right="-10" Canvas.Top="10"></Ellipse>
+        </Canvas>
+        <Border Bounds="{Binding  OceanWorldModel.MaxBounds, Mode=TwoWay}"
+                Grid.ColumnSpan="3" Grid.Column="0" Grid.Row="1">
+        </Border>
+        <c:OceanWorldControl
+            DataContext="{Binding OceanWorldModel}"
+            VerticalAlignment="Bottom"
+            Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="3">
+        </c:OceanWorldControl>
+    </Grid>
+</Window>
