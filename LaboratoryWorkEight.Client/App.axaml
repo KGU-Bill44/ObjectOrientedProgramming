@@ -1,11 +1,11 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:LaboratoryWorkEight.Client="clr-namespace:LaboratoryWorkEight.Client"
+             xmlns:cs="clr-namespace:LaboratoryWorkEight.Client"
              x:Class="LaboratoryWorkEight.Client.App"
              RequestedThemeVariant="Default">
 
     <Application.DataTemplates>
-        <LaboratoryWorkEight.Client:ViewLocator/>
+        <cs:ViewLocator/>
     </Application.DataTemplates>
   
     <Application.Styles>

@@ -2,7 +2,7 @@
     <PropertyGroup>
         <OutputType>WinExe</OutputType>
         <TargetFramework>net8.0</TargetFramework>
-        <Nullable>enable</Nullable>
+        <Nullable>disable</Nullable>
         <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
         <ApplicationManifest>app.manifest</ApplicationManifest>
         <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
@@ -75,7 +75,6 @@
 
     <ItemGroup>
       <AdditionalFiles Include="Views\Control\BathyscapheControl.axaml" />
-      <AdditionalFiles Include="Views\Control\BathyscapheElementControl.axaml" />
       <AdditionalFiles Include="Views\Control\OceanWorldControl.axaml" />
       <AdditionalFiles Include="Views\MainWindow.axaml" />
     </ItemGroup>
