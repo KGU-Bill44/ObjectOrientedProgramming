@@ -11,8 +11,10 @@ public class MainWindowViewModel : GameLoopViewModel
     public MainWindowViewModel()
     {
         _oceanWorldModel = new OceanWorldModel();
+        /*
         _oceanWorldModel.AddBathyscaphe();
         _oceanWorldModel.Bathyscaphes[0].Select();
+        */
 
         _server = new BathyscapheServer();
         _server.Listen();
@@ -23,6 +25,8 @@ public class MainWindowViewModel : GameLoopViewModel
         get => _oceanWorldModel;
         private set => this.RaiseAndSetIfChanged(ref _oceanWorldModel, value);
     }
+
+    public BathyscapheServer Server => _server;
 
     protected override void Update(double deltaTime)
     {

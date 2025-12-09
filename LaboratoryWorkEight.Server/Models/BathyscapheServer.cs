@@ -23,6 +23,7 @@ public class BathyscapheServer
         _listenerEndPoint = new IPEndPoint(IPAddress.Any, 0);
         _listener = new Socket(_listenerEndPoint.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
         _listener.Bind(_listenerEndPoint);
+        _listenerEndPoint = (IPEndPoint)_listener.LocalEndPoint;
         _tokenCreator = new CancellationTokenSource();
         _connectingClients = new List<Task>(CapacityQueue);
         _isOpened = false;

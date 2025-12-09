@@ -24,5 +24,23 @@
             VerticalAlignment="Bottom"
             Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="3">
         </c:OceanWorldControl>
+        <Button Click="OpenInfoAboutServer" VerticalAlignment="Top"
+                HorizontalAlignment="Left" Margin="10" MaxWidth="50" MaxHeight="50"
+                Grid.Column="0" Grid.Row="0">
+            <Button.Styles>
+                <Style Selector="Button:pressed > Image">
+                    <Setter Property="Effect">
+                        <Setter.Value>
+                            <DropShadowEffect />
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Button.Styles>
+            <Button.Template>
+                <ControlTemplate>
+                    <Image Source="/Assets/Image/info.png" />
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
     </Grid>
 </Window>

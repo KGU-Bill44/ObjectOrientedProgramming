@@ -1,0 +1,15 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:m="clr-namespace:LaboratoryWorkEight.Server.Models"
+        mc:Ignorable="d" d:DesignWidth="75" d:DesignHeight="50"
+        x:Class="LaboratoryWorkEight.Server.Views.InfoWindow"
+        Title="Submarine.Server InfoWindow"
+        Icon="/Assets/submarine.ico"
+        Width="400" Height="50" CanResize="False"
+        x:DataType="m:BathyscapheServer">
+    <Grid Margin="10">
+        <TextBox IsReadOnly="True" Text="{Binding Port, StringFormat=Сервер работает на порту: {0}}" />
+    </Grid>
+</Window>
