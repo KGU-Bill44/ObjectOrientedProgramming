@@ -10,7 +10,7 @@
         MinWidth="600"
         MinHeight="600"
         Icon="/Assets/submarine.ico"
-        Title="Submarine">
+        Title="Submarine.Server">
 
     <Grid ColumnDefinitions="*,*,*" RowDefinitions="*,2*">
         <Canvas Background="#f4e8d4" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="3" Grid.RowSpan="2">
