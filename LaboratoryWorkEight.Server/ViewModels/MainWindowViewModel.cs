@@ -6,12 +6,16 @@ namespace LaboratoryWorkEight.Server.ViewModels;
 public class MainWindowViewModel : GameLoopViewModel
 {
     private OceanWorldModel _oceanWorldModel;
+    private BathyscapheServer _server;
 
     public MainWindowViewModel()
     {
         _oceanWorldModel = new OceanWorldModel();
         _oceanWorldModel.AddBathyscaphe();
         _oceanWorldModel.Bathyscaphes[0].Select();
+
+        _server = new BathyscapheServer();
+        _server.Listen();
     }
 
     public OceanWorldModel OceanWorldModel
