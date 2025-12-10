@@ -9,7 +9,6 @@ public class BathyscapheClient
 {
     private IPEndPoint _point;
     private Socket _socketClient;
-    private event EventHandler ConnectResult = delegate { }; 
 
     public BathyscapheClient()
     {
@@ -23,8 +22,16 @@ public class BathyscapheClient
     {
         Task.Run(() =>
         {
-            _socketClient.Connect(address, port);
-            collBack.Invoke(_socketClient.Connected);
+            try
+            {
+                _socketClient.Connect(address, port);
+                collBack.Invoke(_socketClient.Connected);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
+                collBack.Invoke(_socketClient.Connected);
+            }
         });
     }
 

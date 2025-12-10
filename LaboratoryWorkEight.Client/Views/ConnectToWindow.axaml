@@ -1,0 +1,26 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:m="clr-namespace:LaboratoryWorkEight.Client.Models"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="LaboratoryWorkEight.Client.Views.ConnectToWindow"
+        x:DataType="m:ConnectToModel"
+        Title="ConnectToWindow" Icon="/Assets/submarine.ico" Width="400" Height="100" CanResize="False">
+    <StackPanel>
+        <UniformGrid Columns="2">
+            <Label Content="Адрес" />
+            <TextBox Text="{Binding Ip}" />
+            <Label Content="Порт" />
+            <TextBox Text="{Binding Port}" />
+        </UniformGrid>
+        <Button HorizontalAlignment="Stretch" Command="{Binding Connect}" />
+        <StackPanel.Styles>
+            <Styles>
+                <Style Selector="Label, TextBox, Button">
+                    <Setter Property="Margin" Value="2" />
+                </Style>
+            </Styles>
+        </StackPanel.Styles>
+    </StackPanel>
+</Window>
