@@ -16,7 +16,7 @@ public class MainWindowViewModel : GameLoopViewModel
         _oceanWorldModel.Bathyscaphes[0].Select();
         */
 
-        _server = new BathyscapheServer();
+        _server = new BathyscapheServer(_oceanWorldModel.ExeQuery);
         _server.Listen();
     }
 

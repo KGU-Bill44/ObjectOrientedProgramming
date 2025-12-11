@@ -5,14 +5,14 @@ namespace LaboratoryWorkEight.Client.Models;
 
 public class BathyscapheElementControlModel
 {
-    private OceanWorldModel _ocean;
+    private OceanWorldModelNet _ocean;
     private ICommand _ascentCommand;
     private ICommand _divingCommand;
     private ICommand _leftCommand;
     private ICommand _rightCommand;
     private ICommand _nextCommand;
 
-    public BathyscapheElementControlModel(OceanWorldModel ocean)
+    public BathyscapheElementControlModel(OceanWorldModelNet ocean)
     {
         _ocean = ocean;
         _ascentCommand = ReactiveCommand.Create(() => ocean.SelectedBathyscaphe?.Ascent());
@@ -26,6 +26,6 @@ public class BathyscapheElementControlModel
     public ICommand DivingCommand => _divingCommand;
     public ICommand LeftCommand => _leftCommand;
     public ICommand RightCommand => _rightCommand;
-    public OceanWorldModel Ocean => _ocean;
+    public OceanWorldModelNet Ocean => _ocean;
     public ICommand NextCommand => _nextCommand;
 }

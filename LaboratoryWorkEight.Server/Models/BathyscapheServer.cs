@@ -10,6 +10,7 @@ namespace LaboratoryWorkEight.Server.Models;
 
 public class BathyscapheServer
 {
+    private readonly Action<Socket, int, double[]> _exeQueryCallback;
     private IPEndPoint _listenerEndPoint;
     private Socket _listener;
     private CancellationTokenSource _tokenCreator;
@@ -20,8 +21,9 @@ public class BathyscapheServer
     private readonly int CapacityQueue = 10;
     private readonly char Split = ' ';
 
-    public BathyscapheServer()
+    public BathyscapheServer(Action<Socket, int, double[]> exeQueryCallback)
     {
+        _exeQueryCallback = exeQueryCallback;
         _listenerEndPoint = new IPEndPoint(IPAddress.Any, 0);
         _listener = new Socket(_listenerEndPoint.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
         _listener.Bind(_listenerEndPoint);
@@ -104,7 +106,9 @@ public class BathyscapheServer
 
     private void ExeQuery(Socket someClient, byte[] bytes)
     {
-        Console.WriteLine(Encoding.UTF8.GetString(bytes).Split(Split));
+        List<double> argiments = new List<String>(Encoding.UTF8.GetString(bytes).Split(Split))
+            .ConvertAll(double.Parse);
+        _exeQueryCallback.Invoke(someClient, (int)argiments[0], argiments[1..].ToArray());
     }
 
     public int Port => _listenerEndPoint.Port;

@@ -5,7 +5,7 @@ namespace LaboratoryWorkEight.Client.Models;
 public class BathyscapheModelNet : ReactiveObject
 {
     private readonly BathyscapheClient _bathyscapheClient;
-    private OceanWorldModel _ocean;
+    private OceanWorldModelNet _ocean;
     private double _instantaneousSpeed;
     public double _deep;
 

@@ -7,7 +7,7 @@ namespace LaboratoryWorkEight.Client.ViewModels;
 public class MainWindowViewModel : ViewModelBase
 {
     private readonly BathyscapheClient _bathyscapheClient;
-    private OceanWorldModel _oceanWorldModel;
+    private OceanWorldModelNet _oceanWorldModelNet;
     private ICommand _addBathyscapheCommand;
     private ICommand _plusDeepCommand;
     private ICommand _minusDeepCommand;
@@ -17,20 +17,20 @@ public class MainWindowViewModel : ViewModelBase
     {
         _bathyscapheClient = bathyscapheClient;
 
-        _oceanWorldModel = new OceanWorldModel(_bathyscapheClient);
-        _oceanWorldModel.AddBathyscaphe();
-        _oceanWorldModel.Select(0);
+        _oceanWorldModelNet = new OceanWorldModelNet(_bathyscapheClient);
+        _oceanWorldModelNet.AddBathyscaphe();
+        _oceanWorldModelNet.Select(0);
 
-        AddBathyscapheCommand = ReactiveCommand.Create(_oceanWorldModel.AddBathyscaphe);
-        PlusDeepCommand = ReactiveCommand.Create(() => _oceanWorldModel.Deep += 10);
-        MinusDeepCommand = ReactiveCommand.Create(() => _oceanWorldModel.Deep -= 10);
-        BathyscapheElementControl = new BathyscapheElementControlModel(_oceanWorldModel);
+        AddBathyscapheCommand = ReactiveCommand.Create(_oceanWorldModelNet.AddBathyscaphe);
+        PlusDeepCommand = ReactiveCommand.Create(() => _oceanWorldModelNet.Deep += 10);
+        MinusDeepCommand = ReactiveCommand.Create(() => _oceanWorldModelNet.Deep -= 10);
+        BathyscapheElementControl = new BathyscapheElementControlModel(_oceanWorldModelNet);
     }
 
-    public OceanWorldModel OceanWorldModel
+    public OceanWorldModelNet OceanWorldModelNet
     {
-        get => _oceanWorldModel;
-        private set => this.RaiseAndSetIfChanged(ref _oceanWorldModel, value);
+        get => _oceanWorldModelNet;
+        private set => this.RaiseAndSetIfChanged(ref _oceanWorldModelNet, value);
     }
 
     public BathyscapheElementControlModel BathyscapheElementControl

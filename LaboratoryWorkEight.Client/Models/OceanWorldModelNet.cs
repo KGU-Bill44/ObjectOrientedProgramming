@@ -2,16 +2,15 @@
 
 namespace LaboratoryWorkEight.Client.Models;
 
-public class OceanWorldModel : ReactiveObject
+public class OceanWorldModelNet : ReactiveObject
 {
     private readonly BathyscapheClient _bathyscapheClient;
     private BathyscapheModelNet _selectedBathyscaphe;
-    private bool _deepNotSet;
-
-    public OceanWorldModel(BathyscapheClient bathyscapheClient)
+    
+    public OceanWorldModelNet(BathyscapheClient bathyscapheClient)
     {
         _bathyscapheClient = bathyscapheClient;
-        _deepNotSet = true;
+        _selectedBathyscaphe = new BathyscapheModelNet(bathyscapheClient);
     }
 
     public double Deep

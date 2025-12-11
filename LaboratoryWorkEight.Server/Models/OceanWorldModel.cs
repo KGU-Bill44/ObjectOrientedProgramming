@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.ObjectModel;
+using System.Net.Sockets;
 using Avalonia;
+using Avalonia.Threading;
 using ReactiveUI;
 
 namespace LaboratoryWorkEight.Server.Models;
@@ -114,5 +116,55 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
     public void AddDeep(double added)
     {
         Deep += added;
+    }
+
+    public void ExeQuery(Socket socket, int code, params double[] arguments)
+    {
+        Dispatcher.UIThread.Invoke(() =>
+        {
+            switch (code)
+            {
+                case 1:
+                    AddBathyscaphe();
+                    break;
+                case 2:
+                    Bathyscaphes[(int)arguments[0]].Select();
+                    break;
+                case 3:
+                    SelectNext();
+                    break;
+                case 4:
+                    AddDeep(arguments[0]);
+                    break;
+                case 5:
+                {
+                    if (arguments[0] > 0)
+                    {
+                        SelectedBathyscaphe.Diving();
+                    }
+                    else
+                    {
+                        SelectedBathyscaphe.Ascent();
+                    }
+                    break;
+                }
+                case 6:
+                {
+                    if (arguments[0] > 0)
+                    {
+                        SelectedBathyscaphe.Right();
+                    }
+                    else
+                    {
+                        SelectedBathyscaphe.Left();
+                    }
+                    break;
+                }
+                case 7:
+                    _bathyscaphes.Remove(SelectedBathyscaphe);
+                    SelectNext();
+                    break;
+            }
+        });
     }
 }
