@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Net;
 using System.Net.Sockets;
+using System.Text;
 using System.Threading.Tasks;
 
 namespace LaboratoryWorkEight.Client.Models;
@@ -11,6 +12,7 @@ public class BathyscapheClient
     private IPEndPoint _point;
     private Socket _socketClient;
     private readonly byte Eof = 0x04;
+    private readonly char Split = ' ';
 
     public BathyscapheClient()
     {
@@ -39,17 +41,21 @@ public class BathyscapheClient
 
     public void SendAsync(int code, params object[] argumants)
     {
-        List<byte> list = new List<byte>();
-        byte bCode = Convert.ToByte(code);
-        list.Add(bCode);
-        foreach (var o in argumants)
+        StringBuilder list = new StringBuilder();
+        list.Append(code);
+
+        if (argumants.Length > 0)
         {
-            list.Add(Convert.ToByte(o));
+            list.Append(Split);
         }
+        
+        list.Append(string.Join(Split, argumants));
 
-        list.Add(Eof);
+        List<byte> bytes = new List<byte>();
+        bytes.AddRange(Encoding.UTF8.GetBytes(list.ToString()));
+        bytes.Add(Eof);
 
-        _socketClient.SendAsync(list.ToArray());
+        _socketClient.SendAsync(bytes.ToArray());
     }
 
     public void Close()

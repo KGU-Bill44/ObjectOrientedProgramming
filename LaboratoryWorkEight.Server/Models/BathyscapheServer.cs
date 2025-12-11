@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Net;
 using System.Net.Sockets;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -17,6 +18,7 @@ public class BathyscapheServer
     private List<Task> _connectingClients;
     private readonly byte Eof = 0x04;
     private readonly int CapacityQueue = 10;
+    private readonly char Split = ' ';
 
     public BathyscapheServer()
     {
@@ -59,22 +61,22 @@ public class BathyscapheServer
                             int offSet = lostQuery.Count;
                             buffer = new byte[1024];
                             Array.Copy(lostQuery.ToArray(), buffer, offSet);
-                            readed = someClient.Receive(buffer, offSet, buffer.Length, SocketFlags.None);
+                            readed = someClient.Receive(buffer, offSet, buffer.Length - offSet, SocketFlags.None);
                         }
 
-                        int lasQueryEnsPosition = 0;
-                        for (int i = lasQueryEnsPosition; i < readed; i++)
+                        int lastQueryEnsPosition = 0;
+                        for (int i = lastQueryEnsPosition; i < readed; i++)
                         {
                             if (buffer[i] == Eof)
                             {
-                                ExeQuery(someClient, buffer[lasQueryEnsPosition..i]);
-                                lasQueryEnsPosition = lasQueryEnsPosition + 2;
+                                ExeQuery(someClient, buffer[lastQueryEnsPosition..i]);
+                                lastQueryEnsPosition = i + 1;
                             }
                         }
 
-                        if (lasQueryEnsPosition != readed - 1)
+                        if (lastQueryEnsPosition != readed)
                         {
-                            lostQuery.AddRange(buffer[lasQueryEnsPosition..readed]);
+                            lostQuery.AddRange(buffer[lastQueryEnsPosition..readed]);
                         }
                     }
                 }, _tokenCreator.Token);
@@ -102,7 +104,7 @@ public class BathyscapheServer
 
     private void ExeQuery(Socket someClient, byte[] bytes)
     {
-        Console.WriteLine(string.Join(" ", bytes));
+        Console.WriteLine(Encoding.UTF8.GetString(bytes).Split(Split));
     }
 
     public int Port => _listenerEndPoint.Port;
