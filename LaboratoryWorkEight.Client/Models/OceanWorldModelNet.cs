@@ -1,4 +1,5 @@
-﻿using ReactiveUI;
+﻿using Avalonia.Threading;
+using ReactiveUI;
 
 namespace LaboratoryWorkEight.Client.Models;
 
@@ -6,10 +7,11 @@ public class OceanWorldModelNet : ReactiveObject
 {
     private readonly BathyscapheClient _bathyscapheClient;
     private BathyscapheModelNet _selectedBathyscaphe;
-    
+
     public OceanWorldModelNet(BathyscapheClient bathyscapheClient)
     {
         _bathyscapheClient = bathyscapheClient;
+        _bathyscapheClient.SetExeQuery(ExeQuery);
         _selectedBathyscaphe = new BathyscapheModelNet(bathyscapheClient);
     }
 
@@ -38,5 +40,23 @@ public class OceanWorldModelNet : ReactiveObject
     public void Select(int i)
     {
         _bathyscapheClient.SendAsync(2, i);
+    }
+
+    private void ExeQuery(int code, params double[] arguments)
+    {
+        Dispatcher.UIThread.Invoke(() =>
+        {
+            switch (code)
+            {
+                case 1:
+                    SelectedBathyscaphe.Deep = arguments[0];
+                    break;
+                case 2:
+                    SelectedBathyscaphe.InstantaneousSpeed = arguments[0];
+                    break;
+                case 3:
+                    break;
+            }
+        });
     }
 }

@@ -18,6 +18,10 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
     public OceanWorldModel()
     {
         Bathyscaphes = new ObservableCollection<BathyscapheModel>();
+        this.WhenAnyValue(o => o.SelectedBathyscaphe.Deep)
+            .Subscribe(OnNextDeep);
+        this.WhenAnyValue(o => o.SelectedBathyscaphe.InstantaneousSpeed)
+            .Subscribe(OnNextInstantaneousSpeed);
         _deepNotSet = true;
     }
 
@@ -67,6 +71,8 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
         get => _selectedBathyscaphe;
         private set => this.RaiseAndSetIfChanged(ref _selectedBathyscaphe, value);
     }
+
+    public BathyscapheServer BathyscapheServer { get; set; }
 
     public void Update(double deltaTime)
     {
@@ -146,6 +152,7 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
                     {
                         SelectedBathyscaphe.Ascent();
                     }
+
                     break;
                 }
                 case 6:
@@ -158,6 +165,7 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
                     {
                         SelectedBathyscaphe.Left();
                     }
+
                     break;
                 }
                 case 7:
@@ -166,5 +174,15 @@ public class OceanWorldModel : ReactiveObject, IUpdatable
                     break;
             }
         });
+    }
+
+    private void OnNextDeep(double obj)
+    {
+        BathyscapheServer.SendAsync(1, obj);
+    }
+
+    private void OnNextInstantaneousSpeed(double obj)
+    {
+        BathyscapheServer.SendAsync(2, obj);
     }
 }

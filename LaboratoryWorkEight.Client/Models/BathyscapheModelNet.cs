@@ -7,7 +7,7 @@ public class BathyscapheModelNet : ReactiveObject
     private readonly BathyscapheClient _bathyscapheClient;
     private OceanWorldModelNet _ocean;
     private double _instantaneousSpeed;
-    public double _deep;
+    private double _deep;
 
     public BathyscapheModelNet(BathyscapheClient bathyscapheClient)
     {
@@ -17,13 +17,13 @@ public class BathyscapheModelNet : ReactiveObject
     public double InstantaneousSpeed
     {
         get => _instantaneousSpeed;
-        set => _instantaneousSpeed = value;
+        set => this.RaiseAndSetIfChanged(ref _instantaneousSpeed, value);
     }
 
     public double Deep
     {
         get => _deep;
-        set => _deep = value;
+        set => this.RaiseAndSetIfChanged(ref _deep, value);
     }
 
     public void Ascent()

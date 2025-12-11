@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Net;
 using System.Net.Sockets;
@@ -17,6 +18,7 @@ public class BathyscapheServer
     private Task _listenThread;
     private bool _isOpened;
     private List<Task> _connectingClients;
+    private ConcurrentBag<Socket> _connectingClientsSockets;
     private readonly byte Eof = 0x04;
     private readonly int CapacityQueue = 10;
     private readonly char Split = ' ';
@@ -30,6 +32,7 @@ public class BathyscapheServer
         _listenerEndPoint = (IPEndPoint)_listener.LocalEndPoint;
         _tokenCreator = new CancellationTokenSource();
         _connectingClients = new List<Task>(CapacityQueue);
+        _connectingClientsSockets = new ConcurrentBag<Socket>();
         _isOpened = false;
     }
 
@@ -46,6 +49,7 @@ public class BathyscapheServer
             while (!_tokenCreator.IsCancellationRequested)
             {
                 Socket someClient = _listener.Accept();
+                _connectingClientsSockets.Add(someClient);
                 Task connectingClient = Task.Run(() =>
                 {
                     List<byte> lostQuery = new List<byte>();
@@ -56,14 +60,28 @@ public class BathyscapheServer
                         if (lostQuery.Count == 0)
                         {
                             buffer = new byte[1024];
-                            readed = someClient.Receive(buffer);
+                            try
+                            {
+                                readed = someClient.Receive(buffer);
+                            }
+                            catch (Exception e)
+                            {
+                                break;
+                            }
                         }
                         else
                         {
                             int offSet = lostQuery.Count;
                             buffer = new byte[1024];
                             Array.Copy(lostQuery.ToArray(), buffer, offSet);
-                            readed = someClient.Receive(buffer, offSet, buffer.Length - offSet, SocketFlags.None);
+                            try
+                            {
+                                readed = someClient.Receive(buffer, offSet, buffer.Length - offSet, SocketFlags.None);
+                            }
+                            catch (Exception e)
+                            {
+                                break;
+                            }
                         }
 
                         int lastQueryEnsPosition = 0;
@@ -81,6 +99,7 @@ public class BathyscapheServer
                             lostQuery.AddRange(buffer[lastQueryEnsPosition..readed]);
                         }
                     }
+                    _connectingClientsSockets.TryTake(out var someClients);
                 }, _tokenCreator.Token);
 
                 _connectingClients.Add(connectingClient);
@@ -108,7 +127,37 @@ public class BathyscapheServer
     {
         List<double> argiments = new List<String>(Encoding.UTF8.GetString(bytes).Split(Split))
             .ConvertAll(double.Parse);
-        _exeQueryCallback.Invoke(someClient, (int)argiments[0], argiments[1..].ToArray());
+        int code = (int)argiments[0];
+        _exeQueryCallback.Invoke(someClient, code, argiments[1..].ToArray());
+
+        if (code == 7)
+        {
+            someClient.Shutdown(SocketShutdown.Both);
+            someClient.Close();
+            _connectingClients.RemoveAll(t => t.Status == TaskStatus.Faulted || t.Status == TaskStatus.Canceled);
+        }
+    }
+
+    public void SendAsync(int code, params object[] argumants)
+    {
+        StringBuilder list = new StringBuilder();
+        list.Append(code);
+
+        if (argumants.Length > 0)
+        {
+            list.Append(Split);
+        }
+
+        list.Append(string.Join(Split, argumants));
+
+        List<byte> bytes = new List<byte>();
+        bytes.AddRange(Encoding.UTF8.GetBytes(list.ToString()));
+        bytes.Add(Eof);
+
+        foreach (var socket in _connectingClientsSockets)
+        {
+            socket.SendAsync(bytes.ToArray());
+        }
     }
 
     public int Port => _listenerEndPoint.Port;
