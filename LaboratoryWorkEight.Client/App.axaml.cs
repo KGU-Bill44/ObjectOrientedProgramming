@@ -43,8 +43,8 @@ public partial class App : Application
             {
                 DataContext = new MainWindowViewModel(e),
             };
-            connectWindow?.Close();
             desktop.MainWindow.Show();
+            connectWindow?.Close();
         }
     }
 }

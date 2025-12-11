@@ -68,11 +68,11 @@ public class BathyscapheServer
                             if (buffer[i] == Eof)
                             {
                                 ExeQuery(someClient, buffer[lasQueryEnsPosition..i]);
-                                lasQueryEnsPosition = lasQueryEnsPosition + 1;
+                                lasQueryEnsPosition = lasQueryEnsPosition + 2;
                             }
                         }
 
-                        if (lasQueryEnsPosition != readed)
+                        if (lasQueryEnsPosition != readed - 1)
                         {
                             lostQuery.AddRange(buffer[lasQueryEnsPosition..readed]);
                         }
@@ -102,7 +102,7 @@ public class BathyscapheServer
 
     private void ExeQuery(Socket someClient, byte[] bytes)
     {
-        Console.WriteLine(bytes);
+        Console.WriteLine(string.Join(" ", bytes));
     }
 
     public int Port => _listenerEndPoint.Port;

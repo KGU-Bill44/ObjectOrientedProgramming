@@ -4,7 +4,7 @@ using ReactiveUI;
 
 namespace LaboratoryWorkEight.Client.ViewModels;
 
-public class MainWindowViewModel : GameLoopViewModel
+public class MainWindowViewModel : ViewModelBase
 {
     private readonly BathyscapheClient _bathyscapheClient;
     private OceanWorldModel _oceanWorldModel;
@@ -17,9 +17,9 @@ public class MainWindowViewModel : GameLoopViewModel
     {
         _bathyscapheClient = bathyscapheClient;
 
-        _oceanWorldModel = new OceanWorldModel();
+        _oceanWorldModel = new OceanWorldModel(_bathyscapheClient);
         _oceanWorldModel.AddBathyscaphe();
-        _oceanWorldModel.Bathyscaphes[0].Select();
+        _oceanWorldModel.Select(0);
 
         AddBathyscapheCommand = ReactiveCommand.Create(_oceanWorldModel.AddBathyscaphe);
         PlusDeepCommand = ReactiveCommand.Create(() => _oceanWorldModel.Deep += 10);
@@ -55,10 +55,5 @@ public class MainWindowViewModel : GameLoopViewModel
     {
         get => _minusDeepCommand;
         private set => this.RaiseAndSetIfChanged(ref _minusDeepCommand, value);
-    }
-
-    protected override void Update(double deltaTime)
-    {
-        _oceanWorldModel.Update(deltaTime);
     }
 }

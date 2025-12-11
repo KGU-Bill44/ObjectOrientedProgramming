@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Net;
 using System.Net.Sockets;
 using System.Threading.Tasks;
@@ -9,6 +10,7 @@ public class BathyscapheClient
 {
     private IPEndPoint _point;
     private Socket _socketClient;
+    private readonly byte Eof = 0x04;
 
     public BathyscapheClient()
     {
@@ -25,18 +27,28 @@ public class BathyscapheClient
             try
             {
                 _socketClient.Connect(address, port);
-                collBack.Invoke(_socketClient.Connected);
             }
             catch (Exception e)
             {
                 Console.WriteLine(e);
-                collBack.Invoke(_socketClient.Connected);
             }
+
+            collBack.Invoke(_socketClient.Connected);
         });
     }
 
     public void SendAsync(int code, params object[] argumants)
     {
-        //_socketClient.SendAsync();
+        List<byte> list = new List<byte>();
+        byte bCode = Convert.ToByte(code);
+        list.Add(bCode);
+        foreach (var o in argumants)
+        {
+            list.Add(Convert.ToByte(o));
+        }
+
+        list.Add(Eof);
+
+        _socketClient.SendAsync(list.ToArray());
     }
 }
