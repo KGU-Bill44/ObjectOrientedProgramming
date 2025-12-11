@@ -51,4 +51,11 @@ public class BathyscapheClient
 
         _socketClient.SendAsync(list.ToArray());
     }
+
+    public void Close()
+    {
+        SendAsync(7);
+        _socketClient.Shutdown(SocketShutdown.Both);
+        _socketClient.Close();
+    }
 }

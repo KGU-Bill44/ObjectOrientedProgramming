@@ -1,6 +1,4 @@
-﻿using System;
-using Avalonia;
-using ReactiveUI;
+﻿using ReactiveUI;
 
 namespace LaboratoryWorkEight.Client.Models;
 
@@ -30,21 +28,21 @@ public class BathyscapheModelNet : ReactiveObject
 
     public void Ascent()
     {
-        _bathyscapheClient.SendAsync(5, -Vector.UnitY);
+        _bathyscapheClient.SendAsync(5, -1);
     }
 
     public void Diving()
     {
-        _bathyscapheClient.SendAsync(5, Vector.UnitY);
+        _bathyscapheClient.SendAsync(5, 1);
     }
 
     public void Left()
     {
-        _bathyscapheClient.SendAsync(6, -Vector.UnitX);
+        _bathyscapheClient.SendAsync(6, -1);
     }
 
     public void Right()
     {
-        _bathyscapheClient.SendAsync(6, Vector.UnitX);
+        _bathyscapheClient.SendAsync(6, 1);
     }
 }

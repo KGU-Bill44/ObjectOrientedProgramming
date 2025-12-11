@@ -23,6 +23,7 @@ public partial class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             ConnectToModel connect = new ConnectToModel();
+            desktop.Exit += OnAppExit;
             connect.onConnect += Connect;
             desktop.MainWindow = new ConnectToWindow()
             {
@@ -31,6 +32,11 @@ public partial class App : Application
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    private void OnAppExit(object sender, ControlledApplicationLifetimeExitEventArgs e)
+    {
+        _mainSocket?.Close();
     }
 
     private void Connect(object sender, BathyscapheClient e)
