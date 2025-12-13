@@ -5,7 +5,6 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:c="clr-namespace:LaboratoryWorkSix.Views.Control"
         xmlns:m="clr-namespace:LaboratoryWorkSix.Models"
-        xmlns:s="clr-namespace:LaboratoryWorkSix"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="LaboratoryWorkSix.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
@@ -16,7 +15,7 @@
         <c:FeedingTroughControl DataContext="{Binding Trough}" Grid.Column="0" />
         <c:TreeControl DataContext="{Binding Tree}" Grid.Column="2" />
         <Grid HorizontalAlignment="Left" VerticalAlignment="Top"
-              ColumnDefinitions="3*, *" RowDefinitions="*, *, *, *, *, *, *" Grid.Column="0">
+              ColumnDefinitions="3*, *" RowDefinitions="*, *, *, *, *, *, *, *" Grid.Column="0">
             <Label Content="Птиц на дереве" Grid.Row="0" Grid.Column="0" />
             <Label Content="Птиц на кормушке" Grid.Row="1" Grid.Column="0" />
             <Label Content="Минимальное количество секунд" Grid.Row="2" Grid.Column="0" />
@@ -26,21 +25,24 @@
             <Label Content="Вместимость кормушки" Grid.Row="6" Grid.Column="0" />
             <TextBox Classes="ReadOnly" Text="{Binding Tree.CountBirds, Mode=OneWay}" Grid.Row="0" Grid.Column="1" />
             <TextBox Classes="ReadOnly" Text="{Binding Trough.CountBirds, Mode=OneWay}" Grid.Row="1" Grid.Column="1" />
-            <NumericUpDown ShowButtonSpinner="False" AllowSpin="False"
-                           Value="{Binding IntervalMinSecond, Converter={x:Static s:NumberConvert.Instance}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                           Grid.Row="2" Grid.Column="1" />
-            <NumericUpDown ShowButtonSpinner="False" AllowSpin="False"
-                           Value="{Binding IntervalMaxSecond, Converter={x:Static s:NumberConvert.Instance}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+            <NumericUpDown Value="{Binding IntervalMinSecond}"
+                           Maximum="{Binding IntervalMaxSecond}"
+                           Minimum="0" Grid.Row="2" Grid.Column="1" />
+            <NumericUpDown Value="{Binding IntervalMaxSecond}"
+                           Minimum="{Binding IntervalMinSecond}"
                            Grid.Row="3" Grid.Column="1" />
-            <NumericUpDown ShowButtonSpinner="False" AllowSpin="False"
-                           Value="{Binding MinFeedTime, Converter={x:Static s:NumberConvert.Instance}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                           Grid.Row="4" Grid.Column="1" />
-            <NumericUpDown ShowButtonSpinner="False" AllowSpin="False"
-                           Value="{Binding MaxFeedTime, Converter={x:Static s:NumberConvert.Instance}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+            <NumericUpDown Value="{Binding MinFeedTime}"
+                           Maximum="{Binding MaxFeedTime}"
+                           Minimum="3" Grid.Row="4" Grid.Column="1" />
+            <NumericUpDown Value="{Binding MaxFeedTime}"
+                           Minimum="{Binding MinFeedTime}"
                            Grid.Row="5" Grid.Column="1" />
-            <NumericUpDown ShowButtonSpinner="False" AllowSpin="False"
-                           Value="{Binding Trough.SemaphoreCapacity, Converter={x:Static s:NumberConvert.Instance}, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+            <NumericUpDown Value="{Binding Trough.SemaphoreCapacity}"
+                           Minimum="1"
+                           IsReadOnly="{Binding !TimerStop}"
                            Grid.Row="6" Grid.Column="1" />
+            <Button Content="SSS" Command="{Binding SwitchTimer}"
+                    Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2" />
 
             <Grid.Styles>
                 <Style Selector="Label, TextBox, NumericUpDown">
@@ -56,6 +58,10 @@
                 </Style>
                 <Style Selector="TextBox.ReadOnly:focus /template/ Border#PART_BorderElement">
                     <Setter Property="Background" Value="{Binding $parent[TextBox].Background}" />
+                </Style>
+                <Style Selector="NumericUpDown">
+                    <Setter Property="IsReadOnly" Value="False" />
+                    <Setter Property="FormatString" Value="N0" />
                 </Style>
             </Grid.Styles>
         </Grid>

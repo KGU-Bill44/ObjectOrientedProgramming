@@ -2,6 +2,7 @@
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows.Input;
 using Avalonia;
 using Avalonia.Threading;
 using LaboratoryWorkSix.Models;
@@ -16,11 +17,14 @@ public class MainWindowViewModel : ViewModelBase
     private ObservableCollection<BirdModel> _birds = new ObservableCollection<BirdModel>();
     private DispatcherTimer _timer;
     private bool _isStopKillBirds = false;
-    private readonly Task _cleanupTask;
+    private Task _cleanupTask;
     private int _intervalMaxSecond;
     private int _intervalMinSecond;
     private int _minFeedTime;
     private int _maxFeedTime;
+    private bool _timerStop = true;
+    private ICommand _switchTimer;
+    private bool _canSwitchTimer;
 
     public MainWindowViewModel()
     {
@@ -28,13 +32,27 @@ public class MainWindowViewModel : ViewModelBase
         _trough = new FeedingTroughModel();
         _timer = new DispatcherTimer();
         _timer.Tick += OnTick;
-        _timer.Start();
-        _cleanupTask = CreateKillBirdsTask();
+        CanSwitchTimer = true;
+        _switchTimer = ReactiveCommand.Create(ExecuteSwitchTimer, this.WhenAnyValue(c => c.CanSwitchTimer));
         IntervalMaxSecond = 3;
         IntervalMinSecond = 1;
         MaxFeedTime = 10;
         MinFeedTime = 5;
     }
+
+    private void ExecuteSwitchTimer()
+    {
+        if (TimerStop)
+        {
+            StartTimer();
+        }
+        else
+        {
+            Task.Run(CanselAll);
+        }
+    }
+
+    public ICommand SwitchTimer => _switchTimer;
 
     private void OnTick(object? sender, EventArgs e)
     {
@@ -64,32 +82,66 @@ public class MainWindowViewModel : ViewModelBase
 
     public void CanselAll()
     {
-        _timer.Stop();
-        _isStopKillBirds = true;
-        _cleanupTask.Wait();
+        lock (this)
+        {
+            CanSwitchTimer = false;
+            _timer.Stop();
+            _isStopKillBirds = true;
+            _cleanupTask.Wait();
+            CanSwitchTimer = true;
+            TimerStop = true;
+        }
+    }
+
+    public void StartTimer()
+    {
+        _timer.Start();
+        _isStopKillBirds = false;
+        _cleanupTask = CreateKillBirdsTask();
+        TimerStop = false;
     }
 
     public int IntervalMinSecond
     {
         get => _intervalMinSecond;
-        set => this.RaiseAndSetIfChanged(ref _intervalMinSecond, Math.Clamp(value, 0, IntervalMaxSecond));
+        set => this.RaiseAndSetIfChanged(ref _intervalMinSecond, value);
     }
 
     public int IntervalMaxSecond
     {
         get => _intervalMaxSecond;
-        set => this.RaiseAndSetIfChanged(ref _intervalMaxSecond, Math.Max(value, IntervalMinSecond));
+        set => this.RaiseAndSetIfChanged(ref _intervalMaxSecond, value);
     }
 
     public int MinFeedTime
     {
         get => _minFeedTime;
-        set => this.RaiseAndSetIfChanged(ref _minFeedTime, Math.Clamp(value, 3, MaxFeedTime));
+        set => this.RaiseAndSetIfChanged(ref _minFeedTime, value);
     }
 
     public int MaxFeedTime
     {
         get => _maxFeedTime;
-        set => this.RaiseAndSetIfChanged(ref _maxFeedTime, Math.Max(value, MinFeedTime));
+        set => this.RaiseAndSetIfChanged(ref _maxFeedTime, value);
+    }
+
+    public bool TimerStop
+    {
+        get => _timerStop;
+        set
+        {
+            _timerStop = value;
+            Dispatcher.UIThread.Invoke(() => this.RaisePropertyChanged());
+        }
+    }
+
+    private bool CanSwitchTimer
+    {
+        get => _canSwitchTimer;
+        set
+        {
+            _canSwitchTimer = value;
+            Dispatcher.UIThread.Invoke(() => this.RaisePropertyChanged());
+        }
     }
 }

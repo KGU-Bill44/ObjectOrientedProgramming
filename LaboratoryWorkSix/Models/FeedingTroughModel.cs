@@ -15,8 +15,7 @@ public class FeedingTroughModel : ReactiveObject
 
     public FeedingTroughModel()
     {
-        _lastSemaphoreCapacity = 3;
-        _semaphore = new Semaphore(_lastSemaphoreCapacity, _lastSemaphoreCapacity);
+        SemaphoreCapacity = 3;
     }
 
     public int CountBirds
@@ -67,7 +66,7 @@ public class FeedingTroughModel : ReactiveObject
         get => _lastSemaphoreCapacity;
         set
         {
-            this._lastSemaphoreCapacity = Math.Max(value, 1);
+            this._lastSemaphoreCapacity = value;
             lock (this)
             {
                 _semaphore = new Semaphore(_lastSemaphoreCapacity, _lastSemaphoreCapacity);
