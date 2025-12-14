@@ -102,11 +102,19 @@ public class BathyscapheServer
         var bytes = Encoding.UTF8.GetBytes(msg);
         var packet = bytes.Concat(new[] { Eof }).ToArray();
 
-        _clients.ForEach(c => c.Send(packet));
+        _clients.AsParallel().ForAll(c =>
+        {
+            try
+            {
+                c.Send(packet);
+            }
+            catch (Exception e) { }
+        });
     }
 
     public void Stop()
     {
+        Send(3);
         _cts.Cancel();
         _listener.Close();
     }

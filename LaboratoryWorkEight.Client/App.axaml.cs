@@ -65,4 +65,21 @@ public partial class App : Application
             connectWindow?.Close();
         }
     }
+
+    public void ToConnect()
+    {
+        _mainSocket.Showdown();
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        {
+            Window mainWindow = desktop.MainWindow;
+            ConnectToModel connect = new ConnectToModel();
+            connect.Connected += Connect;
+            desktop.MainWindow = new ConnectToWindow()
+            {
+                DataContext = connect
+            };
+            desktop.MainWindow.Show();
+            mainWindow?.Close();
+        }
+    }
 }

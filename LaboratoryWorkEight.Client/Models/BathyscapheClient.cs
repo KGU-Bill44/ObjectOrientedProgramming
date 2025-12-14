@@ -3,28 +3,27 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.Sockets;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace LaboratoryWorkEight.Client.Models;
 
 public class BathyscapheClient
 {
-    private readonly Socket _socket;
+    private Socket _socket;
     private const byte Eof = 0x04;
     private const char Split = ' ';
     private bool _isConnect;
+    private CancellationTokenSource  _sourceToken;
 
     private Action<int, double[]> _onCommand;
-
-    public BathyscapheClient()
-    {
-        _socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
-    }
 
     public void Connect(string host, int port, Action<bool> collBack)
     {
         try
         {
+            _sourceToken = new CancellationTokenSource();
+            _socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
             _socket.Connect(host, port);
             _isConnect = true;
             Task.Run(ReadLoop);
@@ -43,7 +42,7 @@ public class BathyscapheClient
 
         try
         {
-            while (true)
+            while (!_sourceToken.IsCancellationRequested)
             {
                 int read = _socket.Receive(temp);
                 if (read <= 0) break;
@@ -91,10 +90,17 @@ public class BathyscapheClient
     public void Close()
     {
         Send(7);
-        _isConnect = false;
-        _socket.Close();
+        Showdown();
     }
 
     public void SetExeQuery(Action<int, double[]> callback)
         => _onCommand = callback;
+
+    public void Showdown()
+    {
+        _isConnect = false;
+        _sourceToken.Cancel();
+        _socket.Shutdown(SocketShutdown.Both);
+        _socket.Close();
+    }
 }

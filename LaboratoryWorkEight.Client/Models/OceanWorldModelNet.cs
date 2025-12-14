@@ -53,6 +53,7 @@ public class OceanWorldModelNet : ReactiveObject
                     SelectedBathyscaphe.InstantaneousSpeed = arguments[0];
                     break;
                 case 3:
+                    App.Current.ToConnect();
                     break;
             }
         });
