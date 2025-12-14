@@ -23,7 +23,7 @@ public partial class MainWindow : Window
 
     private void OpenInfoAboutServer(object sender, RoutedEventArgs e)
     {
-        InfoWindow infoWindow = new InfoWindow(_context.Server);
+        InfoWindow infoWindow = new InfoWindow();
         infoWindow.ShowDialog(this);
     }
 }

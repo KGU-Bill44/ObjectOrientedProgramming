@@ -6,18 +6,15 @@ namespace LaboratoryWorkEight.Client.ViewModels;
 
 public class MainWindowViewModel : ViewModelBase
 {
-    private readonly BathyscapheClient _bathyscapheClient;
     private OceanWorldModelNet _oceanWorldModelNet;
     private ICommand _addBathyscapheCommand;
     private ICommand _plusDeepCommand;
     private ICommand _minusDeepCommand;
     private BathyscapheElementControlModel _elementControl;
 
-    public MainWindowViewModel(BathyscapheClient bathyscapheClient)
+    public MainWindowViewModel()
     {
-        _bathyscapheClient = bathyscapheClient;
-
-        _oceanWorldModelNet = new OceanWorldModelNet(_bathyscapheClient);
+        _oceanWorldModelNet = new OceanWorldModelNet();
         _oceanWorldModelNet.AddBathyscaphe();
         _oceanWorldModelNet.Select(0);
 

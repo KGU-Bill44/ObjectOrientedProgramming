@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using LaboratoryWorkEight.Server.Models;
 using LaboratoryWorkEight.Server.ViewModels;
 using MainWindow = LaboratoryWorkEight.Server.Views.MainWindow;
 
@@ -8,6 +9,17 @@ namespace LaboratoryWorkEight.Server;
 
 public partial class App : Application
 {
+    private BathyscapheServer _server;
+
+    public App()
+    {
+        _server = new BathyscapheServer();
+    }
+
+    public static App Current => (App)Application.Current;
+
+    public BathyscapheServer Server => _server;
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);

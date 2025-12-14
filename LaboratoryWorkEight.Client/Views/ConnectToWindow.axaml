@@ -3,22 +3,27 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:m="clr-namespace:LaboratoryWorkEight.Client.Models"
+        xmlns:conv="clr-namespace:LaboratoryWorkEight.Client.Convers"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="LaboratoryWorkEight.Client.Views.ConnectToWindow"
         x:DataType="m:ConnectToModel"
-        Title="ConnectToWindow" Icon="/Assets/submarine.ico" Width="400" Height="100" CanResize="False">
+        Title="ConnectToWindow" Icon="/Assets/submarine.ico" Width="400" Height="105" CanResize="False">
     <StackPanel>
         <UniformGrid Columns="2">
             <Label Content="Адрес" />
-            <TextBox Text="{Binding Ip}" />
+            <TextBox Classes.BorderRed="{Binding IsErrorConnection}" Text="{Binding Ip}" />
             <Label Content="Порт" />
-            <TextBox Text="{Binding Port}" />
+            <TextBox Classes.BorderRed="{Binding IsErrorConnection}" 
+                     Text="{Binding Port, Converter={x:Static conv:IntegerConvert.Instance }}" />
         </UniformGrid>
-        <Button HorizontalAlignment="Stretch" Command="{Binding Connect}" />
+        <Button HorizontalAlignment="Stretch" Content="Подключится" Command="{Binding Connect}" />
         <StackPanel.Styles>
             <Styles>
                 <Style Selector="Label, TextBox, Button">
                     <Setter Property="Margin" Value="2" />
+                </Style>
+                <Style Selector="TextBox.BorderRed">
+                    <Setter Property="Border.BorderBrush" Value="Brown"/>
                 </Style>
             </Styles>
         </StackPanel.Styles>

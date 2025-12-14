@@ -5,20 +5,18 @@ namespace LaboratoryWorkEight.Client.Models;
 
 public class OceanWorldModelNet : ReactiveObject
 {
-    private readonly BathyscapheClient _bathyscapheClient;
     private BathyscapheModelNet _selectedBathyscaphe;
 
-    public OceanWorldModelNet(BathyscapheClient bathyscapheClient)
+    public OceanWorldModelNet()
     {
-        _bathyscapheClient = bathyscapheClient;
-        _bathyscapheClient.SetExeQuery(ExeQuery);
-        _selectedBathyscaphe = new BathyscapheModelNet(bathyscapheClient);
+        App.Current.MainSocket.SetExeQuery(ExeQuery);
+        _selectedBathyscaphe = new BathyscapheModelNet();
     }
 
     public double Deep
     {
         get => 0; //_bounds.Height;
-        set { _bathyscapheClient.SendAsync(4, value); }
+        set { App.Current.MainSocket.Send(4, value); }
     }
 
     public BathyscapheModelNet SelectedBathyscaphe
@@ -29,17 +27,17 @@ public class OceanWorldModelNet : ReactiveObject
 
     public void AddBathyscaphe()
     {
-        _bathyscapheClient.SendAsync(1);
+        App.Current.MainSocket.Send(1);
     }
 
     public void SelectNext()
     {
-        _bathyscapheClient.SendAsync(3);
+        App.Current.MainSocket.Send(3);
     }
 
     public void Select(int i)
     {
-        _bathyscapheClient.SendAsync(2, i);
+        App.Current.MainSocket.Send(2, i);
     }
 
     private void ExeQuery(int code, params double[] arguments)

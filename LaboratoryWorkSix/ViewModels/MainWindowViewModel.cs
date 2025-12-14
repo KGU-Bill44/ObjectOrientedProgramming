@@ -87,7 +87,7 @@ public class MainWindowViewModel : ViewModelBase
             CanSwitchTimer = false;
             _timer.Stop();
             _isStopKillBirds = true;
-            _cleanupTask.Wait();
+            _cleanupTask?.Wait();
             CanSwitchTimer = true;
             TimerStop = true;
         }

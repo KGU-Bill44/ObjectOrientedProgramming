@@ -5,9 +5,9 @@ namespace LaboratoryWorkEight.Server.Views;
 
 public partial class InfoWindow : Window
 {
-    public InfoWindow(BathyscapheServer contextServer)
+    public InfoWindow()
     {
         InitializeComponent();
-        DataContext = contextServer;
+        DataContext = App.Current.Server;
     }
 }

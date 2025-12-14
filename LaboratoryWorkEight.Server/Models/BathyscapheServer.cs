@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
@@ -11,154 +12,102 @@ namespace LaboratoryWorkEight.Server.Models;
 
 public class BathyscapheServer
 {
-    private readonly Action<Socket, int, double[]> _exeQueryCallback;
-    private IPEndPoint _listenerEndPoint;
-    private Socket _listener;
-    private CancellationTokenSource _tokenCreator;
-    private Task _listenThread;
-    private bool _isOpened;
-    private List<Task> _connectingClients;
-    private ConcurrentBag<Socket> _connectingClientsSockets;
-    private readonly byte Eof = 0x04;
-    private readonly int CapacityQueue = 10;
-    private readonly char Split = ' ';
+    private readonly Socket _listener;
+    private readonly List<Socket> _clients = new();
+    private readonly CancellationTokenSource _cts = new();
 
-    public BathyscapheServer(Action<Socket, int, double[]> exeQueryCallback)
+    private const byte Eof = 0x04;
+    private const char Split = ' ';
+    private int _port;
+
+    private Action<Socket, int, double[]> _onCommand;
+
+    public BathyscapheServer()
     {
-        _exeQueryCallback = exeQueryCallback;
-        _listenerEndPoint = new IPEndPoint(IPAddress.Any, 0);
-        _listener = new Socket(_listenerEndPoint.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
-        _listener.Bind(_listenerEndPoint);
-        _listenerEndPoint = (IPEndPoint)_listener.LocalEndPoint;
-        _tokenCreator = new CancellationTokenSource();
-        _connectingClients = new List<Task>(CapacityQueue);
-        _connectingClientsSockets = new ConcurrentBag<Socket>();
-        _isOpened = false;
+        _listener = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+        _listener.Bind(new IPEndPoint(IPAddress.Any, 0));
+        _port = ((IPEndPoint)_listener.LocalEndPoint).Port;
+        _listener.Listen(10);
     }
 
-    public void Listen()
+    public int Port => _port;
+
+    public void SetExeQuery(Action<Socket, int, double[]> callback)
+        => _onCommand = callback;
+
+    public void Start()
     {
-        if (_isOpened)
+        Task.Run(AcceptLoop);
+    }
+
+    private async Task AcceptLoop()
+    {
+        while (!_cts.IsCancellationRequested)
         {
-            throw new SocketException(-1, "The server was opened earlier");
+            var client = await _listener.AcceptAsync();
+            lock (_clients) _clients.Add(client);
+            Task.Run(() => ClientLoop(client));
         }
+    }
 
-        _listener.Listen(CapacityQueue);
-        _listenThread = Task.Run(() =>
+    private void ClientLoop(Socket client)
+    {
+        var buffer = new List<byte>();
+        var temp = new byte[1024];
+
+        try
         {
-            while (!_tokenCreator.IsCancellationRequested)
+            while (true)
             {
-                Socket someClient = _listener.Accept();
-                _connectingClientsSockets.Add(someClient);
-                Task connectingClient = Task.Run(() =>
+                int read = client.Receive(temp);
+                if (read <= 0) break;
+
+                for (int i = 0; i < read; i++)
                 {
-                    List<byte> lostQuery = new List<byte>();
-                    while (!_tokenCreator.IsCancellationRequested)
+                    if (temp[i] == Eof)
                     {
-                        byte[] buffer = null;
-                        int readed = 0;
-                        if (lostQuery.Count == 0)
-                        {
-                            buffer = new byte[1024];
-                            try
-                            {
-                                readed = someClient.Receive(buffer);
-                            }
-                            catch (Exception e)
-                            {
-                                break;
-                            }
-                        }
-                        else
-                        {
-                            int offSet = lostQuery.Count;
-                            buffer = new byte[1024];
-                            Array.Copy(lostQuery.ToArray(), buffer, offSet);
-                            try
-                            {
-                                readed = someClient.Receive(buffer, offSet, buffer.Length - offSet, SocketFlags.None);
-                            }
-                            catch (Exception e)
-                            {
-                                break;
-                            }
-                        }
-
-                        int lastQueryEnsPosition = 0;
-                        for (int i = lastQueryEnsPosition; i < readed; i++)
-                        {
-                            if (buffer[i] == Eof)
-                            {
-                                ExeQuery(someClient, buffer[lastQueryEnsPosition..i]);
-                                lastQueryEnsPosition = i + 1;
-                            }
-                        }
-
-                        if (lastQueryEnsPosition != readed)
-                        {
-                            lostQuery.AddRange(buffer[lastQueryEnsPosition..readed]);
-                        }
+                        ProcessMessage(client, buffer.ToArray());
+                        buffer.Clear();
                     }
-                    _connectingClientsSockets.TryTake(out var someClients);
-                }, _tokenCreator.Token);
-
-                _connectingClients.Add(connectingClient);
+                    else buffer.Add(temp[i]);
+                }
             }
-        }, _tokenCreator.Token);
+        }
+        catch { }
+        finally
+        {
+            client.Close();
+            lock (_clients) _clients.Remove(client);
+        }
+    }
 
-        _isOpened = true;
+    private void ProcessMessage(Socket client, byte[] data)
+    {
+        var parts = Encoding.UTF8.GetString(data).Split(Split);
+        int code = int.Parse(parts[0]);
+        double[] args = parts.Skip(1).Select(double.Parse).ToArray();
+
+        _onCommand?.Invoke(client, code, args);
+
+        if (code == 7)
+            client.Close();
+    }
+
+    public void Send(int code, params object[] args)
+    {
+        var msg = $"{code}";
+        if (args.Length > 0)
+            msg += Split + string.Join(Split, args);
+
+        var bytes = Encoding.UTF8.GetBytes(msg);
+        var packet = bytes.Concat(new[] { Eof }).ToArray();
+
+        _clients.ForEach(c => c.Send(packet));
     }
 
     public void Stop()
     {
-        if (!_isOpened)
-        {
-            throw new SocketException(-1, "The server was closed earlier");
-        }
-
-        _listener.Shutdown(SocketShutdown.Both);
+        _cts.Cancel();
         _listener.Close();
-        _tokenCreator.Cancel();
-
-        _isOpened = false;
     }
-
-    private void ExeQuery(Socket someClient, byte[] bytes)
-    {
-        List<double> argiments = new List<String>(Encoding.UTF8.GetString(bytes).Split(Split))
-            .ConvertAll(double.Parse);
-        int code = (int)argiments[0];
-        _exeQueryCallback.Invoke(someClient, code, argiments[1..].ToArray());
-
-        if (code == 7)
-        {
-            someClient.Shutdown(SocketShutdown.Both);
-            someClient.Close();
-            _connectingClients.RemoveAll(t => t.Status == TaskStatus.Faulted || t.Status == TaskStatus.Canceled);
-        }
-    }
-
-    public void SendAsync(int code, params object[] argumants)
-    {
-        StringBuilder list = new StringBuilder();
-        list.Append(code);
-
-        if (argumants.Length > 0)
-        {
-            list.Append(Split);
-        }
-
-        list.Append(string.Join(Split, argumants));
-
-        List<byte> bytes = new List<byte>();
-        bytes.AddRange(Encoding.UTF8.GetBytes(list.ToString()));
-        bytes.Add(Eof);
-
-        foreach (var socket in _connectingClientsSockets)
-        {
-            socket.SendAsync(bytes.ToArray());
-        }
-    }
-
-    public int Port => _listenerEndPoint.Port;
 }

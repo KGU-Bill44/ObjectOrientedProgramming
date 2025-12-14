@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Net;
+using System.Linq;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,124 +9,92 @@ namespace LaboratoryWorkEight.Client.Models;
 
 public class BathyscapheClient
 {
-    private IPEndPoint _point;
-    private Socket _socketClient;
-    private readonly byte Eof = 0x04;
-    private readonly char Split = ' ';
-    private Task _readTask;
-    private Action<int, double[]> _exeQuery;
+    private readonly Socket _socket;
+    private const byte Eof = 0x04;
+    private const char Split = ' ';
+    private bool _isConnect;
+
+    private Action<int, double[]> _onCommand;
 
     public BathyscapheClient()
     {
-        _point = new IPEndPoint(IPAddress.Any, 0);
-        _socketClient = new Socket(_point.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
-        _socketClient.Bind(_point);
-        _socketClient.SendTimeout = 10000;
-
-        _readTask = new Task(() =>
-        {
-            List<byte> lostQuery = new List<byte>();
-            while (true)
-            {
-                byte[] buffer = null;
-                int readed = 0;
-                if (lostQuery.Count == 0)
-                {
-                    buffer = new byte[1024];
-                    try
-                    {
-                        readed = _socketClient.Receive(buffer);
-                    }
-                    catch (Exception e)
-                    {
-                        break;
-                    }
-                }
-                else
-                {
-                    int offSet = lostQuery.Count;
-                    buffer = new byte[1024];
-                    Array.Copy(lostQuery.ToArray(), buffer, offSet);
-                    try
-                    {
-                        readed = _socketClient.Receive(buffer, offSet, buffer.Length - offSet, SocketFlags.None);
-                    }
-                    catch (Exception e)
-                    {
-                        break;
-                    }
-                }
-
-                int lastQueryEnsPosition = 0;
-                for (int i = lastQueryEnsPosition; i < readed; i++)
-                {
-                    if (buffer[i] == Eof)
-                    {
-                        ExeQuery(buffer[lastQueryEnsPosition..i]);
-                        lastQueryEnsPosition = i + 1;
-                    }
-                }
-
-                if (lastQueryEnsPosition != readed)
-                {
-                    lostQuery.AddRange(buffer[lastQueryEnsPosition..readed]);
-                }
-            }
-        });
+        _socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
     }
 
-    private void ExeQuery(byte[] bytes)
+    public void Connect(string host, int port, Action<bool> collBack)
     {
-        List<double> argiments = new List<String>(Encoding.UTF8.GetString(bytes).Split(Split)).ConvertAll(double.Parse);
-        _exeQuery.Invoke((int)argiments[0], argiments[1..].ToArray());
-    }
-
-    public void ConnectTo(string address, int port, Action<bool> collBack)
-    {
-        Task.Run(() =>
+        try
         {
-            try
-            {
-                _socketClient.Connect(address, port);
-            }
-            catch (Exception e)
-            {
-                Console.WriteLine(e);
-            }
-
-            collBack.Invoke(_socketClient.Connected);
-        });
-    }
-
-    public void SendAsync(int code, params object[] argumants)
-    {
-        StringBuilder list = new StringBuilder();
-        list.Append(code);
-
-        if (argumants.Length > 0)
+            _socket.Connect(host, port);
+            _isConnect = true;
+            Task.Run(ReadLoop);
+        }
+        catch
         {
-            list.Append(Split);
         }
 
-        list.Append(string.Join(Split, argumants));
+        collBack.Invoke(_socket.Connected);
+    }
 
-        List<byte> bytes = new List<byte>();
-        bytes.AddRange(Encoding.UTF8.GetBytes(list.ToString()));
-        bytes.Add(Eof);
+    private void ReadLoop()
+    {
+        var buffer = new List<byte>();
+        var temp = new byte[1024];
 
-        _socketClient.SendAsync(bytes.ToArray());
+        try
+        {
+            while (true)
+            {
+                int read = _socket.Receive(temp);
+                if (read <= 0) break;
+
+                for (int i = 0; i < read; i++)
+                {
+                    if (temp[i] == Eof)
+                    {
+                        ProcessMessage(buffer.ToArray());
+                        buffer.Clear();
+                    }
+                    else buffer.Add(temp[i]);
+                }
+            }
+        }
+        catch
+        {
+        }
+    }
+
+    private void ProcessMessage(byte[] data)
+    {
+        var parts = Encoding.UTF8.GetString(data).Split(Split);
+        int code = int.Parse(parts[0]);
+        double[] args = parts.Skip(1).Select(double.Parse).ToArray();
+
+        _onCommand?.Invoke(code, args);
+    }
+
+    public void Send(int code, params object[] args)
+    {
+        var msg = $"{code}";
+        if (args.Length > 0)
+            msg += Split + string.Join(Split, args);
+
+        var bytes = Encoding.UTF8.GetBytes(msg);
+        var packet = bytes.Concat(new[] { Eof }).ToArray();
+
+        if (_isConnect)
+        {
+            _socket.Send(packet);
+        }
     }
 
     public void Close()
     {
-        SendAsync(7);
-        _socketClient.Shutdown(SocketShutdown.Both);
-        _socketClient.Close();
+        Send(7);
+        _isConnect = false;
+        _socket.Close();
     }
 
-    public void SetExeQuery(Action<int, double[]> exeQuery)
-    {
-        _exeQuery = exeQuery;
-        _readTask.Start();
-    }
+    public void SetExeQuery(Action<int, double[]> callback)
+        => _onCommand = callback;
 }

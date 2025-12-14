@@ -1,3 +1,4 @@
+using System;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -12,9 +13,16 @@ namespace LaboratoryWorkEight.Client;
 public partial class App : Application
 {
     private BathyscapheClient _mainSocket;
+    private ConnectToWindow _connect;
+    private MainWindow _mainWindow;
+
+    public BathyscapheClient MainSocket => _mainSocket;
+
+    public static App Current => (App)Application.Current;
 
     public override void Initialize()
     {
+        _mainSocket = new BathyscapheClient();
         AvaloniaXamlLoader.Load(this);
     }
 
@@ -24,7 +32,7 @@ public partial class App : Application
         {
             ConnectToModel connect = new ConnectToModel();
             desktop.Exit += OnAppExit;
-            connect.onConnect += Connect;
+            connect.Connected += Connect;
             desktop.MainWindow = new ConnectToWindow()
             {
                 DataContext = connect
@@ -36,18 +44,22 @@ public partial class App : Application
 
     private void OnAppExit(object sender, ControlledApplicationLifetimeExitEventArgs e)
     {
-        _mainSocket?.Close();
+        MainSocket?.Close();
     }
 
-    private void Connect(object sender, BathyscapheClient e)
+    private void Connect(object sender, EventArgs e)
     {
-        _mainSocket = e;
+        if (sender is ConnectToModel model)
+        {
+            model.Connected -= Connect;
+        }
+        
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             Window connectWindow = desktop.MainWindow;
             desktop.MainWindow = new MainWindow()
             {
-                DataContext = new MainWindowViewModel(e),
+                DataContext = new MainWindowViewModel(),
             };
             desktop.MainWindow.Show();
             connectWindow?.Close();

@@ -27,7 +27,7 @@
             <TextBox Classes="ReadOnly" Text="{Binding Trough.CountBirds, Mode=OneWay}" Grid.Row="1" Grid.Column="1" />
             <NumericUpDown Value="{Binding IntervalMinSecond}"
                            Maximum="{Binding IntervalMaxSecond}"
-                           Minimum="0" Grid.Row="2" Grid.Column="1" />
+                           Minimum="1" Grid.Row="2" Grid.Column="1" />
             <NumericUpDown Value="{Binding IntervalMaxSecond}"
                            Minimum="{Binding IntervalMinSecond}"
                            Grid.Row="3" Grid.Column="1" />

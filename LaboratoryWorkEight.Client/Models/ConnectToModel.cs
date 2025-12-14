@@ -9,25 +9,23 @@ public class ConnectToModel : ReactiveObject
 {
     private string ip;
     private int port;
-    private BathyscapheClient _client;
     private bool _isErrorConnection;
 
-    public event EventHandler<BathyscapheClient> onConnect = delegate { };
+    public event EventHandler Connected = delegate { };
 
     public ConnectToModel()
     {
-        _client = new BathyscapheClient();
-        Connect = ReactiveCommand.Create(() => _client.ConnectTo(ip, port, CollBack));
+        Connect = ReactiveCommand.Create(() => App.Current.MainSocket.Connect(ip, port, CollBack));
     }
 
     private void CollBack(bool result)
     {
         Dispatcher.UIThread.Invoke(() =>
         {
-            IsErrorConnection = result;
+            IsErrorConnection = !result;
             if (result)
             {
-                onConnect.Invoke(this, _client);
+                Connected.Invoke(this, EventArgs.Empty);
             }
         });
     }
