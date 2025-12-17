@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
@@ -29,7 +27,7 @@ public class BirdModel : ReactiveObject
             trough.Fly(this);
             trough.Semaphore.Release();
             ToPoint(startPoint);
-            Thread.Sleep(4000);
+            //Thread.Sleep(4000);
         });
     }
 

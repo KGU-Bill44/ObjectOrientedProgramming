@@ -33,7 +33,7 @@
                            Grid.Row="3" Grid.Column="1" />
             <NumericUpDown Value="{Binding MinFeedTime}"
                            Maximum="{Binding MaxFeedTime}"
-                           Minimum="3" Grid.Row="4" Grid.Column="1" />
+                           Minimum="1" Grid.Row="4" Grid.Column="1" />
             <NumericUpDown Value="{Binding MaxFeedTime}"
                            Minimum="{Binding MinFeedTime}"
                            Grid.Row="5" Grid.Column="1" />
@@ -82,14 +82,14 @@
                 <Style Selector="ContentPresenter" x:DataType="m:BirdModel">
                     <Setter Property="Canvas.Left" Value="{Binding X}" />
                     <Setter Property="Canvas.Top" Value="{Binding  Y}" />
-                    <Setter Property="Transitions">
+                    <!--<Setter Property="Transitions">
                         <Setter.Value>
                             <Transitions>
                                 <DoubleTransition Property="Canvas.Top" Duration="0:0:3" />
                                 <DoubleTransition Property="Canvas.Left" Duration="0:0:3" />
                             </Transitions>
                         </Setter.Value>
-                    </Setter>
+                    </Setter>-->
                 </Style>
             </ItemsControl.Styles>
         </ItemsControl>
